@@ -34,7 +34,8 @@ public class ConfigScreenActivity extends AppCompatActivity {
                     difficulty = 0.5;
                     break;
             }
-            Intent game = new Intent(MainActivity.this, GameActivity.class);
+            // Update GameActivity.class
+            Intent game = new Intent(ConfigScreenActivity.this, GameActivity.class);
             game.putExtra("difficulty", difficulty);
             startActivity(game);
 
