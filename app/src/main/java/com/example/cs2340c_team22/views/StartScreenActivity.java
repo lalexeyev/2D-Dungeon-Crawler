@@ -16,8 +16,9 @@ public class StartScreenActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_start_screen);
         Button startButton = findViewById(R.id.start_game_button);
-
+        Button quitButton = findViewById(R.id.quit_game_button);
         startButton.setOnClickListener(onStartButtonClicked());
+        quitButton.setOnClickListener(onQuitButtonClicked());
     }
 
     private View.OnClickListener onStartButtonClicked() {
@@ -26,5 +27,10 @@ public class StartScreenActivity extends AppCompatActivity {
             startActivity(configScreenIntent);
         };
     }
+
+    private View.OnClickListener onQuitButtonClicked() {
+        return view -> finishAndRemoveTask();
+    }
+
 }
 
