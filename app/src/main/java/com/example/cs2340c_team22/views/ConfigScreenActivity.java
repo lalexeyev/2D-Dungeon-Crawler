@@ -3,19 +3,34 @@ package com.example.cs2340c_team22.views;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
+import android.graphics.drawable.AnimationDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.RadioGroup;
 
 import com.example.cs2340c_team22.R;
 
 public class ConfigScreenActivity extends AppCompatActivity {
 
+    private final int[] spriteList = new int[] {
+        R.drawable.dwarf_m_idle_anim,
+        R.drawable.knight_f_idle_anim,
+        R.drawable.wizzard_f_idle_anim
+    };
+
     private String playerName;
+    private int chosenSprite = 0;  // The index of the chosen sprite in spriteList
 
     private EditText playerNameInput;
+    private ImageView chosenSpriteDisplay;
+    private AnimationDrawable chosenSpriteAnimation;
+    private ImageButton selectNextSpriteButton;
+    private ImageButton selectPrevSpriteButton;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,13 +51,25 @@ public class ConfigScreenActivity extends AppCompatActivity {
             // Update GameActivity.class
             Intent game = new Intent(ConfigScreenActivity.this, GameScreenActivity.class);
             game.putExtra("difficulty", difficulty);
+            game.putExtra("playerName", playerName);
+            game.putExtra("playerSprite", spriteList[chosenSprite]);
             startActivity(game);
 
             finish();
         });
 
         playerNameInput = findViewById(R.id.playerNameInput);
+        chosenSpriteDisplay = findViewById(R.id.chosenSpriteDisplay);
+        selectNextSpriteButton = findViewById(R.id.spriteChooseNext);
+        selectPrevSpriteButton = findViewById(R.id.spriteChoosePrev);
+
+        chosenSpriteDisplay.setImageResource(spriteList[chosenSprite]);
+        chosenSpriteAnimation = (AnimationDrawable) chosenSpriteDisplay.getDrawable();
+        chosenSpriteAnimation.start();
+
         playerNameInput.setOnFocusChangeListener(onPlayerNameChanged());
+        selectNextSpriteButton.setOnClickListener(onNewSpriteSelected(false));
+        selectPrevSpriteButton.setOnClickListener(onNewSpriteSelected(true));
     }
 
     private View.OnFocusChangeListener onPlayerNameChanged() {
@@ -51,6 +78,18 @@ public class ConfigScreenActivity extends AppCompatActivity {
             if (!hasFocus) {
                 playerName = playerNameInput.getText().toString();
             }
+        };
+    }
+
+    private View.OnClickListener onNewSpriteSelected(boolean selectPrevious) {
+        return view -> {
+            // % 3 ensures that the index does not go out of bounds
+            chosenSprite = (selectPrevious ? chosenSprite - 1 : chosenSprite + 1) % 3;
+
+            chosenSpriteAnimation.stop();
+            chosenSpriteDisplay.setImageResource(spriteList[chosenSprite]);
+            chosenSpriteAnimation = (AnimationDrawable) chosenSpriteDisplay.getDrawable();
+            chosenSpriteAnimation.start();
         };
     }
 }
