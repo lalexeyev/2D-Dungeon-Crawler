@@ -86,9 +86,9 @@ public class ConfigScreenActivity extends AppCompatActivity {
             // % spriteList.length ensures that the index does not go out of bounds
             chosenSprite = (
                 selectPrevious
-                    // Add 2 if going backwards and chosenSprite == 0 to go to
-                    // the last sprite in spriteList
-                    ? chosenSprite + (chosenSprite == 0 ? 2 : -1)
+                    // If going backwards and chosenSprite == 0, add (spriteList.length - 1)
+                    // to go to the last sprite in spriteList
+                    ? chosenSprite + (chosenSprite == 0 ? (spriteList.length - 1) : -1)
                     : chosenSprite + 1
                 ) % spriteList.length;
 
