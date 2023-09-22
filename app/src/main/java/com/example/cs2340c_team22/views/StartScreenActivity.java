@@ -15,7 +15,16 @@ public class StartScreenActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_start_screen);
+        Button startButton = findViewById(R.id.start_game_button);
+
+        startButton.setOnClickListener(onStartButtonClicked());
     }
 
+    private View.OnClickListener onStartButtonClicked() {
+        return view -> {
+            Intent configScreenIntent = new Intent(this, ConfigScreenActivity.class);
+            startActivity(configScreenIntent);
+        };
+    }
 }
 
