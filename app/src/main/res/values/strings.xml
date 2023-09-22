@@ -3,5 +3,5 @@
     <string name="easy_button_placeholder">Easy</string>
     <string name="medium_button_placeholder">Medium</string>
     <string name="hard_button_placeholder">Hard</string>
-    <string name="player_name_placeholder">Player name…</string>
+    <string name="player_name_input_hint">Player name…</string>
 </resources>
