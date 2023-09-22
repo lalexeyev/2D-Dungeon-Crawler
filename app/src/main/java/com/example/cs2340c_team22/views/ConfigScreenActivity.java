@@ -83,8 +83,9 @@ public class ConfigScreenActivity extends AppCompatActivity {
 
     private View.OnClickListener onNewSpriteSelected(boolean selectPrevious) {
         return view -> {
-            // % 3 ensures that the index does not go out of bounds
-            chosenSprite = (selectPrevious ? chosenSprite - 1 : chosenSprite + 1) % 3;
+            // % spriteList.length ensures that the index does not go out of bounds
+            chosenSprite = (selectPrevious ? chosenSprite - 1 : chosenSprite + 1)
+                % spriteList.length;
 
             chosenSpriteAnimation.stop();
             chosenSpriteDisplay.setImageResource(spriteList[chosenSprite]);
