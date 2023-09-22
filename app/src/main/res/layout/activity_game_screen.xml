@@ -6,4 +6,70 @@
     android:layout_height="match_parent"
     tools:context=".views.GameScreenActivity">
 
+    <ImageView
+        android:id="@+id/sprite"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="40dp"
+        android:layout_marginBottom="18dp"
+        app:layout_constraintBottom_toTopOf="@+id/tempHealth"
+        app:layout_constraintStart_toStartOf="@+id/tempHealth"
+        app:layout_constraintTop_toBottomOf="@+id/playerName"
+        tools:srcCompat="@tools:sample/avatars"
+        android:contentDescription="@string/character_sprite_placeholder" />
+
+    <TextView
+        android:id="@+id/playerName"
+        android:layout_width="181dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="56dp"
+        android:layout_marginBottom="64dp"
+        android:fontFamily="sans-serif"
+        android:text="@string/player_name_placeholder"
+        android:textAlignment="center"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        android:textSize="24sp"
+        app:layout_constraintBottom_toTopOf="@+id/sprite"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tempHealth"
+        android:layout_width="212dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="48dp"
+        android:text="@string/health_placeholder"
+        android:textAlignment="center"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toTopOf="@+id/tempDifficulty"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/sprite" />
+
+    <TextView
+        android:id="@+id/tempDifficulty"
+        android:layout_width="212dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="189dp"
+        android:text="@string/difficulty_placeholder"
+        android:textAlignment="center"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toTopOf="@+id/button"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tempHealth" />
+
+    <Button
+        android:id="@+id/button"
+        android:layout_width="140dp"
+        android:layout_height="62dp"
+        android:layout_marginBottom="104dp"
+        android:text="@string/end_screen_button"
+        android:textAlignment="center"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tempDifficulty" />
 </androidx.constraintlayout.widget.ConstraintLayout>
