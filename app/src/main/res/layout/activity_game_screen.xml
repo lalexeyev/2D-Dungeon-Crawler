@@ -10,60 +10,60 @@
         android:id="@+id/sprite"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="40dp"
-        android:layout_marginBottom="18dp"
-        app:layout_constraintBottom_toTopOf="@+id/tempHealth"
-        app:layout_constraintStart_toStartOf="@+id/tempHealth"
-        app:layout_constraintTop_toBottomOf="@+id/playerName"
-        tools:srcCompat="@tools:sample/avatars"
-        android:contentDescription="@string/character_sprite_placeholder" />
+        android:layout_marginBottom="32dp"
+        android:contentDescription="@string/character_sprite_placeholder"
+        app:layout_constraintBottom_toTopOf="@+id/playerHealth"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:srcCompat="@tools:sample/avatars" />
 
     <TextView
         android:id="@+id/playerName"
-        android:layout_width="181dp"
+        android:layout_width="264dp"
         android:layout_height="0dp"
-        android:layout_marginTop="56dp"
-        android:layout_marginBottom="64dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginBottom="201dp"
         android:fontFamily="sans-serif"
         android:text="@string/player_name_placeholder"
         android:textAlignment="center"
         android:textAppearance="@style/TextAppearance.AppCompat.Large"
         android:textSize="24sp"
-        app:layout_constraintBottom_toTopOf="@+id/sprite"
+        app:layout_constraintBottom_toTopOf="@+id/playerHealth"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/tempHealth"
+        android:id="@+id/playerHealth"
         android:layout_width="212dp"
         android:layout_height="0dp"
-        android:layout_marginBottom="48dp"
+        android:layout_marginBottom="49dp"
         android:text="@string/health_placeholder"
         android:textAlignment="center"
         android:textSize="16sp"
-        app:layout_constraintBottom_toTopOf="@+id/tempDifficulty"
+        app:layout_constraintBottom_toTopOf="@+id/playerDifficulty"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/sprite" />
+        app:layout_constraintTop_toBottomOf="@+id/playerName" />
 
     <TextView
-        android:id="@+id/tempDifficulty"
+        android:id="@+id/playerDifficulty"
         android:layout_width="212dp"
         android:layout_height="0dp"
-        android:layout_marginBottom="189dp"
+        android:layout_marginBottom="153dp"
         android:text="@string/difficulty_placeholder"
         android:textAlignment="center"
         android:textSize="16sp"
         app:layout_constraintBottom_toTopOf="@+id/button"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tempHealth" />
+        app:layout_constraintTop_toBottomOf="@+id/playerHealth" />
 
     <Button
         android:id="@+id/button"
         android:layout_width="140dp"
-        android:layout_height="62dp"
+        android:layout_height="0dp"
         android:layout_marginBottom="104dp"
         android:text="@string/end_screen_button"
         android:textAlignment="center"
@@ -71,5 +71,5 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tempDifficulty" />
+        app:layout_constraintTop_toBottomOf="@+id/playerDifficulty" />
 </androidx.constraintlayout.widget.ConstraintLayout>
