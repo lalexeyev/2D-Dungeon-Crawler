@@ -24,16 +24,15 @@ public class GameScreenActivity extends AppCompatActivity {
         //initialize playerName TextView
         playerName = findViewById(R.id.playerName);
         //pull player name data from Intent from ConfigScreen
-        Intent pullPlayerNameData = getIntent();
-        String nameInput = "Player Name: " + pullPlayerNameData.getStringExtra("playerName");
+        Intent pullFromConfig = getIntent();
+        String nameInput = "Player Name: " + pullFromConfig.getStringExtra("playerName");
         //set TextView for player name
         playerName.setText(nameInput);
 
         //initialize difficulty TextView
         difficultyDisplay = findViewById(R.id.playerDifficulty);
         //pull difficulty data from Intent from ConfigScreen
-        Intent pullDifficulty = getIntent();
-        difficultyVal = pullDifficulty.getDoubleExtra("difficulty", 0.5);
+        difficultyVal = pullFromConfig.getDoubleExtra("difficulty", 0.5);
         //use difficulty value to figure out difficulty
         String difficultyChosen = "Difficulty: ";
         if (difficultyVal == 1) {
