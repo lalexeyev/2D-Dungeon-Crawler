@@ -5,6 +5,7 @@
     <string name="hard_button_placeholder">Hard</string>
     <string name="logo_name">App Logo</string>
     <string name="start_button_text">Start Game</string>
+    <string name="quit_button_text">Quit Game</string>
     <string name="player_name_input_hint">Player name…</string>
     <string name="player_name_placeholder">Player Name: tempName</string>
     <string name="difficulty_placeholder">Difficulty: tempDiff</string>
