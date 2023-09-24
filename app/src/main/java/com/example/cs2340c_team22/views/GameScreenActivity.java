@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.graphics.drawable.AnimationDrawable;
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -66,6 +67,14 @@ public class GameScreenActivity extends AppCompatActivity {
         playerSpriteDisplay.setImageResource(spriteID);
         spriteAnimation = (AnimationDrawable) playerSpriteDisplay.getDrawable();
         spriteAnimation.start();
+
+        // create button to switch to end screen
+        Button endScreenButton = findViewById(R.id.endButton);
+        // switch view to end screen when pressed
+        endScreenButton.setOnClickListener(v -> {
+            Intent switchScreenToEnd = new Intent(GameScreenActivity.this, EndScreenActivity.class);
+            startActivity(switchScreenToEnd);
+        });
 
     }
 }
