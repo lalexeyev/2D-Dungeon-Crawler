@@ -10,10 +10,10 @@
         android:id="@+id/difficultySelector"
         android:layout_width="113dp"
         android:layout_height="145dp"
-        android:layout_marginTop="268dp"
+        android:layout_marginTop="68dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@+id/chosenSpriteDisplay">
 
         <RadioButton
             android:id="@+id/easyButton"
@@ -56,4 +56,42 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/difficultySelector" />
+
+    <ImageView
+        android:id="@+id/chosenSpriteDisplay"
+        android:layout_width="141dp"
+        android:layout_height="122dp"
+        android:layout_marginTop="100dp"
+        android:contentDescription="@string/sprite_select_display_description"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/dwarf_m_idle_anim" />
+
+    <ImageButton
+        android:id="@+id/spriteChoosePrev"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/sprite_select_prev_description"
+        app:layout_constraintBottom_toBottomOf="@+id/chosenSpriteDisplay"
+        app:layout_constraintEnd_toStartOf="@+id/chosenSpriteDisplay"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/chosenSpriteDisplay"
+        app:layout_constraintVertical_bias="0.732"
+        app:srcCompat="@android:drawable/ic_media_rew" />
+
+    <ImageButton
+        android:id="@+id/spriteChooseNext"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/sprite_select_next_description"
+        app:layout_constraintBottom_toBottomOf="@+id/chosenSpriteDisplay"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@+id/chosenSpriteDisplay"
+        app:layout_constraintTop_toTopOf="@+id/chosenSpriteDisplay"
+        app:layout_constraintVertical_bias="0.732"
+        app:srcCompat="@android:drawable/ic_media_ff" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

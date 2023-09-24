@@ -13,4 +13,7 @@
     <string name="end_screen_button">END GAME</string>
     <string name="character_sprite_placeholder">Avatar</string>
     <string name="begin_button_placeholder">Begin</string>
+    <string name="sprite_select_next_description">Go to next sprite</string>
+    <string name="sprite_select_prev_description">Go to previous sprite</string>
+    <string name="sprite_select_display_description">Chosen player sprite</string>
 </resources>
