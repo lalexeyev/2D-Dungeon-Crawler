@@ -5,12 +5,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.graphics.drawable.AnimationDrawable;
 import android.os.Bundle;
+import android.text.Editable;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.RadioGroup;
+import android.widget.TextView;
 
 import com.example.cs2340c_team22.R;
 
@@ -22,29 +24,28 @@ public class ConfigScreenActivity extends AppCompatActivity {
         R.drawable.wizzard_f_idle_anim
     };
 
-    private String playerName;
     private int chosenSprite = 0;  // The index of the chosen sprite in spriteList
 
     private EditText playerNameInput;
     private ImageView chosenSpriteDisplay;
     private AnimationDrawable chosenSpriteAnimation;
-    private ImageButton selectNextSpriteButton;
-    private ImageButton selectPrevSpriteButton;
+    private TextView errorMessageDisplay;
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_config_screen);
-        // create begin Button
+
         Button beginButton = findViewById(R.id.beginButton);
+        ImageButton selectNextSpriteButton = findViewById(R.id.spriteChooseNext);
+        ImageButton selectPrevSpriteButton = findViewById(R.id.spriteChoosePrev);
 
         beginButton.setOnClickListener(onStartButtonPressed());
 
         playerNameInput = findViewById(R.id.playerNameInput);
         chosenSpriteDisplay = findViewById(R.id.chosenSpriteDisplay);
-        selectNextSpriteButton = findViewById(R.id.spriteChooseNext);
-        selectPrevSpriteButton = findViewById(R.id.spriteChoosePrev);
+        errorMessageDisplay = findViewById(R.id.configErrorMessageDisplay);
 
         chosenSpriteDisplay.setImageResource(spriteList[chosenSprite]);
         chosenSpriteAnimation = (AnimationDrawable) chosenSpriteDisplay.getDrawable();
@@ -64,6 +65,19 @@ public class ConfigScreenActivity extends AppCompatActivity {
             } else if (difficultyRadioGroup.getCheckedRadioButtonId() == R.id.hardButton) {
                 difficulty = 1;
             }
+
+            // Player name cannot be null, empty, or whitespace
+            Editable playerName = playerNameInput.getText();
+            if (playerName == null) {
+                errorMessageDisplay.setText(R.string.null_name_error_message);
+                return;
+            } else if (playerName.toString().trim().equals("")) {
+                // Should have trimmed out all whitespace characters,
+                // leaving only ""
+                errorMessageDisplay.setText(R.string.empty_name_error_message);
+                return;
+            }
+
             // Update GameActivity.class
             Intent game = new Intent(ConfigScreenActivity.this, GameScreenActivity.class);
             game.putExtra("difficulty", difficulty);
