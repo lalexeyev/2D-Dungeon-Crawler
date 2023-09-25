@@ -39,8 +39,24 @@ public class ConfigScreenActivity extends AppCompatActivity {
         // create begin Button
         Button beginButton = findViewById(R.id.beginButton);
 
-        // Set difficulty based on selected
-        beginButton.setOnClickListener(v -> {
+        beginButton.setOnClickListener(onStartButtonPressed());
+
+        playerNameInput = findViewById(R.id.playerNameInput);
+        chosenSpriteDisplay = findViewById(R.id.chosenSpriteDisplay);
+        selectNextSpriteButton = findViewById(R.id.spriteChooseNext);
+        selectPrevSpriteButton = findViewById(R.id.spriteChoosePrev);
+
+        chosenSpriteDisplay.setImageResource(spriteList[chosenSprite]);
+        chosenSpriteAnimation = (AnimationDrawable) chosenSpriteDisplay.getDrawable();
+        chosenSpriteAnimation.start();
+
+        selectNextSpriteButton.setOnClickListener(onNewSpriteSelected(false));
+        selectPrevSpriteButton.setOnClickListener(onNewSpriteSelected(true));
+    }
+
+    private View.OnClickListener onStartButtonPressed() {
+        return view -> {
+            // Set difficulty based on selected
             RadioGroup difficultyRadioGroup = findViewById(R.id.difficultySelector);
             double difficulty = 0.5;
             if (difficultyRadioGroup.getCheckedRadioButtonId() == R.id.mediumButton) {
@@ -56,28 +72,6 @@ public class ConfigScreenActivity extends AppCompatActivity {
             startActivity(game);
 
             finish();
-        });
-
-        playerNameInput = findViewById(R.id.playerNameInput);
-        chosenSpriteDisplay = findViewById(R.id.chosenSpriteDisplay);
-        selectNextSpriteButton = findViewById(R.id.spriteChooseNext);
-        selectPrevSpriteButton = findViewById(R.id.spriteChoosePrev);
-
-        chosenSpriteDisplay.setImageResource(spriteList[chosenSprite]);
-        chosenSpriteAnimation = (AnimationDrawable) chosenSpriteDisplay.getDrawable();
-        chosenSpriteAnimation.start();
-
-        playerNameInput.setOnFocusChangeListener(onPlayerNameChanged());
-        selectNextSpriteButton.setOnClickListener(onNewSpriteSelected(false));
-        selectPrevSpriteButton.setOnClickListener(onNewSpriteSelected(true));
-    }
-
-    private View.OnFocusChangeListener onPlayerNameChanged() {
-        return (view, hasFocus) -> {
-            // Only save the name when the player clicks off
-            if (!hasFocus) {
-                playerName = playerNameInput.getText().toString();
-            }
         };
     }
 
