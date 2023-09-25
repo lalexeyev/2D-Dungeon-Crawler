@@ -8,14 +8,15 @@
 
     <ImageView
         android:id="@+id/sprite"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="141dp"
+        android:layout_height="122dp"
         android:layout_marginBottom="32dp"
         android:contentDescription="@string/character_sprite_placeholder"
         app:layout_constraintBottom_toTopOf="@+id/playerHealth"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/playerName"
         tools:srcCompat="@tools:sample/avatars" />
 
     <TextView
@@ -55,15 +56,15 @@
         android:text="@string/difficulty_placeholder"
         android:textAlignment="center"
         android:textSize="16sp"
-        app:layout_constraintBottom_toTopOf="@+id/button"
+        app:layout_constraintBottom_toTopOf="@+id/endButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/playerHealth" />
 
     <Button
-        android:id="@+id/button"
+        android:id="@+id/endButton"
         android:layout_width="140dp"
-        android:layout_height="0dp"
+        android:layout_height="48dp"
         android:layout_marginBottom="104dp"
         android:text="@string/end_screen_button"
         android:textAlignment="center"
