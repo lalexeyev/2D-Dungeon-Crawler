@@ -5,7 +5,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.graphics.drawable.AnimationDrawable;
 import android.os.Bundle;
-import android.text.Editable;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -67,11 +66,13 @@ public class ConfigScreenActivity extends AppCompatActivity {
             }
 
             // Player name cannot be null, empty, or whitespace
-            Editable playerName = playerNameInput.getText();
-            if (playerName == null) {
+            if (playerNameInput.getText() == null) {
                 errorMessageDisplay.setText(R.string.null_name_error_message);
                 return;
-            } else if (playerName.toString().trim().equals("")) {
+            }
+
+            String playerName = playerNameInput.getText().toString();
+            if (playerName.trim().equals("")) {
                 // Should have trimmed out all whitespace characters,
                 // leaving only ""
                 errorMessageDisplay.setText(R.string.empty_name_error_message);
