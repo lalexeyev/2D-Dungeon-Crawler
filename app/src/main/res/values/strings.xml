@@ -8,6 +8,7 @@
     <string name="quit_button_text">Quit Game</string>
     <string name="player_name_input_hint">Player name…</string>
     <string name="player_name_placeholder">Player Name: </string>
+    <string name="score_placeholder">Score: </string>
     <string name="difficulty_placeholder">Difficulty: </string>
     <string name="health_placeholder">Health: </string>
     <string name="end_screen_button">END GAME</string>

@@ -21,6 +21,8 @@ public class GameScreenActivity extends AppCompatActivity {
     private TextView playerDifficultyTextView;
     private TextView playerHealthTextView;
     private ImageView playerSpriteImageView;
+
+    private TextView playerScoreView;
     private AnimationDrawable spriteAnimation;
 
     @Override
@@ -33,6 +35,7 @@ public class GameScreenActivity extends AppCompatActivity {
         playerDifficultyTextView = findViewById(R.id.playerDifficulty);
         playerHealthTextView = findViewById(R.id.playerHealth);
         playerSpriteImageView = findViewById(R.id.sprite);
+        playerScoreView = findViewById(R.id.playerScore);
 
         // obtain reference to view model to update livedata
         updateGameViewModel =  new ViewModelProvider(this).get(GameScreenViewModel.class);
