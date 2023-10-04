@@ -11,6 +11,8 @@ public class GameScreenModel {
     private MutableLiveData<Integer> playerHealthLive = new MutableLiveData<>();
     private MutableLiveData<Integer> playerSpriteIDLive = new MutableLiveData<>();
 
+    private MutableLiveData<Integer> playerScoreLive = new MutableLiveData<>();
+
     // default constructor
     public GameScreenModel() {
     }
@@ -34,4 +36,8 @@ public class GameScreenModel {
     public MutableLiveData<Integer> getPlayerSpriteIDLive() {
         return playerSpriteIDLive;
     }
+
+    // return player score
+    public MutableLiveData<Integer> getPlayerScoreLive() { return playerScoreLive; }
+
 }

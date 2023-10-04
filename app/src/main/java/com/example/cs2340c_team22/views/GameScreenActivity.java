@@ -69,9 +69,12 @@ public class GameScreenActivity extends AppCompatActivity {
         playerDifficultyTextView.setText(difficultyConcat);
         playerHealthTextView.setText(String.valueOf(((int) (5 / playerDifficulty.getValue()))));
         playerSpriteImageView.setImageResource(spriteID);
+        String scoreConcat = "Score: " + playerScore;
+        playerScoreView.setText(scoreConcat);
+
 
         // initialize viewModel
-        updateGameViewModel.init(playerNameInput, playerDifficulty, spriteID);
+        updateGameViewModel.init(playerNameInput, playerDifficulty, spriteID, playerScore);
 
         // observe and update live data upon changes
         updateGameViewModel.getPlayerNameLive().observe(this, playerName -> {
@@ -87,6 +90,11 @@ public class GameScreenActivity extends AppCompatActivity {
                 });
         updateGameViewModel.getPlayerSpriteIDLive().observe(this, spriteIDChange -> {
             playerSpriteImageView.setImageResource(spriteIDChange);
+        });
+
+        updateGameViewModel.getPlayerScoreLive().observe(this, score -> {
+            String scoreConcatTemp = "Score: " + score;
+            playerScoreView.setText(scoreConcatTemp);
         });
 
         // create animation for playerSprite
@@ -122,7 +130,7 @@ public class GameScreenActivity extends AppCompatActivity {
                 }
             }
 
-        }, 2000);
+        }, 1000);
     }
 
 

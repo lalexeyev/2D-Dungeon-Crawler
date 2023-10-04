@@ -13,11 +13,13 @@ public class GameScreenViewModel extends ViewModel {
     }
 
     // method to initialize data in model
-    public void init(String playerName, ConfigViewModel.Difficulty difficulty, int playerSpriteID) {
+    public void init(String playerName, ConfigViewModel.Difficulty difficulty, int playerSpriteID,
+                     int playerScore) {
         gameScreenCurr.getPlayerNameLive().setValue(playerName);
         gameScreenCurr.getPlayerDifficultyLive().setValue(difficulty);
         gameScreenCurr.getPlayerSpriteIDLive().setValue(playerSpriteID);
         gameScreenCurr.getPlayerHealthLive().setValue((int) (5 / difficulty.getValue()));
+        gameScreenCurr.getPlayerScoreLive().setValue(playerScore);
     }
     // return player name
     public MutableLiveData<String> getPlayerNameLive() {
@@ -32,5 +34,9 @@ public class GameScreenViewModel extends ViewModel {
     // return player sprite ID selection
     public MutableLiveData<Integer> getPlayerSpriteIDLive() {
         return gameScreenCurr.getPlayerSpriteIDLive();
+    }
+
+    public MutableLiveData<Integer> getPlayerScoreLive() {
+        return gameScreenCurr.getPlayerScoreLive();
     }
 }
