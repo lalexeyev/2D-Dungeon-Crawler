@@ -1,18 +1,20 @@
 package com.example.cs2340c_team22.views;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.lifecycle.ViewModelProvider;
-
 import android.content.Intent;
 import android.graphics.drawable.AnimationDrawable;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.os.Handler;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.cs2340c_team22.R;
 import com.example.cs2340c_team22.viewmodels.ConfigViewModel;
 import com.example.cs2340c_team22.viewmodels.GameScreenViewModel;
+
 
 public class GameScreenActivity extends AppCompatActivity {
 
@@ -23,6 +25,8 @@ public class GameScreenActivity extends AppCompatActivity {
     private ImageView playerSpriteImageView;
 
     private TextView playerScoreView;
+    private int playerScore = 100;
+    private Handler handler = new Handler();
     private AnimationDrawable spriteAnimation;
 
     @Override
@@ -92,10 +96,35 @@ public class GameScreenActivity extends AppCompatActivity {
         // create button to switch to end screen
         Button endScreenButton = findViewById(R.id.endButton);
         // switch view to end screen when pressed
+
+        // Starts countdown for playerScore
+        startScoreDecrement();
+
         endScreenButton.setOnClickListener(v -> {
             Intent switchScreenToEnd = new Intent(GameScreenActivity.this, EndScreenActivity.class);
             startActivity(switchScreenToEnd);
         });
 
     }
+
+    // Countdown score from 100 to 0
+    private void startScoreDecrement() {
+        handler.postDelayed(new Runnable() {
+
+            public void run() {
+                playerScore--;
+                // Update scoreView
+                String userScoreConcat = "Score: " + playerScore;
+                playerScoreView.setText(userScoreConcat);
+
+                if (playerScore > 0) {
+                    handler.postDelayed(this, 1000);
+                }
+            }
+
+        }, 2000);
+    }
+
+
+
 }
