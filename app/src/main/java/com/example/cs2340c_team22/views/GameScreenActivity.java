@@ -1,6 +1,7 @@
 package com.example.cs2340c_team22.views;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.ViewModelProvider;
 
 import android.content.Intent;
@@ -11,6 +12,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.example.cs2340c_team22.R;
+import com.example.cs2340c_team22.databinding.ActivityGameScreenBinding;
 import com.example.cs2340c_team22.viewmodels.ConfigViewModel;
 import com.example.cs2340c_team22.viewmodels.GameScreenViewModel;
 
@@ -26,9 +28,10 @@ public class GameScreenActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_game_screen);
-
-        // initialize text/image views
+        // use data binding for the layout
+        ActivityGameScreenBinding gameScreenBinding = DataBindingUtil.setContentView(this,
+                                                                    R.layout.activity_game_screen);
+        // initialize textViews and ImageViews
         playerNameTextView = findViewById(R.id.playerName);
         playerDifficultyTextView = findViewById(R.id.playerDifficulty);
         playerHealthTextView = findViewById(R.id.playerHealth);
@@ -37,48 +40,52 @@ public class GameScreenActivity extends AppCompatActivity {
         // obtain reference to view model to update livedata
         updateGameViewModel =  new ViewModelProvider(this).get(GameScreenViewModel.class);
 
+        // set binding to viewModel
+        gameScreenBinding.setViewModel(updateGameViewModel);
+        gameScreenBinding.setLifecycleOwner(this);
+
         // create intent
         Intent pullFromConfig = getIntent();
 
         // pull data from ConfigScreen
         String playerNameInput = pullFromConfig.getStringExtra("playerName");
-        double difficultyValInput = pullFromConfig.getDoubleExtra("difficulty", 0.5);
+        double difficultyValInput = pullFromConfig.getDoubleExtra("difficulty", 1.0);
         int spriteID = pullFromConfig.getIntExtra("playerSprite", 0);
 
         // calculate difficulty enum
         ConfigViewModel.Difficulty playerDifficulty;
         if (difficultyValInput == 0.5) {
-            playerDifficulty = ConfigViewModel.Difficulty.HARD;
+            playerDifficulty = ConfigViewModel.Difficulty.EASY;
         } else if (difficultyValInput == 0.75) {
             playerDifficulty = ConfigViewModel.Difficulty.MEDIUM;
         } else {
-            playerDifficulty = ConfigViewModel.Difficulty.EASY;
+            playerDifficulty = ConfigViewModel.Difficulty.HARD;
         }
 
-        //pre set data based on config screen data
+        // pre set data based on config screen data
         String nameConcat = "Player Name: " + playerNameInput;
         playerNameTextView.setText(nameConcat);
         String difficultyConcat = "Difficulty: " + playerDifficulty.name();
         playerDifficultyTextView.setText(difficultyConcat);
-        playerHealthTextView.setText(String.valueOf(((int) (5 / playerDifficulty.getValue()))));
+        playerHealthTextView.setText(String.valueOf(((int) (10 * playerDifficulty.getValue()))));
         playerSpriteImageView.setImageResource(spriteID);
 
         // initialize viewModel
         updateGameViewModel.init(playerNameInput, playerDifficulty, spriteID);
 
         // observe and update live data upon changes
-        updateGameViewModel.getPlayerNameLive().observe(this, playerName -> {
+        updateGameViewModel.getPlayerName().observe(this, playerName -> {
             String nameInput = "Player Name: " + playerName;
             playerNameTextView.setText(nameInput);
         });
-        updateGameViewModel.getPlayerDifficultyLive().observe(this,
+        updateGameViewModel.getPlayerDifficulty().observe(this,
                 difficulty -> {
                     String difficultyInput = "Difficulty: " + difficulty.name();
                     playerDifficultyTextView.setText(difficultyInput);
                     playerHealthTextView.setText(String.valueOf(((int)
-                                                            (5 / difficulty.getValue()))));
+                                                            (10 * difficulty.getValue()))));
                 });
-        updateGameViewModel.getPlayerSpriteIDLive().observe(this, spriteIDChange -> {
+        updateGameViewModel.getPlayerSpriteID().observe(this, spriteIDChange -> {
             playerSpriteImageView.setImageResource(spriteIDChange);
         });
 
