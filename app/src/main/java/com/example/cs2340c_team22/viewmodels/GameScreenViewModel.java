@@ -1,36 +1,59 @@
 package com.example.cs2340c_team22.viewmodels;
+
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.example.cs2340c_team22.models.GameScreenModel;
+import com.example.cs2340c_team22.models.PlayerModel;
 
 public class GameScreenViewModel extends ViewModel {
-    private GameScreenModel gameScreenCurr;
+    private PlayerModel gameScreenCurr;
 
     // constructor initializes model object
     public GameScreenViewModel() {
-        gameScreenCurr = new GameScreenModel();
+        gameScreenCurr = PlayerModel.getPlayer();
     }
 
     // method to initialize data in model
     public void init(String playerName, ConfigViewModel.Difficulty difficulty, int playerSpriteID) {
-        gameScreenCurr.getPlayerNameLive().setValue(playerName);
-        gameScreenCurr.getPlayerDifficultyLive().setValue(difficulty);
-        gameScreenCurr.getPlayerSpriteIDLive().setValue(playerSpriteID);
-        gameScreenCurr.getPlayerHealthLive().setValue((int) (5 / difficulty.getValue()));
+        gameScreenCurr.setPlayerName(playerName);
+        gameScreenCurr.setPlayerDifficulty(difficulty);
+        gameScreenCurr.setPlayerSpriteID(playerSpriteID);
+        gameScreenCurr.setPlayerHealth((int) (10 * difficulty.getValue()));
     }
     // return player name
-    public MutableLiveData<String> getPlayerNameLive() {
-        return gameScreenCurr.getPlayerNameLive();
+    public MutableLiveData<String> getPlayerName() {
+        return gameScreenCurr.getPlayerName();
+    }
+
+    // setter method for player name
+    public void setPlayerName(String name) {
+        gameScreenCurr.setPlayerName(name);
     }
 
     // return player difficulty
-    public MutableLiveData<ConfigViewModel.Difficulty> getPlayerDifficultyLive() {
-        return gameScreenCurr.getPlayerDifficultyLive();
+    public MutableLiveData<ConfigViewModel.Difficulty> getPlayerDifficulty() {
+        return gameScreenCurr.getPlayerDifficulty();
+    }
+
+    // setter method for difficulty, automatically updates health
+    public void setPlayerDifficulty(ConfigViewModel.Difficulty difficulty) {
+        gameScreenCurr.setPlayerDifficulty(difficulty);
+        int newHealth = (int) (10 * difficulty.getValue());
+        gameScreenCurr.setPlayerHealth(newHealth);
+    }
+
+    // return player health
+    public MutableLiveData<Integer> getPlayerHealth() {
+        return gameScreenCurr.getPlayerHealth();
     }
 
     // return player sprite ID selection
-    public MutableLiveData<Integer> getPlayerSpriteIDLive() {
-        return gameScreenCurr.getPlayerSpriteIDLive();
+    public MutableLiveData<Integer> getPlayerSpriteID() {
+        return gameScreenCurr.getPlayerSpriteID();
+    }
+
+    // setter method for spriteID selection
+    public void setSpriteID(int spriteID) {
+        gameScreenCurr.setPlayerSpriteID(spriteID);
     }
 }

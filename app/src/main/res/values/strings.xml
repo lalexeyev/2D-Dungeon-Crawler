@@ -7,11 +7,8 @@
     <string name="start_button_text">Start Game</string>
     <string name="quit_button_text">Quit Game</string>
     <string name="player_name_input_hint">Player name…</string>
-    <string name="player_name_placeholder">Player Name: </string>
-    <string name="difficulty_placeholder">Difficulty: </string>
-    <string name="health_placeholder">Health: </string>
     <string name="end_screen_button">END GAME</string>
-    <string name="character_sprite_placeholder">Avatar</string>
+    <string name="character_sprite_placeholder">Player Sprite</string>
     <string name="begin_button_placeholder">Begin</string>
     <string name="sprite_select_next_description">Go to next sprite</string>
     <string name="sprite_select_prev_description">Go to previous sprite</string>
