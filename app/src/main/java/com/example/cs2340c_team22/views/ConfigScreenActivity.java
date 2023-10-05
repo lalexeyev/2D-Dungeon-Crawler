@@ -1,6 +1,7 @@
 package com.example.cs2340c_team22.views;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 
 import android.content.Intent;
 import android.graphics.drawable.AnimationDrawable;
@@ -14,20 +15,13 @@ import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import com.example.cs2340c_team22.R;
+import com.example.cs2340c_team22.viewmodels.ConfigViewModel;
 
 public class ConfigScreenActivity extends AppCompatActivity {
 
-    private final int[] spriteList = new int[] {
-        R.drawable.dwarf_m_idle_anim,
-        R.drawable.knight_f_idle_anim,
-        R.drawable.wizzard_f_idle_anim
-    };
-
-    private int chosenSprite = 0;  // The index of the chosen sprite in spriteList
-
+    private ConfigViewModel configViewModel;
     private EditText playerNameInput;
     private ImageView chosenSpriteDisplay;
-    private AnimationDrawable chosenSpriteAnimation;
     private TextView errorMessageDisplay;
 
 
@@ -35,6 +29,8 @@ public class ConfigScreenActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_config_screen);
+
+        configViewModel = new ViewModelProvider(this).get(ConfigViewModel.class);
 
         Button beginButton = findViewById(R.id.beginButton);
         ImageButton selectNextSpriteButton = findViewById(R.id.spriteChooseNext);
@@ -46,12 +42,17 @@ public class ConfigScreenActivity extends AppCompatActivity {
         chosenSpriteDisplay = findViewById(R.id.chosenSpriteDisplay);
         errorMessageDisplay = findViewById(R.id.configErrorMessageDisplay);
 
-        chosenSpriteDisplay.setImageResource(spriteList[chosenSprite]);
-        chosenSpriteAnimation = (AnimationDrawable) chosenSpriteDisplay.getDrawable();
-        chosenSpriteAnimation.start();
-
         selectNextSpriteButton.setOnClickListener(onNewSpriteSelected(false));
         selectPrevSpriteButton.setOnClickListener(onNewSpriteSelected(true));
+
+        configViewModel.getPlayerSprite().observe(this, newSprite -> {
+            int sprite = newSprite != null ? newSprite : R.drawable.dwarf_m_idle_anim;
+
+            chosenSpriteDisplay.setImageResource(sprite);
+            AnimationDrawable spriteAnimation =
+                (AnimationDrawable) chosenSpriteDisplay.getDrawable();
+            spriteAnimation.start();
+        });
     }
 
     private View.OnClickListener onStartButtonPressed() {
@@ -83,7 +84,7 @@ public class ConfigScreenActivity extends AppCompatActivity {
             Intent game = new Intent(ConfigScreenActivity.this, GameScreenActivity.class);
             game.putExtra("difficulty", difficulty);
             game.putExtra("playerName", playerName);
-            game.putExtra("playerSprite", spriteList[chosenSprite]);
+            game.putExtra("playerSprite", configViewModel.getPlayerSprite().getValue());
             startActivity(game);
 
             finish();
@@ -91,20 +92,6 @@ public class ConfigScreenActivity extends AppCompatActivity {
     }
 
     private View.OnClickListener onNewSpriteSelected(boolean selectPrevious) {
-        return view -> {
-            // % spriteList.length ensures that the index does not go out of bounds
-            chosenSprite = (
-                selectPrevious
-                    // If going backwards and chosenSprite == 0, add (spriteList.length - 1)
-                    // to go to the last sprite in spriteList
-                    ? chosenSprite + (chosenSprite == 0 ? (spriteList.length - 1) : -1)
-                    : chosenSprite + 1
-                ) % spriteList.length;
-
-            chosenSpriteAnimation.stop();
-            chosenSpriteDisplay.setImageResource(spriteList[chosenSprite]);
-            chosenSpriteAnimation = (AnimationDrawable) chosenSpriteDisplay.getDrawable();
-            chosenSpriteAnimation.start();
-        };
+        return view -> configViewModel.selectNewSprite(selectPrevious);
     }
 }
