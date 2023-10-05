@@ -35,8 +35,10 @@ public class ConfigScreenActivity extends AppCompatActivity {
         Button beginButton = findViewById(R.id.beginButton);
         ImageButton selectNextSpriteButton = findViewById(R.id.spriteChooseNext);
         ImageButton selectPrevSpriteButton = findViewById(R.id.spriteChoosePrev);
+        RadioGroup difficultyRadioGroup = findViewById(R.id.difficultySelector);
 
         beginButton.setOnClickListener(onStartButtonPressed());
+        difficultyRadioGroup.setOnCheckedChangeListener(onDifficultySelected());
 
         playerNameInput = findViewById(R.id.playerNameInput);
         chosenSpriteDisplay = findViewById(R.id.chosenSpriteDisplay);
@@ -57,15 +59,6 @@ public class ConfigScreenActivity extends AppCompatActivity {
 
     private View.OnClickListener onStartButtonPressed() {
         return view -> {
-            // Set difficulty based on selected
-            RadioGroup difficultyRadioGroup = findViewById(R.id.difficultySelector);
-            double difficulty = 0.5;
-            if (difficultyRadioGroup.getCheckedRadioButtonId() == R.id.mediumButton) {
-                difficulty = 0.75;
-            } else if (difficultyRadioGroup.getCheckedRadioButtonId() == R.id.hardButton) {
-                difficulty = 1;
-            }
-
             // Player name cannot be null, empty, or whitespace
             if (!configViewModel.validatePlayerName(playerNameInput.getText())) {
                 errorMessageDisplay.setText(R.string.null_name_error_message);
@@ -75,7 +68,7 @@ public class ConfigScreenActivity extends AppCompatActivity {
 
             // Update GameActivity.class
             Intent game = new Intent(ConfigScreenActivity.this, GameScreenActivity.class);
-            game.putExtra("difficulty", difficulty);
+            game.putExtra("difficulty", configViewModel.getDifficulty().getValue());
             game.putExtra("playerName", playerName);
             game.putExtra("playerSprite", configViewModel.getPlayerSprite().getValue());
             startActivity(game);
@@ -86,5 +79,9 @@ public class ConfigScreenActivity extends AppCompatActivity {
 
     private View.OnClickListener onNewSpriteSelected(boolean selectPrevious) {
         return view -> configViewModel.selectNewSprite(selectPrevious);
+    }
+
+    private RadioGroup.OnCheckedChangeListener onDifficultySelected() {
+        return (radioGroup, checkedId) -> configViewModel.setDifficulty(checkedId);
     }
 }
