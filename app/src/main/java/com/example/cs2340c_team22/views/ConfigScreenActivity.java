@@ -67,18 +67,11 @@ public class ConfigScreenActivity extends AppCompatActivity {
             }
 
             // Player name cannot be null, empty, or whitespace
-            if (playerNameInput.getText() == null) {
+            if (!configViewModel.validatePlayerName(playerNameInput.getText())) {
                 errorMessageDisplay.setText(R.string.null_name_error_message);
                 return;
             }
-
             String playerName = playerNameInput.getText().toString();
-            if (playerName.trim().equals("")) {
-                // Should have trimmed out all whitespace characters,
-                // leaving only ""
-                errorMessageDisplay.setText(R.string.empty_name_error_message);
-                return;
-            }
 
             // Update GameActivity.class
             Intent game = new Intent(ConfigScreenActivity.this, GameScreenActivity.class);
