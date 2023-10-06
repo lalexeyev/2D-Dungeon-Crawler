@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.os.Handler;
 
 import com.example.cs2340c_team22.R;
 import com.example.cs2340c_team22.databinding.ActivityGameScreenBinding;
@@ -99,6 +100,9 @@ public class GameScreenActivity extends AppCompatActivity {
         spriteAnimation = (AnimationDrawable) playerSpriteImageView.getDrawable();
         spriteAnimation.start();
 
+        // start score decrement method
+        startScoreDecrement();
+
         // create button to switch to end screen
         Button endScreenButton = findViewById(R.id.endButton);
         // switch view to end screen when pressed
@@ -108,4 +112,26 @@ public class GameScreenActivity extends AppCompatActivity {
         });
 
     }
+
+    // creates a handler needed for score decrement method
+    private Handler handler = new Handler();
+    // method to decrease score starting at 100
+    private void startScoreDecrement() {
+
+        handler.postDelayed(new Runnable() {
+
+            public void run() {
+                playerScore--;
+                // Update scoreView
+                String userScoreConcat = "Score: " + playerScore;
+                playerScoreView.setText(userScoreConcat);
+
+                if (playerScore > 0) {
+                    handler.postDelayed(this, 1000);
+                }
+            }
+
+        }, 1000);
+    }
+
 }
