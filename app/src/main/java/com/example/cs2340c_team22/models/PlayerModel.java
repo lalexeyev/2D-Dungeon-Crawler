@@ -10,6 +10,8 @@ public class PlayerModel {
     private MutableLiveData<Integer> playerHealth = new MutableLiveData<>();
     private MutableLiveData<Integer> playerSpriteID = new MutableLiveData<>();
 
+    private MutableLiveData<Integer> playerScore = new MutableLiveData<>();
+
     private static PlayerModel playerInstance;
 
     // default constructor
@@ -66,4 +68,10 @@ public class PlayerModel {
     public void setPlayerSpriteID(int spriteID) {
         playerSpriteID.setValue(spriteID);
     }
+
+    // return player Score
+    public MutableLiveData<Integer> getPlayerScore() {return playerScore;}
+
+    // setter method for player Score
+    public void setPlayerScore(int score) { playerScore.setValue(score);}
 }

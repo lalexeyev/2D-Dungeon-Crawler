@@ -25,6 +25,9 @@ public class GameScreenActivity extends AppCompatActivity {
     private ImageView playerSpriteImageView;
     private AnimationDrawable spriteAnimation;
 
+    private TextView playerScoreView;
+    private int playerScore = 100;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -36,6 +39,7 @@ public class GameScreenActivity extends AppCompatActivity {
         playerDifficultyTextView = findViewById(R.id.playerDifficulty);
         playerHealthTextView = findViewById(R.id.playerHealth);
         playerSpriteImageView = findViewById(R.id.sprite);
+        playerScoreView = findViewById(R.id.playerScore);
 
         // obtain reference to view model to update livedata
         updateGameViewModel =  new ViewModelProvider(this).get(GameScreenViewModel.class);
@@ -69,6 +73,8 @@ public class GameScreenActivity extends AppCompatActivity {
         playerDifficultyTextView.setText(difficultyConcat);
         playerHealthTextView.setText(String.valueOf(((int) (10 * playerDifficulty.getValue()))));
         playerSpriteImageView.setImageResource(spriteID);
+        String scoreConcat = "Score: " + playerScore;
+        playerScoreView.setText(scoreConcat);
 
         // initialize viewModel
         updateGameViewModel.init(playerNameInput, playerDifficulty, spriteID);
