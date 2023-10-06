@@ -121,7 +121,7 @@ public class GameScreenActivity extends AppCompatActivity {
         handler.postDelayed(new Runnable() {
 
             public void run() {
-                playerScore--;
+                playerScore = updateGameViewModel.decrementScore(playerScore);
                 // Update scoreView
                 String userScoreConcat = "Score: " + playerScore;
                 playerScoreView.setText(userScoreConcat);

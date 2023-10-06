@@ -20,6 +20,15 @@ public class GameScreenViewModel extends ViewModel {
         gameScreenCurr.setPlayerSpriteID(playerSpriteID);
         gameScreenCurr.setPlayerHealth((int) (10 * difficulty.getValue()));
     }
+
+    // decrements score by 1
+    public int decrementScore(int score) {
+        if (score > 0) {
+            score = score - 1;
+        }
+        return score;
+    }
+
     // return player name
     public MutableLiveData<String> getPlayerName() {
         return gameScreenCurr.getPlayerName();
