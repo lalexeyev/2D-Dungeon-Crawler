@@ -78,7 +78,7 @@ public class GameScreenActivity extends AppCompatActivity {
         playerScoreView.setText(scoreConcat);
 
         // initialize viewModel
-        updateGameViewModel.init(playerNameInput, playerDifficulty, spriteID);
+        updateGameViewModel.init(playerNameInput, playerDifficulty, spriteID, playerScore);
 
         // observe and update live data upon changes
         updateGameViewModel.getPlayerName().observe(this, playerName -> {
@@ -96,12 +96,17 @@ public class GameScreenActivity extends AppCompatActivity {
             playerSpriteImageView.setImageResource(spriteIDChange);
         });
 
+        // observe score changes
+        updateGameViewModel.startScoreDecrement();
+        updateGameViewModel.getPlayerScore().observe(this, playerScore -> {
+            String userScoreConcat = "Score: " + playerScore;
+            playerScoreView.setText(userScoreConcat);
+        } );
+
         // create animation for playerSprite
         spriteAnimation = (AnimationDrawable) playerSpriteImageView.getDrawable();
         spriteAnimation.start();
 
-        // start score decrement method
-        startScoreDecrement();
 
         // create button to switch to end screen
         Button endScreenButton = findViewById(R.id.endButton);
@@ -113,25 +118,6 @@ public class GameScreenActivity extends AppCompatActivity {
 
     }
 
-    // creates a handler needed for score decrement method
-    private Handler handler = new Handler();
-    // method to decrease score starting at 100
-    private void startScoreDecrement() {
 
-        handler.postDelayed(new Runnable() {
-
-            public void run() {
-                playerScore = updateGameViewModel.decrementScore(playerScore);
-                // Update scoreView
-                String userScoreConcat = "Score: " + playerScore;
-                playerScoreView.setText(userScoreConcat);
-
-                if (playerScore > 0) {
-                    handler.postDelayed(this, 1000);
-                }
-            }
-
-        }, 1000);
-    }
 
 }
