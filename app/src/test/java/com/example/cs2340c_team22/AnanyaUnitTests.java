@@ -12,4 +12,10 @@ public class AnanyaUnitTests {
         boolean returnedName = test.setPlayerName(null);
         assertEquals(false, returnedName);
     }
+    @Test
+    public void name_isWhiteSpace() {
+        ConfigModel test = ConfigModel.getInstance();
+        boolean returnedName = test.setPlayerName("");
+        assertEquals(false, returnedName);
+    }
 }
