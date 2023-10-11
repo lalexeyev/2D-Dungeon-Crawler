@@ -77,6 +77,7 @@ public class GameScreenActivity extends AppCompatActivity {
         playerHealthTextView.setText(String.valueOf(((int) (10 * playerDifficulty.getValue()))));
         playerSpriteImageView.setImageResource(spriteID);
         gameMapDisplay.setImageResource(R.drawable.room1);
+        gameMapDisplay.setTag(R.drawable.room1);
         String scoreConcat = "Score: " + playerScore;
         playerScoreView.setText(scoreConcat);
 
@@ -121,6 +122,16 @@ public class GameScreenActivity extends AppCompatActivity {
 
         // create button to go to next map
         Button nextMapButton = findViewById(R.id.nextMapButton);
+
+        nextMapButton.setOnClickListener(v -> {
+            int drawableId = (Integer)gameMapDisplay.getTag();
+
+            // using tags to change to correct room
+            if (drawableId == 2131165414) {
+                gameMapDisplay.setImageResource(R.drawable.room2);
+                gameMapDisplay.setTag(R.drawable.room2);
+            }
+        });
 
     }
 
