@@ -130,6 +130,9 @@ public class GameScreenActivity extends AppCompatActivity {
             if (drawableId == 2131165414) {
                 gameMapDisplay.setImageResource(R.drawable.room2);
                 gameMapDisplay.setTag(R.drawable.room2);
+            } else if (drawableId == 2131165423) {
+                gameMapDisplay.setImageResource(R.drawable.room3);
+                gameMapDisplay.setTag(R.drawable.room3);
             }
         });
 
