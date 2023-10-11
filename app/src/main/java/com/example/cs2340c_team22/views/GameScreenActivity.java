@@ -24,6 +24,7 @@ public class GameScreenActivity extends AppCompatActivity {
     private TextView playerDifficultyTextView;
     private TextView playerHealthTextView;
     private ImageView playerSpriteImageView;
+    private ImageView gameMapDisplay;
     private AnimationDrawable spriteAnimation;
 
     private TextView playerScoreView;
@@ -41,6 +42,7 @@ public class GameScreenActivity extends AppCompatActivity {
         playerHealthTextView = findViewById(R.id.playerHealth);
         playerSpriteImageView = findViewById(R.id.sprite);
         playerScoreView = findViewById(R.id.playerScore);
+        gameMapDisplay = findViewById(R.id.gameMapDisplay);
 
         // obtain reference to view model to update livedata
         updateGameViewModel =  new ViewModelProvider(this).get(GameScreenViewModel.class);
@@ -74,6 +76,7 @@ public class GameScreenActivity extends AppCompatActivity {
         playerDifficultyTextView.setText(difficultyConcat);
         playerHealthTextView.setText(String.valueOf(((int) (10 * playerDifficulty.getValue()))));
         playerSpriteImageView.setImageResource(spriteID);
+        gameMapDisplay.setImageResource(R.drawable.room1);
         String scoreConcat = "Score: " + playerScore;
         playerScoreView.setText(scoreConcat);
 
@@ -115,6 +118,9 @@ public class GameScreenActivity extends AppCompatActivity {
             Intent switchScreenToEnd = new Intent(GameScreenActivity.this, EndScreenActivity.class);
             startActivity(switchScreenToEnd);
         });
+
+        // create button to go to next map
+        Button nextMapButton = findViewById(R.id.nextMapButton);
 
     }
 
