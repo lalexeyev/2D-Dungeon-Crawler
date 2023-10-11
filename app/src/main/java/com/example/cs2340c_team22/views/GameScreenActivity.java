@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.os.Handler;
 
 import com.example.cs2340c_team22.R;
 import com.example.cs2340c_team22.databinding.ActivityGameScreenBinding;
@@ -25,6 +26,9 @@ public class GameScreenActivity extends AppCompatActivity {
     private ImageView playerSpriteImageView;
     private AnimationDrawable spriteAnimation;
 
+    private TextView playerScoreView;
+    private int playerScore = 100;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -36,6 +40,7 @@ public class GameScreenActivity extends AppCompatActivity {
         playerDifficultyTextView = findViewById(R.id.playerDifficulty);
         playerHealthTextView = findViewById(R.id.playerHealth);
         playerSpriteImageView = findViewById(R.id.sprite);
+        playerScoreView = findViewById(R.id.playerScore);
 
         // obtain reference to view model to update livedata
         updateGameViewModel =  new ViewModelProvider(this).get(GameScreenViewModel.class);
@@ -69,9 +74,11 @@ public class GameScreenActivity extends AppCompatActivity {
         playerDifficultyTextView.setText(difficultyConcat);
         playerHealthTextView.setText(String.valueOf(((int) (10 * playerDifficulty.getValue()))));
         playerSpriteImageView.setImageResource(spriteID);
+        String scoreConcat = "Score: " + playerScore;
+        playerScoreView.setText(scoreConcat);
 
         // initialize viewModel
-        updateGameViewModel.init(playerNameInput, playerDifficulty, spriteID);
+        updateGameViewModel.init(playerNameInput, playerDifficulty, spriteID, playerScore);
 
         // observe and update live data upon changes
         updateGameViewModel.getPlayerName().observe(this, playerName -> {
@@ -89,9 +96,17 @@ public class GameScreenActivity extends AppCompatActivity {
             playerSpriteImageView.setImageResource(spriteIDChange);
         });
 
+        // observe score changes
+        updateGameViewModel.startScoreDecrement();
+        updateGameViewModel.getPlayerScore().observe(this, playerScore -> {
+            String userScoreConcat = "Score: " + playerScore;
+            playerScoreView.setText(userScoreConcat);
+        } );
+
         // create animation for playerSprite
         spriteAnimation = (AnimationDrawable) playerSpriteImageView.getDrawable();
         spriteAnimation.start();
+
 
         // create button to switch to end screen
         Button endScreenButton = findViewById(R.id.endButton);
@@ -102,4 +117,7 @@ public class GameScreenActivity extends AppCompatActivity {
         });
 
     }
+
+
+
 }

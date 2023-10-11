@@ -1,5 +1,7 @@
 package com.example.cs2340c_team22.viewmodels;
 
+import android.text.Editable;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
@@ -50,8 +52,8 @@ public class ConfigViewModel extends ViewModel {
         }
     }
 
-    public boolean validatePlayerName(String name) {
-        return (name != null) && (!name.trim().equals(""));
+    public boolean validatePlayerName(Editable name) {
+        return (name != null) && (!name.toString().trim().equals(""));
     }
 
     public enum Difficulty {
