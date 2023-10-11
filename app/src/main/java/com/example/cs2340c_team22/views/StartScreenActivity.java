@@ -19,6 +19,9 @@ public class StartScreenActivity extends AppCompatActivity {
         Button quitButton = findViewById(R.id.quit_game_button);
         startButton.setOnClickListener(onStartButtonClicked());
         quitButton.setOnClickListener(onQuitButtonClicked());
+        if (getIntent().getBooleanExtra("EXIT", false)) {
+            finishAffinity();
+        }
     }
 
     private View.OnClickListener onStartButtonClicked() {
@@ -29,8 +32,12 @@ public class StartScreenActivity extends AppCompatActivity {
     }
 
     private View.OnClickListener onQuitButtonClicked() {
-        return view -> finishAndRemoveTask();
+        return view -> {
+            Intent intitalSceenIntent = new Intent(this, StartScreenActivity.class);
+            intitalSceenIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            intitalSceenIntent.putExtra("EXIT", true);
+            startActivity(intitalSceenIntent);
+        };
     }
-
 }
 
