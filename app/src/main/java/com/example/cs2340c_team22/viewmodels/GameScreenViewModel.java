@@ -1,5 +1,6 @@
 package com.example.cs2340c_team22.viewmodels;
 
+import android.os.Handler;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
@@ -14,12 +15,32 @@ public class GameScreenViewModel extends ViewModel {
     }
 
     // method to initialize data in model
-    public void init(String playerName, ConfigViewModel.Difficulty difficulty, int playerSpriteID) {
+    public void init(String playerName, ConfigViewModel.Difficulty difficulty, int playerSpriteID,
+                     int playerScore) {
         gameScreenCurr.setPlayerName(playerName);
         gameScreenCurr.setPlayerDifficulty(difficulty);
         gameScreenCurr.setPlayerSpriteID(playerSpriteID);
         gameScreenCurr.setPlayerHealth((int) (10 * difficulty.getValue()));
+        gameScreenCurr.setPlayerScore(playerScore);
     }
+
+    // Decrement score by 1 every second
+    public void startScoreDecrement() {
+        Handler handler = new Handler();
+        handler.postDelayed(new Runnable() {
+            public void run() {
+                int playerScore = getPlayerScore().getValue();
+                playerScore--;
+                setPlayerScore(playerScore);
+
+                if (playerScore > 0) {
+                    handler.postDelayed(this, 1000);
+                }
+            }
+        }, 1000);
+    }
+
+
     // return player name
     public MutableLiveData<String> getPlayerName() {
         return gameScreenCurr.getPlayerName();
@@ -56,4 +77,12 @@ public class GameScreenViewModel extends ViewModel {
     public void setSpriteID(int spriteID) {
         gameScreenCurr.setPlayerSpriteID(spriteID);
     }
+
+    // getter and setter for player Score
+    public MutableLiveData<Integer> getPlayerScore() { return gameScreenCurr.getPlayerScore(); }
+
+    public void setPlayerScore(int score) {
+        gameScreenCurr.setPlayerScore(score);
+    }
+
 }
