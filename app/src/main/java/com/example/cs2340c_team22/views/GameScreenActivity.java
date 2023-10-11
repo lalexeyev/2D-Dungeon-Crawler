@@ -10,7 +10,6 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.os.Handler;
 
 import com.example.cs2340c_team22.R;
 import com.example.cs2340c_team22.databinding.ActivityGameScreenBinding;
@@ -77,6 +76,7 @@ public class GameScreenActivity extends AppCompatActivity {
         playerHealthTextView.setText(String.valueOf(((int) (10 * playerDifficulty.getValue()))));
         playerSpriteImageView.setImageResource(spriteID);
         gameMapDisplay.setImageResource(R.drawable.room1);
+        gameMapDisplay.setTag(R.drawable.room1);
         String scoreConcat = "Score: " + playerScore;
         playerScoreView.setText(scoreConcat);
 
@@ -97,6 +97,10 @@ public class GameScreenActivity extends AppCompatActivity {
                 });
         updateGameViewModel.getPlayerSpriteID().observe(this, spriteIDChange -> {
             playerSpriteImageView.setImageResource(spriteIDChange);
+
+            // create animation for playerSprite
+            spriteAnimation = (AnimationDrawable) playerSpriteImageView.getDrawable();
+            spriteAnimation.start();
         });
 
         // observe score changes
@@ -104,12 +108,7 @@ public class GameScreenActivity extends AppCompatActivity {
         updateGameViewModel.getPlayerScore().observe(this, playerScore -> {
             String userScoreConcat = "Score: " + playerScore;
             playerScoreView.setText(userScoreConcat);
-        } );
-
-        // create animation for playerSprite
-        spriteAnimation = (AnimationDrawable) playerSpriteImageView.getDrawable();
-        spriteAnimation.start();
-
+        });
 
         // create button to switch to end screen
         Button endScreenButton = findViewById(R.id.endButton);
@@ -121,6 +120,19 @@ public class GameScreenActivity extends AppCompatActivity {
 
         // create button to go to next map
         Button nextMapButton = findViewById(R.id.nextMapButton);
+
+        nextMapButton.setOnClickListener(v -> {
+            int drawableId = (Integer) gameMapDisplay.getTag();
+
+            // using tags to change to correct room
+            if (drawableId == R.drawable.room1) {
+                gameMapDisplay.setImageResource(R.drawable.room2);
+                gameMapDisplay.setTag(R.drawable.room2);
+            } else if (drawableId == R.drawable.room2) {
+                gameMapDisplay.setImageResource(R.drawable.room3);
+                gameMapDisplay.setTag(R.drawable.room3);
+            }
+        });
 
     }
 
