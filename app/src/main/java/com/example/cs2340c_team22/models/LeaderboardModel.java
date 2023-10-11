@@ -6,7 +6,7 @@ public class LeaderboardModel {
     private static LeaderboardModel leaderboardInstance;
 
     // default constructor
-    public LeaderboardModel() {
+    private LeaderboardModel() {
     }
 
     public static LeaderboardModel createLeaderboard() {
