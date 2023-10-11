@@ -7,20 +7,20 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.cs2340c_team22.R;
+import com.example.cs2340c_team22.models.ConfigModel;
 
 public class ConfigViewModel extends ViewModel {
 
-    private final int[] spriteList = new int[] {
-        R.drawable.dwarf_m_idle_anim,
-        R.drawable.knight_f_idle_anim,
-        R.drawable.wizzard_f_idle_anim
-    };
-    private int currentSpriteIndex = 0;
+    private final ConfigModel configModel;
 
-    private final MutableLiveData<Integer> playerSprite =
-        new MutableLiveData<>(spriteList[0]);
-    private final MutableLiveData<Difficulty> difficulty =
-        new MutableLiveData<>(Difficulty.EASY);
+    private final MutableLiveData<Integer> playerSprite;
+    private final MutableLiveData<Difficulty> difficulty;
+
+    public ConfigViewModel() {
+        this.configModel = ConfigModel.getInstance();
+        this.playerSprite = new MutableLiveData<>(configModel.getCurrentSprite());
+        this.difficulty = new MutableLiveData<>(configModel.getDifficulty());
+    }
 
     public LiveData<Integer> getPlayerSprite() {
         return playerSprite;
@@ -30,30 +30,32 @@ public class ConfigViewModel extends ViewModel {
     }
 
     public void selectNewSprite(boolean selectPrevious) {
-        currentSpriteIndex =
-            // % spriteList.length ensures that the index does not go out of bounds
-            (
-                selectPrevious
-                    // If going backwards and chosenSprite == 0, add (spriteList.length - 1)
-                    // to go to the last sprite in spriteList
-                    ? currentSpriteIndex + (currentSpriteIndex == 0 ? (spriteList.length - 1) : -1)
-                    : currentSpriteIndex + 1
-            ) % spriteList.length;
-        playerSprite.setValue(spriteList[currentSpriteIndex]);
+        configModel.selectNewSprite(selectPrevious);
+        playerSprite.setValue(configModel.getCurrentSprite());
     }
 
     public void setDifficulty(int selectedButton) {
         if (selectedButton == R.id.hardButton) {
-            this.difficulty.setValue(Difficulty.HARD);
+            this.configModel.setDifficulty(Difficulty.HARD);
         } else if (selectedButton == R.id.mediumButton) {
-            this.difficulty.setValue(Difficulty.MEDIUM);
+            this.configModel.setDifficulty(Difficulty.MEDIUM);
         } else {
-            this.difficulty.setValue(Difficulty.EASY);
+            this.configModel.setDifficulty(Difficulty.EASY);
         }
+
+        this.difficulty.setValue(this.configModel.getDifficulty());
     }
 
-    public boolean validatePlayerName(Editable name) {
-        return (name != null) && (!name.toString().trim().equals(""));
+    public String getPlayerName() {
+        return this.configModel.getPlayerName();
+    }
+
+    public boolean changePlayerName(Editable name) {
+        if (name == null) {
+            return false;
+        }
+
+        return this.configModel.setPlayerName(name.toString());
     }
 
     public enum Difficulty {
