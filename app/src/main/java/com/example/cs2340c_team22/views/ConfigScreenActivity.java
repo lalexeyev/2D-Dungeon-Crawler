@@ -60,11 +60,11 @@ public class ConfigScreenActivity extends AppCompatActivity {
     private View.OnClickListener onStartButtonPressed() {
         return view -> {
             // Player name cannot be null, empty, or whitespace
-            if (!configViewModel.validatePlayerName(playerNameInput.getText())) {
-                errorMessageDisplay.setText(R.string.null_name_error_message);
+            if (!configViewModel.changePlayerName(playerNameInput.getText())) {
+                errorMessageDisplay.setText(R.string.invalid_name_error_message);
                 return;
             }
-            String playerName = playerNameInput.getText().toString();
+            String playerName = configViewModel.getPlayerName();
 
             // Update GameActivity.class
             Intent game = new Intent(ConfigScreenActivity.this, GameScreenActivity.class);
