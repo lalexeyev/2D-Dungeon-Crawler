@@ -1,6 +1,8 @@
 package com.example.cs2340c_team22.views;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.databinding.DataBindingUtil;
+import androidx.lifecycle.ViewModelProvider;
 
 import android.content.Intent;
 import android.graphics.drawable.AnimationDrawable;
@@ -8,65 +10,107 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.os.Handler;
 
 import com.example.cs2340c_team22.R;
+import com.example.cs2340c_team22.databinding.ActivityGameScreenBinding;
+import com.example.cs2340c_team22.viewmodels.ConfigViewModel;
+import com.example.cs2340c_team22.viewmodels.GameScreenViewModel;
 
 public class GameScreenActivity extends AppCompatActivity {
 
-    private TextView playerName;
-    private double difficultyVal;
-    private TextView difficultyDisplay;
-    private int healthVal;
-    private TextView healthDisplay;
-    private ImageView playerSpriteDisplay;
-    private int spriteID;
+    private GameScreenViewModel updateGameViewModel;
+    private TextView playerNameTextView;
+    private TextView playerDifficultyTextView;
+    private TextView playerHealthTextView;
+    private ImageView playerSpriteImageView;
+    private ImageView gameMapDisplay;
     private AnimationDrawable spriteAnimation;
+
+    private TextView playerScoreView;
+    private int playerScore = 100;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_game_screen);
+        // use data binding for the layout
+        ActivityGameScreenBinding gameScreenBinding = DataBindingUtil.setContentView(this,
+                                                                    R.layout.activity_game_screen);
+        // initialize textViews and ImageViews
+        playerNameTextView = findViewById(R.id.playerName);
+        playerDifficultyTextView = findViewById(R.id.playerDifficulty);
+        playerHealthTextView = findViewById(R.id.playerHealth);
+        playerSpriteImageView = findViewById(R.id.sprite);
+        playerScoreView = findViewById(R.id.playerScore);
+        gameMapDisplay = findViewById(R.id.gameMapDisplay);
 
-        // initialize playerName TextView
-        playerName = findViewById(R.id.playerName);
-        // pull player name data from Intent from ConfigScreen
+        // obtain reference to view model to update livedata
+        updateGameViewModel =  new ViewModelProvider(this).get(GameScreenViewModel.class);
+
+        // set binding to viewModel
+        gameScreenBinding.setViewModel(updateGameViewModel);
+        gameScreenBinding.setLifecycleOwner(this);
+
+        // create intent
         Intent pullFromConfig = getIntent();
-        String nameInput = "Player Name: " + pullFromConfig.getStringExtra("playerName");
-        //set TextView for player name
-        playerName.setText(nameInput);
 
-        // initialize difficulty TextView
-        difficultyDisplay = findViewById(R.id.playerDifficulty);
-        // pull difficulty data from Intent from ConfigScreen
-        difficultyVal = pullFromConfig.getDoubleExtra("difficulty", 0.5);
-        // use difficulty value to figure out difficulty
-        String difficultyChosen = "Difficulty: ";
-        if (difficultyVal == 1) {
-            difficultyChosen += "Hard";
-        } else if (difficultyVal == 0.75) {
-            difficultyChosen += "Medium";
+        // pull data from ConfigScreen
+        String playerNameInput = pullFromConfig.getStringExtra("playerName");
+        double difficultyValInput = pullFromConfig.getDoubleExtra("difficulty", 1.0);
+        int spriteID = pullFromConfig.getIntExtra("playerSprite", 0);
+
+        // calculate difficulty enum
+        ConfigViewModel.Difficulty playerDifficulty;
+        if (difficultyValInput == 0.5) {
+            playerDifficulty = ConfigViewModel.Difficulty.EASY;
+        } else if (difficultyValInput == 0.75) {
+            playerDifficulty = ConfigViewModel.Difficulty.MEDIUM;
         } else {
-            difficultyChosen += "Easy";
+            playerDifficulty = ConfigViewModel.Difficulty.HARD;
         }
-        // set TextView
-        difficultyDisplay.setText(difficultyChosen);
 
-        // initialize health TextView
-        healthDisplay = findViewById(R.id.playerHealth);
-        // calculate health based on difficulty
-        healthVal = (int) (5 / difficultyVal);
-        // set TextView
-        String healthString = "Health: " + healthVal;
-        healthDisplay.setText(healthString);
+        // pre set data based on config screen data
+        String nameConcat = "Player Name: " + playerNameInput;
+        playerNameTextView.setText(nameConcat);
+        String difficultyConcat = "Difficulty: " + playerDifficulty.name();
+        playerDifficultyTextView.setText(difficultyConcat);
+        playerHealthTextView.setText(String.valueOf(((int) (10 * playerDifficulty.getValue()))));
+        playerSpriteImageView.setImageResource(spriteID);
+        gameMapDisplay.setImageResource(R.drawable.room1);
+        gameMapDisplay.setTag(R.drawable.room1);
+        String scoreConcat = "Score: " + playerScore;
+        playerScoreView.setText(scoreConcat);
 
-        // initialize sprite ImageView
-        playerSpriteDisplay = findViewById(R.id.sprite);
-        // pull sprite selected from config screen
-        spriteID = pullFromConfig.getIntExtra("playerSprite", 0);
-        // set ImageView to selected sprite
-        playerSpriteDisplay.setImageResource(spriteID);
-        spriteAnimation = (AnimationDrawable) playerSpriteDisplay.getDrawable();
+        // initialize viewModel
+        updateGameViewModel.init(playerNameInput, playerDifficulty, spriteID, playerScore);
+
+        // observe and update live data upon changes
+        updateGameViewModel.getPlayerName().observe(this, playerName -> {
+            String nameInput = "Player Name: " + playerName;
+            playerNameTextView.setText(nameInput);
+        });
+        updateGameViewModel.getPlayerDifficulty().observe(this,
+                difficulty -> {
+                    String difficultyInput = "Difficulty: " + difficulty.name();
+                    playerDifficultyTextView.setText(difficultyInput);
+                    playerHealthTextView.setText(String.valueOf(((int)
+                                                            (10 * difficulty.getValue()))));
+                });
+        updateGameViewModel.getPlayerSpriteID().observe(this, spriteIDChange -> {
+            playerSpriteImageView.setImageResource(spriteIDChange);
+        });
+
+        // observe score changes
+        updateGameViewModel.startScoreDecrement();
+        updateGameViewModel.getPlayerScore().observe(this, playerScore -> {
+            String userScoreConcat = "Score: " + playerScore;
+            playerScoreView.setText(userScoreConcat);
+        } );
+
+        // create animation for playerSprite
+        spriteAnimation = (AnimationDrawable) playerSpriteImageView.getDrawable();
         spriteAnimation.start();
+
 
         // create button to switch to end screen
         Button endScreenButton = findViewById(R.id.endButton);
@@ -76,5 +120,21 @@ public class GameScreenActivity extends AppCompatActivity {
             startActivity(switchScreenToEnd);
         });
 
+        // create button to go to next map
+        Button nextMapButton = findViewById(R.id.nextMapButton);
+
+        nextMapButton.setOnClickListener(v -> {
+            int drawableId = (Integer)gameMapDisplay.getTag();
+
+            // using tags to change to correct room
+            if (drawableId == 2131165414) {
+                gameMapDisplay.setImageResource(R.drawable.room2);
+                gameMapDisplay.setTag(R.drawable.room2);
+            }
+        });
+
     }
+
+
+
 }
