@@ -15,7 +15,7 @@ public class PlayerModel {
     private static PlayerModel playerInstance;
 
     // default constructor
-    public PlayerModel() {
+    private PlayerModel() {
     }
 
     public static PlayerModel getPlayer() {
