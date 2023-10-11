@@ -19,4 +19,5 @@
     <string name="leaderboard_placeholder">Leaderboard:</string>
     <string name="null_name_error_message">Player name cannot be null</string>
     <string name="empty_name_error_message">Player name cannot be empty or whitespace</string>
+    <string name="game_map_description">Game map</string>
 </resources>
