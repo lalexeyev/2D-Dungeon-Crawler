@@ -16,14 +16,24 @@ public class HealthUpdateDifficultyTest {
     public TestRule rule = new InstantTaskExecutorRule();
     @Test
     public void isHealthCorrect() {
-        // initialize view-model test object
-        GameScreenViewModel testModel = new GameScreenViewModel();
-        testModel.init("test-bot", ConfigViewModel.Difficulty.EASY, 1);
+        // initialize view-model test objects
+        GameScreenViewModel testModel1 = new GameScreenViewModel();
+        GameScreenViewModel testModel2 = new GameScreenViewModel();
+        testModel1.init("test-bot", ConfigViewModel.Difficulty.EASY, 1, 0);
+        testModel2.init("test-bot", ConfigViewModel.Difficulty.HARD, 1, 0);
 
-        //update difficulty of test object
-        testModel.setPlayerDifficulty(ConfigViewModel.Difficulty.HARD);
-        int testHealth = testModel.getPlayerHealth().getValue();
-        assertEquals(5, testHealth);
+        // update difficulty of test object 1
+        testModel1.setPlayerDifficulty(ConfigViewModel.Difficulty.HARD);
+        int testHealth1 = testModel1.getPlayerHealth().getValue();
 
+        // check correct health
+        assertEquals(5, testHealth1);
+
+        // update difficulty of test object 2
+        testModel2.setPlayerDifficulty(ConfigViewModel.Difficulty.MEDIUM);
+        int testHealth2 = testModel2.getPlayerHealth().getValue();
+
+        // check correct health
+        assertEquals(7, testHealth2);
     }
 }
