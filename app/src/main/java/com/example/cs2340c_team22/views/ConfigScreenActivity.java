@@ -68,7 +68,7 @@ public class ConfigScreenActivity extends AppCompatActivity {
 
             // Update GameActivity.class
             Intent game = new Intent(ConfigScreenActivity.this, GameScreenActivity.class);
-            game.putExtra("difficulty", configViewModel.getDifficulty().getValue());
+            game.putExtra("difficulty", configViewModel.getDifficulty().getValue().getValue());
             game.putExtra("playerName", playerName);
             game.putExtra("playerSprite", configViewModel.getPlayerSprite().getValue());
             startActivity(game);
