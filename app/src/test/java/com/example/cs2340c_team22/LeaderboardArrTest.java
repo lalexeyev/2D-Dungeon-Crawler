@@ -7,7 +7,7 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class LeaderboardArrTest {
-    LeaderboardModel leaderboardModel = LeaderboardModel.getInstance();
+    LeaderboardModel leaderboardModel = LeaderboardModel.createLeaderboard();
     @Test
     public void arrOnlyKeepsHighest() {
 
@@ -20,12 +20,12 @@ public class LeaderboardArrTest {
         updateLeaderboard("rank 7", 94);
         updateLeaderboard("rank 8", 93);
         updateLeaderboard("rank 9", 92);
-        updateLeaderboard("rank 10", 91);
+        updateLeaderboard("rank 10", 75);
         updateLeaderboard("rank 11", 70);
         updateLeaderboard("rank 12", 80);
 
-        assertEquals(leaderboardModel.getPlayerScore(10), 80);
-        assertEquals(leaderboardModel.getPlayerName(10), "rank 12");
+        assertEquals(leaderboardModel.getPlayerScore(9), 75);
+        assertEquals(leaderboardModel.getPlayerName(9), "rank 10");
     }
 
     public void updateLeaderboard(String playerName, int score) {
