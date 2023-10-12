@@ -5,18 +5,19 @@ import java.util.*;
 public class LeaderboardModel {
 
 
-    private int[] finalscore;
+    private int[] finalScore;
     private String[] playerName;
     private Date[] date;
     private int size;
-    private final int INITIAL_CAPACITY = 10;
+    private final int INITIAL_CAPACITY = 11;
     private static LeaderboardModel leaderboardInstance;
 
     // default constructor
     private LeaderboardModel() {
-        finalscore = new int[INITIAL_CAPACITY];
+        finalScore = new int[INITIAL_CAPACITY];
         playerName = new String[INITIAL_CAPACITY];
         date = new Date[INITIAL_CAPACITY];
+        size = 0;
     }
 
     public static LeaderboardModel createLeaderboard() {
@@ -39,8 +40,8 @@ public class LeaderboardModel {
 
     // setter method for player name
     public void setPlayerName(String name, int idx) {
-        if (idx > 9 || idx < 0) {
-            throw new IndexOutOfBoundsException("Leaderboard only holds 10 values!");
+        if (idx >= 10) {
+            idx = 10;
         }
         playerName[idx] = name;
     }
@@ -50,18 +51,18 @@ public class LeaderboardModel {
         if (idx > 9 || idx < 0) {
             throw new IndexOutOfBoundsException("Leaderboard only holds 10 values!");
         }
-        return finalscore[idx];
+        return finalScore[idx];
     }
 
     // setter method for final Score
     public void setFinalscore(int score, int idx) {
-        if (idx > 9 || idx < 0) {
-            throw new IndexOutOfBoundsException("Leaderboard only holds 10 values!");
+        if (idx >= 10) {
+            idx = 10;
         }
         if (score < 0) {
-            finalscore[idx] = 0;
+            finalScore[idx] = 0;
         } else {
-            finalscore[idx] = score;
+            finalScore[idx] = score;
         }
     }
 
@@ -74,11 +75,11 @@ public class LeaderboardModel {
     }
 
     // setter for date
-    public void setDate(Date dateIn, int idx) {
-        if (idx > 9 || idx < 0) {
-            throw new IndexOutOfBoundsException("Leaderboard only holds 10 values!");
+    public void setDate(int idx) {
+        if (idx >= 10) {
+            idx = 10;
         }
-        date[idx] = dateIn;
+        date[idx] = new Date();
     }
 
     // getter for size
@@ -86,6 +87,9 @@ public class LeaderboardModel {
 
     // setter for size
     public void setSize(int siz) {
+        if (siz >= 11) {
+            siz = 10;
+        }
         size = siz;
     }
 
@@ -94,17 +98,29 @@ public class LeaderboardModel {
         boolean swapped = true;
         int j = 0;
         int tmp;
+        String tmp2;
+        Date tmp3;
         while (swapped) {
             swapped = false;
             j++;
             for (int i = 0; i < size - j; i++) {
-                if (array[i] > array[i + 1]) {
-                    tmp = array[i];
-                    array[i] = array[i + 1];
-                    array[i + 1] = tmp;
+                if (finalScore[i] < finalScore[i + 1]) {
+                    tmp = finalScore[i];
+                    finalScore[i] = finalScore[i + 1];
+                    finalScore[i + 1] = tmp;
+                    tmp2 = playerName[i];
+                    playerName[i] = playerName[i + 1];
+                    playerName[i + 1] = tmp2;
+                    tmp3 = date[i];
+                    date[i] = date[i + 1];
+                    date[i + 1] = tmp3;
                     swapped = true;
                 }
             }
         }
+        if (size == 10) {
+            finalScore[10] = 0;
+        }
+    }
 }
 

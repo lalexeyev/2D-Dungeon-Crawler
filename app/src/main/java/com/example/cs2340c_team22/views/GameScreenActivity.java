@@ -29,6 +29,7 @@ public class GameScreenActivity extends AppCompatActivity {
     private TextView playerScoreView;
     private int playerScore = 100;
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -115,6 +116,8 @@ public class GameScreenActivity extends AppCompatActivity {
         // switch view to end screen when pressed
         endScreenButton.setOnClickListener(v -> {
             Intent switchScreenToEnd = new Intent(GameScreenActivity.this, EndScreenActivity.class);
+            switchScreenToEnd.putExtra("finalScore", updateGameViewModel.getPlayerScore().getValue());
+            switchScreenToEnd.putExtra("playerName", updateGameViewModel.getPlayerName().getValue());
             startActivity(switchScreenToEnd);
         });
 

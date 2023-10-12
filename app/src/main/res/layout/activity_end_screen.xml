@@ -48,8 +48,8 @@
 
     <ListView
         android:id="@+id/leaderboard"
-        android:layout_width="170dp"
-        android:layout_height="379dp"
+        android:layout_width="334dp"
+        android:layout_height="377dp"
         android:textAlignment="center"
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
