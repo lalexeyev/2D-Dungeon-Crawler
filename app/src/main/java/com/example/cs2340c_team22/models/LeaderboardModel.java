@@ -87,9 +87,6 @@ public class LeaderboardModel {
 
     // setter for size
     public void setSize(int siz) {
-        if (siz >= 11) {
-            siz = 10;
-        }
         size = siz;
     }
 
@@ -118,8 +115,11 @@ public class LeaderboardModel {
                 }
             }
         }
-        if (size == 10) {
+        if (size >= 11) {
+            size = 10;
             finalScore[10] = 0;
+            date[10] = null;
+            playerName[10] = null;
         }
     }
 }
