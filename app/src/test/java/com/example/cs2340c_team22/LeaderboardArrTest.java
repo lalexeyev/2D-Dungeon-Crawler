@@ -11,21 +11,23 @@ public class LeaderboardArrTest {
     @Test
     public void arrOnlyKeepsHighest() {
 
-        updateLeaderboard("rank 1", 100);
-        updateLeaderboard("rank 2", 99);
-        updateLeaderboard("rank 3", 98);
-        updateLeaderboard("rank 4", 97);
-        updateLeaderboard("rank 5", 96);
-        updateLeaderboard("rank 6", 95);
-        updateLeaderboard("rank 7", 94);
-        updateLeaderboard("rank 8", 93);
-        updateLeaderboard("rank 9", 92);
-        updateLeaderboard("rank 10", 75);
-        updateLeaderboard("rank 11", 70);
-        updateLeaderboard("rank 12", 80);
+        updateLeaderboard("try 1", 99);
+        updateLeaderboard("try 2", 100);
+        updateLeaderboard("try 3", 98);
+        updateLeaderboard("try 4", 97);
+        updateLeaderboard("try 5", 96);
+        updateLeaderboard("try 6", 95);
+        updateLeaderboard("try 7", 94);
+        updateLeaderboard("try 8", 93);
+        updateLeaderboard("try 9", 92);
+        updateLeaderboard("try 10", 75);
+        updateLeaderboard("try 11", 70);
+        updateLeaderboard("try 12", 80);
 
-        assertEquals(leaderboardModel.getPlayerScore(9), 75);
-        assertEquals(leaderboardModel.getPlayerName(9), "rank 10");
+        assertEquals(100, leaderboardModel.getPlayerScore(0));
+        assertEquals("try 2", leaderboardModel.getPlayerName(0));
+        assertEquals(80, leaderboardModel.getPlayerScore(9));
+        assertEquals("try 12", leaderboardModel.getPlayerName(9));
     }
 
     public void updateLeaderboard(String playerName, int score) {
