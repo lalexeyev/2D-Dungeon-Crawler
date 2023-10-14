@@ -61,7 +61,7 @@ public class GameScreenActivity extends AppCompatActivity {
 
         // calculate difficulty enum
         ConfigViewModel.Difficulty playerDifficulty;
-        if (difficultyValInput == 0.5) {
+        if (difficultyValInput == 1.0) {
             playerDifficulty = ConfigViewModel.Difficulty.EASY;
         } else if (difficultyValInput == 0.75) {
             playerDifficulty = ConfigViewModel.Difficulty.MEDIUM;
