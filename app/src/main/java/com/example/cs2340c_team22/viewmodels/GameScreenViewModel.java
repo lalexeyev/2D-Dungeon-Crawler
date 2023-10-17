@@ -53,6 +53,8 @@ public class GameScreenViewModel extends ViewModel {
         }, 1000);
     }
 
+    public void update() {
+    }
 
     // return player name
     public MutableLiveData<String> getPlayerName() {

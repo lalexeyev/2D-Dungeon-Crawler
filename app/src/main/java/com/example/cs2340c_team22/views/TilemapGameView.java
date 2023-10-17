@@ -1,0 +1,102 @@
+package com.example.cs2340c_team22.views;
+
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.util.Log;
+import android.view.SurfaceHolder;
+import android.view.SurfaceView;
+
+import androidx.annotation.NonNull;
+
+import com.example.cs2340c_team22.viewmodels.GameScreenViewModel;
+
+@SuppressLint("ViewConstructor")
+public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callback {
+    private final GameScreenViewModel gameScreenViewModel;
+    private final GameLoop gameLoop;
+
+    public TilemapGameView(Context context, GameScreenViewModel gameScreenViewModel) {
+        super(context);
+
+        SurfaceHolder holder = getHolder();
+        holder.addCallback(this);
+
+        this.gameScreenViewModel = gameScreenViewModel;
+        this.gameLoop = new GameLoop(holder, this);
+    }
+
+    protected void update() {
+        this.gameScreenViewModel.update();
+    }
+
+    @Override
+    public void draw(Canvas canvas) {
+        super.draw(canvas);
+    }
+
+    @Override
+    public void surfaceCreated(@NonNull SurfaceHolder surfaceHolder) {
+        Log.d("TILEMAP GAME VIEW", "SURFACE CREATED");
+        this.gameLoop.startLoop();
+    }
+
+    @Override
+    public void surfaceChanged(@NonNull SurfaceHolder surfaceHolder, int i, int i1, int i2) {
+
+    }
+
+    @Override
+    public void surfaceDestroyed(@NonNull SurfaceHolder surfaceHolder) {
+        Log.d("TILEMAP GAME VIEW", "SURFACE DESTROYED");
+    }
+
+    // This has to be in a thread so that the loop
+    // runs separately and doesn't
+    private static class GameLoop extends Thread {
+        private boolean isRunning;
+        private final SurfaceHolder holder;
+        private final TilemapGameView tilemapGameView;
+
+        public GameLoop(SurfaceHolder holder, TilemapGameView tilemapGameView) {
+            this.holder = holder;
+            this.tilemapGameView = tilemapGameView;
+            this.isRunning = false;
+        }
+
+        public void startLoop() {
+            this.isRunning = true;
+            this.start();
+        }
+
+        @Override
+        public void run() {
+            super.run();
+
+            Canvas canvas = null;
+            while (this.isRunning) {
+                try {
+                    canvas = this.holder.lockCanvas();
+
+                    // Call ViewModel for updates
+                    this.tilemapGameView.update();
+
+                    // Get updated values
+
+                    // Draw
+                    this.tilemapGameView.draw(canvas);
+
+                    // Unlock canvas
+                } catch (IllegalArgumentException ignored) {
+                } finally {
+                    if (canvas != null) {
+                        try {
+                            this.holder.unlockCanvasAndPost(canvas);
+                        } catch (IllegalArgumentException ignored) {
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
