@@ -1,55 +1,39 @@
 package com.example.cs2340c_team22.views;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.ViewModelProvider;
 
 import android.content.Intent;
-import android.graphics.drawable.AnimationDrawable;
 import android.os.Bundle;
 import android.widget.Button;
-import android.widget.ImageView;
+import android.widget.FrameLayout;
 import android.widget.TextView;
 
 import com.example.cs2340c_team22.R;
-import com.example.cs2340c_team22.databinding.ActivityGameScreenBinding;
 import com.example.cs2340c_team22.viewmodels.ConfigViewModel;
 import com.example.cs2340c_team22.viewmodels.GameScreenViewModel;
 
 public class GameScreenActivity extends AppCompatActivity {
 
     private GameScreenViewModel updateGameViewModel;
-    private TextView playerNameTextView;
     private TextView playerDifficultyTextView;
     private TextView playerHealthTextView;
-    private ImageView playerSpriteImageView;
-    private ImageView gameMapDisplay;
-    private AnimationDrawable spriteAnimation;
 
     private TextView playerScoreView;
-    private int playerScore = 100;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         // use data binding for the layout
-        ActivityGameScreenBinding gameScreenBinding = DataBindingUtil.setContentView(this,
-                                                                    R.layout.activity_game_screen);
+        setContentView(R.layout.activity_tilemap_game);
+
         // initialize textViews and ImageViews
-        playerNameTextView = findViewById(R.id.playerName);
-        playerDifficultyTextView = findViewById(R.id.playerDifficulty);
-        playerHealthTextView = findViewById(R.id.playerHealth);
-        playerSpriteImageView = findViewById(R.id.sprite);
-        playerScoreView = findViewById(R.id.playerScore);
-        gameMapDisplay = findViewById(R.id.gameMapDisplay);
+        playerDifficultyTextView = findViewById(R.id.playerDifficultyDisplay);
+        playerHealthTextView = findViewById(R.id.playerHealthDisplay);
+        playerScoreView = findViewById(R.id.playerScoreDisplay);
 
         // obtain reference to view model to update livedata
         updateGameViewModel =  new ViewModelProvider(this).get(GameScreenViewModel.class);
-
-        // set binding to viewModel
-        gameScreenBinding.setViewModel(updateGameViewModel);
-        gameScreenBinding.setLifecycleOwner(this);
 
         // create intent
         Intent pullFromConfig = getIntent();
@@ -70,25 +54,16 @@ public class GameScreenActivity extends AppCompatActivity {
         }
 
         // pre set data based on config screen data
-        String nameConcat = "Player Name: " + playerNameInput;
-        playerNameTextView.setText(nameConcat);
         String difficultyConcat = "Difficulty: " + playerDifficulty.name();
         playerDifficultyTextView.setText(difficultyConcat);
         playerHealthTextView.setText(String.valueOf(((int) (10 * playerDifficulty.getValue()))));
-        playerSpriteImageView.setImageResource(spriteID);
-        gameMapDisplay.setImageResource(R.drawable.room1);
-        gameMapDisplay.setTag(R.drawable.room1);
-        String scoreConcat = "Score: " + playerScore;
+        int initialScore = 100;
+        String scoreConcat = "Score: " + initialScore;
         playerScoreView.setText(scoreConcat);
 
         // initialize viewModel
-        updateGameViewModel.init(playerNameInput, playerDifficulty, spriteID, playerScore);
+        updateGameViewModel.init(playerNameInput, playerDifficulty, spriteID, initialScore);
 
-        // observe and update live data upon changes
-        updateGameViewModel.getPlayerName().observe(this, playerName -> {
-            String nameInput = "Player Name: " + playerName;
-            playerNameTextView.setText(nameInput);
-        });
         updateGameViewModel.getPlayerDifficulty().observe(this,
                 difficulty -> {
                     String difficultyInput = "Difficulty: " + difficulty.name();
@@ -96,13 +71,6 @@ public class GameScreenActivity extends AppCompatActivity {
                     playerHealthTextView.setText(String.valueOf(((int)
                                                             (10 * difficulty.getValue()))));
                 });
-        updateGameViewModel.getPlayerSpriteID().observe(this, spriteIDChange -> {
-            playerSpriteImageView.setImageResource(spriteIDChange);
-
-            // create animation for playerSprite
-            spriteAnimation = (AnimationDrawable) playerSpriteImageView.getDrawable();
-            spriteAnimation.start();
-        });
 
         // observe score changes
         updateGameViewModel.startScoreDecrement();
@@ -112,17 +80,24 @@ public class GameScreenActivity extends AppCompatActivity {
         });
 
         // create button to switch to end screen
-        Button endScreenButton = findViewById(R.id.endButton);
+        Button endScreenButton = findViewById(R.id.endGameButton);
         // switch view to end screen when pressed
         endScreenButton.setOnClickListener(v -> {
             Intent switchScreenToEnd = new Intent(GameScreenActivity.this, EndScreenActivity.class);
-            switchScreenToEnd.putExtra("finalScore", updateGameViewModel.getPlayerScore().getValue());
-            switchScreenToEnd.putExtra("playerName", updateGameViewModel.getPlayerName().getValue());
+            switchScreenToEnd.putExtra(
+                "finalScore",
+                updateGameViewModel.getPlayerScore().getValue()
+            );
+            switchScreenToEnd.putExtra(
+                "playerName",
+                updateGameViewModel.getPlayerName().getValue()
+            );
             startActivity(switchScreenToEnd);
         });
 
+        /*
         // create button to go to next map
-        Button nextMapButton = findViewById(R.id.nextMapButton);
+        Button nextMapButton = findViewById(R.id.nextRoomButton);
 
         nextMapButton.setOnClickListener(v -> {
             int drawableId = (Integer) gameMapDisplay.getTag();
@@ -136,9 +111,10 @@ public class GameScreenActivity extends AppCompatActivity {
                 gameMapDisplay.setTag(R.drawable.room3);
             }
         });
+         */
 
+        FrameLayout gameMap = findViewById(R.id.mapDisplay);
+        TilemapGameView tilemapGameView = new TilemapGameView(this, updateGameViewModel);
+        gameMap.addView(tilemapGameView);
     }
-
-
-
 }
