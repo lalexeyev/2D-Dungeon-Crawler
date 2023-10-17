@@ -1,5 +1,6 @@
 package com.example.cs2340c_team22.viewmodels;
 
+import android.graphics.Bitmap;
 import android.os.Handler;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
@@ -13,7 +14,6 @@ public class GameScreenViewModel extends ViewModel {
     private MutableLiveData<String> playerName = new MutableLiveData<>();
     private MutableLiveData<ConfigViewModel.Difficulty> playerDifficulty = new MutableLiveData<>();
     private MutableLiveData<Integer> playerHealth = new MutableLiveData<>();
-    private MutableLiveData<Integer> playerSpriteID = new MutableLiveData<>();
     private MutableLiveData<Integer> playerScore = new MutableLiveData<>();
 
     // constructor initializes model object
@@ -22,17 +22,16 @@ public class GameScreenViewModel extends ViewModel {
     }
 
     // method to initialize data in model
-    public void init(String playerName, ConfigViewModel.Difficulty difficulty, int playerSpriteID,
-                     int playerScore) {
+    public void init(String playerName, ConfigViewModel.Difficulty difficulty,
+                     Bitmap playerSpriteBitmap, int playerScore) {
         gameScreenCurr.setPlayerName(playerName);
         gameScreenCurr.setPlayerDifficulty(difficulty);
-        gameScreenCurr.setPlayerSpriteID(playerSpriteID);
+        gameScreenCurr.setPlayerSprite(playerSpriteBitmap);
         gameScreenCurr.setPlayerHealth((int) (10 * difficulty.getValue()));
         gameScreenCurr.setPlayerScore(playerScore);
 
         this.playerName.setValue(gameScreenCurr.getPlayerName());
         this.playerDifficulty.setValue(gameScreenCurr.getPlayerDifficulty());
-        this.playerSpriteID.setValue(gameScreenCurr.getPlayerSpriteID());
         this.playerHealth.setValue(gameScreenCurr.getPlayerHealth());
         this.playerScore.setValue(gameScreenCurr.getPlayerScore());
     }
@@ -87,14 +86,8 @@ public class GameScreenViewModel extends ViewModel {
     }
 
     // return player sprite ID selection
-    public MutableLiveData<Integer> getPlayerSpriteID() {
-        return playerSpriteID;
-    }
-
-    // setter method for spriteID selection
-    public void setSpriteID(int spriteID) {
-        gameScreenCurr.setPlayerSpriteID(spriteID);
-        playerSpriteID.setValue(gameScreenCurr.getPlayerSpriteID());
+    public Bitmap getPlayerSpriteBitmap() {
+        return gameScreenCurr.getPlayerSprite().getBitmap();
     }
 
     // getter and setter for player Score

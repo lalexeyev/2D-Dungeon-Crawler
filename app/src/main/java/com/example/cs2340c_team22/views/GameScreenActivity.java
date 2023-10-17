@@ -4,6 +4,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.FrameLayout;
@@ -61,8 +63,12 @@ public class GameScreenActivity extends AppCompatActivity {
         String scoreConcat = "Score: " + initialScore;
         playerScoreView.setText(scoreConcat);
 
+        Bitmap playerSpriteBitmap =
+            BitmapFactory.decodeResource(this.getResources(), spriteID);
+
         // initialize viewModel
-        updateGameViewModel.init(playerNameInput, playerDifficulty, spriteID, initialScore);
+        updateGameViewModel.init(playerNameInput, playerDifficulty,
+            playerSpriteBitmap, initialScore);
 
         updateGameViewModel.getPlayerDifficulty().observe(this,
                 difficulty -> {

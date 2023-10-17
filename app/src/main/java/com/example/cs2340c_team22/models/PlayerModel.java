@@ -1,5 +1,8 @@
 package com.example.cs2340c_team22.models;
 
+import android.graphics.Bitmap;
+
+import com.example.cs2340c_team22.models.drawable.Sprite;
 import com.example.cs2340c_team22.viewmodels.ConfigViewModel;
 
 public class PlayerModel {
@@ -7,7 +10,7 @@ public class PlayerModel {
     private String playerName;
     private ConfigViewModel.Difficulty playerDifficulty;
     private int playerHealth;
-    private int playerSpriteID;
+    private Sprite playerSprite;
     private int playerScore;
 
     private static PlayerModel playerInstance;
@@ -58,13 +61,13 @@ public class PlayerModel {
     }
 
     // return player sprite ID selection
-    public int getPlayerSpriteID() {
-        return playerSpriteID;
+    public Sprite getPlayerSprite() {
+        return playerSprite;
     }
 
     // setter method for sprite ID selection
-    public void setPlayerSpriteID(int spriteID) {
-        playerSpriteID = spriteID;
+    public void setPlayerSprite(Bitmap spriteBitmap) {
+        this.playerSprite = new Sprite(spriteBitmap);
     }
 
     // return player Score
