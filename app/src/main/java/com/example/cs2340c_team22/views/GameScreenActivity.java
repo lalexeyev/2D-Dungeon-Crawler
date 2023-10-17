@@ -43,7 +43,7 @@ public class GameScreenActivity extends AppCompatActivity {
         // pull data from ConfigScreen
         String playerNameInput = pullFromConfig.getStringExtra("playerName");
         double difficultyValInput = pullFromConfig.getDoubleExtra("difficulty", 1.0);
-        int spriteID = pullFromConfig.getIntExtra("playerSprite", 0);
+        //int spriteID = pullFromConfig.getIntExtra("playerSprite", 0);
 
         // calculate difficulty enum
         ConfigViewModel.Difficulty playerDifficulty;
@@ -64,7 +64,7 @@ public class GameScreenActivity extends AppCompatActivity {
         playerScoreView.setText(scoreConcat);
 
         Bitmap playerSpriteBitmap =
-            BitmapFactory.decodeResource(this.getResources(), spriteID);
+            BitmapFactory.decodeResource(this.getResources(), R.drawable.dwarf_m_idle_anim_f0);
 
         // initialize viewModel
         updateGameViewModel.init(playerNameInput, playerDifficulty,
@@ -85,10 +85,15 @@ public class GameScreenActivity extends AppCompatActivity {
             playerScoreView.setText(userScoreConcat);
         });
 
+        FrameLayout gameMap = findViewById(R.id.mapDisplay);
+        TilemapGameView tilemapGameView = new TilemapGameView(this, updateGameViewModel);
+        gameMap.addView(tilemapGameView);
+
         // create button to switch to end screen
         Button endScreenButton = findViewById(R.id.endGameButton);
         // switch view to end screen when pressed
         endScreenButton.setOnClickListener(v -> {
+            tilemapGameView.stop();
             Intent switchScreenToEnd = new Intent(GameScreenActivity.this, EndScreenActivity.class);
             switchScreenToEnd.putExtra(
                 "finalScore",
@@ -118,9 +123,5 @@ public class GameScreenActivity extends AppCompatActivity {
             }
         });
          */
-
-        FrameLayout gameMap = findViewById(R.id.mapDisplay);
-        TilemapGameView tilemapGameView = new TilemapGameView(this, updateGameViewModel);
-        gameMap.addView(tilemapGameView);
     }
 }

@@ -3,6 +3,7 @@ package com.example.cs2340c_team22.views;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.util.Log;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
@@ -30,9 +31,23 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
         this.gameScreenViewModel.update();
     }
 
+    public void stop() {
+        this.gameLoop.stopLoop();
+    }
+
     @Override
     public void draw(Canvas canvas) {
         super.draw(canvas);
+
+        Matrix transform = new Matrix();
+        transform.postScale(2.25f, 2.25f);
+        transform.postTranslate(10, 100);
+
+        canvas.drawBitmap(
+            this.gameScreenViewModel.getPlayerSpriteBitmap(),
+            transform,
+            null
+        );
     }
 
     @Override
@@ -49,6 +64,7 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
     @Override
     public void surfaceDestroyed(@NonNull SurfaceHolder surfaceHolder) {
         Log.d("TILEMAP GAME VIEW", "SURFACE DESTROYED");
+        this.gameLoop.stopLoop();
     }
 
     // This has to be in a thread so that the loop
@@ -67,6 +83,15 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
         public void startLoop() {
             this.isRunning = true;
             this.start();
+        }
+
+        public void stopLoop() {
+            this.isRunning = false;
+
+            try {
+                this.join();
+            } catch (InterruptedException ignored) {
+            }
         }
 
         @Override
