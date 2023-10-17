@@ -5,12 +5,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:context=".views.GameScreenActivity">
 
-    <data>
-        <variable
-            name="viewModel"
-            type="com.example.cs2340c_team22.viewmodels.GameScreenViewModel" />
-    </data>
-
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -21,7 +15,6 @@
             android:layout_height="45dp"
             android:layout_marginTop="24dp"
             android:fontFamily="sans-serif"
-            android:text="@{viewModel.getPlayerName()}"
             android:textAlignment="center"
             android:textAppearance="@style/TextAppearance.AppCompat.Large"
             android:textSize="24sp"
@@ -34,7 +27,6 @@
             android:layout_width="212dp"
             android:layout_height="45dp"
             android:layout_marginTop="20dp"
-            android:text="@{String.valueOf(viewModel.getPlayerHealth())}"
             android:textAlignment="center"
             android:textSize="16sp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -46,7 +38,6 @@
             android:layout_width="212dp"
             android:layout_height="45dp"
             android:layout_marginTop="8dp"
-            android:text="@{viewModel.getPlayerDifficulty().name()}"
             android:textAlignment="center"
             android:textSize="16sp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -97,8 +88,7 @@
                 android:layout_width="58dp"
                 android:layout_height="53dp"
                 android:layout_gravity="center"
-                android:contentDescription="@string/character_sprite_placeholder"
-                app:imageResource="@{viewModel.getPlayerSpriteID()}" />
+                android:contentDescription="@string/character_sprite_placeholder" />
         </FrameLayout>
 
         <Button
