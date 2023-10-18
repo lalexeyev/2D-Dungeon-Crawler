@@ -1,15 +1,26 @@
 package com.example.cs2340c_team22.viewmodels;
 
+import static com.example.cs2340c_team22.models.drawable.RoomLayouts.ROOM_COL_TILES;
+import static com.example.cs2340c_team22.models.drawable.RoomLayouts.ROOM_ROW_TILES;
+
+import android.content.res.Resources;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.os.Handler;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.example.cs2340c_team22.R;
 import com.example.cs2340c_team22.models.PlayerModel;
+import com.example.cs2340c_team22.models.drawable.Room;
+import com.example.cs2340c_team22.models.drawable.RoomLayouts;
+import com.example.cs2340c_team22.models.drawable.Tile;
+import com.example.cs2340c_team22.models.drawable.TileType;
 
 public class GameScreenViewModel extends ViewModel {
 
     private PlayerModel gameScreenCurr;
+    private Room room;
 
     private MutableLiveData<String> playerName = new MutableLiveData<>();
     private MutableLiveData<ConfigViewModel.Difficulty> playerDifficulty = new MutableLiveData<>();
@@ -34,6 +45,29 @@ public class GameScreenViewModel extends ViewModel {
         this.playerDifficulty.setValue(gameScreenCurr.getPlayerDifficulty());
         this.playerHealth.setValue(gameScreenCurr.getPlayerHealth());
         this.playerScore.setValue(gameScreenCurr.getPlayerScore());
+    }
+
+    public void initializeMap(Resources resources) {
+        TileType[][] roomLayout = RoomLayouts.ROOM_LAYOUT;
+        Tile[][] parsedRoomLayout = new Tile[ROOM_ROW_TILES][ROOM_COL_TILES];
+
+        for (int iRow = 0; iRow < ROOM_ROW_TILES; iRow++) {
+            for (int iCol = 0; iCol < ROOM_COL_TILES; iCol++) {
+
+                int resourceID = R.drawable.floor_1;
+
+                Bitmap bitmap = BitmapFactory.decodeResource(
+                    resources,
+                    resourceID
+                );
+                parsedRoomLayout[iRow][iCol] = new Tile(bitmap);
+            }
+        }
+        this.room = new Room(parsedRoomLayout);
+    }
+
+    public Room getRoom() {
+        return this.room;
     }
 
     // Decrement score by 1 every second

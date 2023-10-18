@@ -1,5 +1,8 @@
 package com.example.cs2340c_team22.views;
 
+import static com.example.cs2340c_team22.models.drawable.RoomLayouts.ROOM_COL_TILES;
+import static com.example.cs2340c_team22.models.drawable.RoomLayouts.ROOM_ROW_TILES;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
@@ -10,6 +13,7 @@ import android.view.SurfaceView;
 
 import androidx.annotation.NonNull;
 
+import com.example.cs2340c_team22.models.drawable.Tile;
 import com.example.cs2340c_team22.viewmodels.GameScreenViewModel;
 
 @SuppressLint("ViewConstructor")
@@ -39,9 +43,27 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
     public void draw(Canvas canvas) {
         super.draw(canvas);
 
+        Tile[][] room = this.gameScreenViewModel.getRoom().getLayout();
+        for (int iRow = 0; iRow < ROOM_ROW_TILES; iRow++) {
+            for (int iCol = 0; iCol < ROOM_COL_TILES; iCol++) {
+                Matrix transform = new Matrix();
+                transform.preTranslate(
+                    Tile.TILE_SIZE_PX * iCol * Tile.TILE_SCALE,
+                    Tile.TILE_SIZE_PX * iRow * Tile.TILE_SCALE
+                );
+                transform.preScale(Tile.TILE_SCALE, Tile.TILE_SCALE);
+
+                canvas.drawBitmap(
+                    room[iRow][iCol].getSprite().getBitmap(),
+                    transform,
+                    null
+                );
+            }
+        }
+
         Matrix transform = new Matrix();
         transform.postScale(2.25f, 2.25f);
-        transform.postTranslate(10, 100);
+        transform.postTranslate(25, 100);
 
         canvas.drawBitmap(
             this.gameScreenViewModel.getPlayerSpriteBitmap(),
