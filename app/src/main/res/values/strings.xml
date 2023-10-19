@@ -25,4 +25,9 @@
         Player name is invalid (cannot be null, empty, or whitespace)
     </string>
     <string name="game_map_description">Game map</string>
+    <string name="upButton">↑</string>
+    <string name="leftButton">←</string>
+    <string name="rightButton">→</string>
+    <string name="downButton">↓</string>
+
 </resources>
