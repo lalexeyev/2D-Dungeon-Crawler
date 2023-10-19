@@ -1,5 +1,6 @@
 package com.example.cs2340c_team22.viewmodels;
 
+import static com.example.cs2340c_team22.models.drawable.RoomLayouts.NUM_ROOMS;
 import static com.example.cs2340c_team22.models.drawable.RoomLayouts.ROOM_COL_TILES;
 import static com.example.cs2340c_team22.models.drawable.RoomLayouts.ROOM_ROW_TILES;
 
@@ -20,7 +21,8 @@ import com.example.cs2340c_team22.models.drawable.TileType;
 public class GameScreenViewModel extends ViewModel {
 
     private PlayerModel gameScreenCurr;
-    private Room room;
+    private final Room[] rooms;
+    private int currentRoomNum;
 
     private MutableLiveData<String> playerName = new MutableLiveData<>();
     private MutableLiveData<ConfigViewModel.Difficulty> playerDifficulty = new MutableLiveData<>();
@@ -30,6 +32,8 @@ public class GameScreenViewModel extends ViewModel {
     // constructor initializes model object
     public GameScreenViewModel() {
         gameScreenCurr = PlayerModel.getPlayer();
+        this.currentRoomNum = 0;
+        this.rooms = new Room[NUM_ROOMS];
     }
 
     // method to initialize data in model
@@ -48,26 +52,51 @@ public class GameScreenViewModel extends ViewModel {
     }
 
     public void initializeMap(Resources resources) {
-        TileType[][] roomLayout = RoomLayouts.ROOM_LAYOUT;
-        Tile[][] parsedRoomLayout = new Tile[ROOM_ROW_TILES][ROOM_COL_TILES];
 
-        for (int iRow = 0; iRow < ROOM_ROW_TILES; iRow++) {
-            for (int iCol = 0; iCol < ROOM_COL_TILES; iCol++) {
+        int roomNum = 0;
+        for (TileType[][] roomLayout : RoomLayouts.ROOM_LAYOUTS) {
+            Tile[][] parsedRoomLayout = new Tile[ROOM_ROW_TILES][ROOM_COL_TILES];
 
-                int resourceID = R.drawable.floor_1;
+            for (int iRow = 0; iRow < ROOM_ROW_TILES; iRow++) {
+                for (int iCol = 0; iCol < ROOM_COL_TILES; iCol++) {
 
-                Bitmap bitmap = BitmapFactory.decodeResource(
-                    resources,
-                    resourceID
-                );
-                parsedRoomLayout[iRow][iCol] = new Tile(bitmap);
+                    int tileId;
+                    switch (roomLayout[iRow][iCol]) {
+                    case FLOOR_TILE_2:
+                        tileId = R.drawable.floor_2;
+                        break;
+                    case FLOOR_TILE_3:
+                        tileId = R.drawable.floor_3;
+                        break;
+                    default:
+                        tileId = R.drawable.floor_1;
+                        break;
+                    }
+
+                    Bitmap bitmap = BitmapFactory.decodeResource(
+                        resources,
+                        tileId
+                    );
+                    parsedRoomLayout[iRow][iCol] = new Tile(bitmap);
+                }
             }
+
+            this.rooms[roomNum] = new Room(parsedRoomLayout);
+            roomNum++;
         }
-        this.room = new Room(parsedRoomLayout);
+
     }
 
-    public Room getRoom() {
-        return this.room;
+    public Room getCurrentRoom() {
+        return this.rooms[currentRoomNum];
+    }
+
+    public void advanceRoom() {
+        if (currentRoomNum >= NUM_ROOMS - 1) {
+            currentRoomNum = NUM_ROOMS - 1;
+        } else {
+            currentRoomNum++;
+        }
     }
 
     // Decrement score by 1 every second

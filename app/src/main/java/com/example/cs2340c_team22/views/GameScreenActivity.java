@@ -107,22 +107,9 @@ public class GameScreenActivity extends AppCompatActivity {
             startActivity(switchScreenToEnd);
         });
 
-        /*
         // create button to go to next map
         Button nextMapButton = findViewById(R.id.nextRoomButton);
 
-        nextMapButton.setOnClickListener(v -> {
-            int drawableId = (Integer) gameMapDisplay.getTag();
-
-            // using tags to change to correct room
-            if (drawableId == R.drawable.room1) {
-                gameMapDisplay.setImageResource(R.drawable.room2);
-                gameMapDisplay.setTag(R.drawable.room2);
-            } else if (drawableId == R.drawable.room2) {
-                gameMapDisplay.setImageResource(R.drawable.room3);
-                gameMapDisplay.setTag(R.drawable.room3);
-            }
-        });
-         */
+        nextMapButton.setOnClickListener(v -> this.updateGameViewModel.advanceRoom());
     }
 }

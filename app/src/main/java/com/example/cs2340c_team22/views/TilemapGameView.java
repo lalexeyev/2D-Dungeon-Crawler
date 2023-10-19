@@ -43,13 +43,13 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
     public void draw(Canvas canvas) {
         super.draw(canvas);
 
-        Tile[][] room = this.gameScreenViewModel.getRoom().getLayout();
+        Tile[][] room = this.gameScreenViewModel.getCurrentRoom().getLayout();
         for (int iRow = 0; iRow < ROOM_ROW_TILES; iRow++) {
             for (int iCol = 0; iCol < ROOM_COL_TILES; iCol++) {
                 Matrix transform = new Matrix();
                 transform.preTranslate(
-                    Tile.TILE_SIZE_PX * iCol * Tile.TILE_SCALE,
-                    Tile.TILE_SIZE_PX * iRow * Tile.TILE_SCALE
+                    iCol * Tile.TILE_WIDTH_PX * Tile.TILE_SCALE,
+                    iRow * Tile.TILE_WIDTH_PX * Tile.TILE_SCALE
                 );
                 transform.preScale(Tile.TILE_SCALE, Tile.TILE_SCALE);
 
