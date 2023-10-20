@@ -49,6 +49,8 @@ public class GameScreenViewModel extends ViewModel {
         gameScreenCurr.setPlayerScore(playerScore);
         gameScreenCurr.setPlayerX(x);
         gameScreenCurr.setPlayerY(y);
+        MovementStrategy keyMovement = new KeyMovementStrategy(gameScreenCurr);
+        gameScreenCurr.setPlayerMoveStrategy(keyMovement);
 
         this.playerName.setValue(gameScreenCurr.getPlayerName());
         this.playerDifficulty.setValue(gameScreenCurr.getPlayerDifficulty());
@@ -185,19 +187,23 @@ public class GameScreenViewModel extends ViewModel {
     public MutableLiveData<Integer> getPlayerX() { return playerX; }
 
     public void moveDown() {
-        setPlayerY(getPlayerY().getValue() + 20);
+        gameScreenCurr.moveDown();
+        setPlayerY(gameScreenCurr.getPlayerY());
     }
 
     public void moveUp() {
-        setPlayerY(getPlayerY().getValue() - 20);
+        gameScreenCurr.moveUp();
+        setPlayerY(gameScreenCurr.getPlayerY());
     }
 
     public void moveLeft() {
-        setPlayerX(getPlayerX().getValue() - 20);
+        gameScreenCurr.moveLeft();
+        setPlayerX(gameScreenCurr.getPlayerX());
     }
 
     public void moveRight() {
-        setPlayerX(getPlayerX().getValue() + 20);
+        gameScreenCurr.moveRight();
+        setPlayerX(gameScreenCurr.getPlayerX());
     }
 
 }

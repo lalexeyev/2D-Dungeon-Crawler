@@ -4,6 +4,7 @@ import android.graphics.Bitmap;
 
 import com.example.cs2340c_team22.models.drawable.Sprite;
 import com.example.cs2340c_team22.viewmodels.ConfigViewModel;
+import com.example.cs2340c_team22.viewmodels.MovementStrategy;
 
 public class PlayerModel {
 
@@ -14,6 +15,7 @@ public class PlayerModel {
     private int playerScore;
     private int playerX;
     private int playerY;
+    private MovementStrategy playerMoveStrategy;
 
     private static PlayerModel playerInstance;
 
@@ -95,5 +97,25 @@ public class PlayerModel {
         playerY = y;
     }
     public int getPlayerY() { return playerY; }
+
+    public void setPlayerMoveStrategy(MovementStrategy strategy) {
+        playerMoveStrategy = strategy;
+    }
+
+    public void moveUp() {
+        playerMoveStrategy.moveUp();
+    }
+
+    public void moveDown() {
+        playerMoveStrategy.moveDown();
+    }
+    public void moveLeft() {
+        playerMoveStrategy.moveLeft();
+    }
+
+    public void moveRight() {
+        playerMoveStrategy.moveRight();
+    }
+
 
 }
