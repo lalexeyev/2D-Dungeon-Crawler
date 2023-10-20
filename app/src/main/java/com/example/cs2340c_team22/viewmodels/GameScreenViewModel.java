@@ -28,6 +28,7 @@ public class GameScreenViewModel extends ViewModel {
     private MutableLiveData<ConfigViewModel.Difficulty> playerDifficulty = new MutableLiveData<>();
     private MutableLiveData<Integer> playerHealth = new MutableLiveData<>();
     private MutableLiveData<Integer> playerScore = new MutableLiveData<>();
+    private MutableLiveData<Integer> playerY = new MutableLiveData<>();
 
     // constructor initializes model object
     public GameScreenViewModel() {
@@ -38,18 +39,20 @@ public class GameScreenViewModel extends ViewModel {
 
     // method to initialize data in model
     public void init(String playerName, ConfigViewModel.Difficulty difficulty,
-                     Bitmap playerSpriteBitmap, int playerScore) {
+                     Bitmap playerSpriteBitmap, int playerScore, int x, int y) {
         gameScreenCurr.setPlayerName(playerName);
         gameScreenCurr.setPlayerDifficulty(difficulty);
         gameScreenCurr.setPlayerSprite(playerSpriteBitmap);
         gameScreenCurr.setPlayerHealth((int) (10 * difficulty.getValue()));
         gameScreenCurr.setPlayerScore(playerScore);
         gameScreenCurr.setPlayerMovementStrategy(new KeyMovementStrategy(gameScreenCurr));
+        gameScreenCurr.setyCoord(y);
 
         this.playerName.setValue(gameScreenCurr.getPlayerName());
         this.playerDifficulty.setValue(gameScreenCurr.getPlayerDifficulty());
         this.playerHealth.setValue(gameScreenCurr.getPlayerHealth());
         this.playerScore.setValue(gameScreenCurr.getPlayerScore());
+        this.playerY.setValue(gameScreenCurr.getyCoord());
     }
 
     public void initializeMap(Resources resources) {
@@ -162,6 +165,13 @@ public class GameScreenViewModel extends ViewModel {
     public void setPlayerScore(int score) {
         gameScreenCurr.setPlayerScore(score);
         playerScore.setValue(gameScreenCurr.getPlayerScore());
+    }
+
+    public MutableLiveData<Integer> getPlayerY() {return playerY; }
+
+    public void setPlayerY(int y) {
+        gameScreenCurr.setyCoord(y);
+        playerScore.setValue(gameScreenCurr.getyCoord());
     }
 
 }

@@ -73,11 +73,15 @@ public class GameScreenActivity extends AppCompatActivity {
         // create an image view for bitmap
         playerSpriteView = findViewById(R.id.spriteImageView);
         playerSpriteView.setImageBitmap(playerSpriteBitmap);
-        
+        // get initial coords for sprite
+        int location [] = new int[2];
+        playerSpriteView.getLocationOnScreen(location);
+        int x = location[0];
+        int y = location[1];
 
         // initialize viewModel
         updateGameViewModel.init(playerNameInput, playerDifficulty,
-            playerSpriteBitmap, initialScore);
+            playerSpriteBitmap, initialScore, x, y);
         updateGameViewModel.initializeMap(this.getResources());
 
         updateGameViewModel.getPlayerDifficulty().observe(this,
