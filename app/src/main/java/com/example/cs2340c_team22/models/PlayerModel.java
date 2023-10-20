@@ -4,6 +4,12 @@ import android.graphics.Bitmap;
 
 import com.example.cs2340c_team22.models.drawable.Sprite;
 import com.example.cs2340c_team22.viewmodels.ConfigViewModel;
+import com.example.cs2340c_team22.viewmodels.MovementStrategy;
+import com.example.cs2340c_team22.models.drawable.Room;
+import com.example.cs2340c_team22.models.drawable.RoomLayouts;
+import com.example.cs2340c_team22.models.drawable.Tile;
+import com.example.cs2340c_team22.models.drawable.TileType;
+
 
 public class PlayerModel {
 
@@ -12,6 +18,9 @@ public class PlayerModel {
     private int playerHealth;
     private Sprite playerSprite;
     private int playerScore;
+    private float playerX;
+    private float playerY;
+    private MovementStrategy playerMoveStrategy;
 
     private static PlayerModel playerInstance;
 
@@ -83,4 +92,43 @@ public class PlayerModel {
             playerScore = score;
         }
     }
+    public void setPlayerX(float x) {
+        playerX = x;
+    }
+
+    public float getPlayerX() { return playerX; }
+
+    public void setPlayerY(float y) {
+        /*
+        newTile = room[y][x];
+        if newTile is collidable:
+            dont move
+        else:
+            move
+         */
+
+        playerY = y;
+    }
+    public float getPlayerY() { return playerY; }
+
+    public void setPlayerMoveStrategy(MovementStrategy strategy) {
+        playerMoveStrategy = strategy;
+    }
+
+    public void moveUp() {
+        playerMoveStrategy.moveUp();
+    }
+
+    public void moveDown() {
+        playerMoveStrategy.moveDown();
+    }
+    public void moveLeft() {
+        playerMoveStrategy.moveLeft();
+    }
+
+    public void moveRight() {
+        playerMoveStrategy.moveRight();
+    }
+
+
 }
