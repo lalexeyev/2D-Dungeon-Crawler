@@ -6,9 +6,11 @@ import androidx.lifecycle.ViewModelProvider;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.media.Image;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.example.cs2340c_team22.R;
@@ -22,6 +24,8 @@ public class GameScreenActivity extends AppCompatActivity {
     private TextView playerHealthTextView;
 
     private TextView playerScoreView;
+
+    private ImageView playerSpriteView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,6 +69,11 @@ public class GameScreenActivity extends AppCompatActivity {
 
         Bitmap playerSpriteBitmap =
             BitmapFactory.decodeResource(this.getResources(), R.drawable.dwarf_m_idle_anim_f0);
+
+        // create an image view for bitmap
+        playerSpriteView = findViewById(R.id.spriteImageView);
+        playerSpriteView.setImageBitmap(playerSpriteBitmap);
+        
 
         // initialize viewModel
         updateGameViewModel.init(playerNameInput, playerDifficulty,
