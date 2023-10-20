@@ -8,9 +8,12 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.media.Image;
 import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.example.cs2340c_team22.R;
@@ -102,6 +105,23 @@ public class GameScreenActivity extends AppCompatActivity {
         FrameLayout gameMap = findViewById(R.id.mapDisplay);
         TilemapGameView tilemapGameView = new TilemapGameView(this, updateGameViewModel);
         gameMap.addView(tilemapGameView);
+        // Button to move up
+        Button moveUpButton = findViewById(R.id.upMovementButton);
+        moveUpButton.setOnClickListener(v -> {
+            // MOVE COORDINATES UP
+//            updateGameViewModel.moveUp();
+//            playerSpriteView.setY(updateGameViewModel.getPlayerY());
+            RelativeLayout.LayoutParams layoutParams =
+                    (RelativeLayout.LayoutParams) playerSpriteView.getLayoutParams();
+            layoutParams.topMargin += 100;  // New Y-coordinate
+            playerSpriteView.setLayoutParams(layoutParams);
+        });
+
+        Button moveDownButton = findViewById(R.id.downMovementButton);
+        moveDownButton.setOnClickListener(v -> {
+            moveImageViewDown(50);
+        });
+
 
         // create button to switch to end screen
         Button endScreenButton = findViewById(R.id.endGameButton);
@@ -124,5 +144,12 @@ public class GameScreenActivity extends AppCompatActivity {
         Button nextMapButton = findViewById(R.id.nextRoomButton);
 
         nextMapButton.setOnClickListener(v -> this.updateGameViewModel.advanceRoom());
+    }
+
+    private void moveImageViewDown(int pixels) {
+        ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) playerSpriteView.getLayoutParams();
+        params.topMargin -= pixels;
+        playerSpriteView.setLayoutParams(params);
+
     }
 }

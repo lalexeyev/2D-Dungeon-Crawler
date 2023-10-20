@@ -100,4 +100,14 @@ public class PlayerModel {
     public void setPlayerMovementStrategy(MovementStrategy playerStrategy) {
         playerMovementStrategy = playerStrategy;
     }
+
+    public void moveDown() {
+        playerMovementStrategy.moveDown();
+    }
+
+    public void moveUp() {
+        playerMovementStrategy.moveUp();
+    }
+
+
 }

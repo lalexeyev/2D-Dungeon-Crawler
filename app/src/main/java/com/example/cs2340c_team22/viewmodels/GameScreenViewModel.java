@@ -167,11 +167,23 @@ public class GameScreenViewModel extends ViewModel {
         playerScore.setValue(gameScreenCurr.getPlayerScore());
     }
 
-    public MutableLiveData<Integer> getPlayerY() {return playerY; }
+    public int getPlayerY() {
+        return gameScreenCurr.getyCoord();
+    }
 
     public void setPlayerY(int y) {
         gameScreenCurr.setyCoord(y);
         playerScore.setValue(gameScreenCurr.getyCoord());
+    }
+
+    public void moveDown() {
+        gameScreenCurr.moveDown();
+        setPlayerY(gameScreenCurr.getyCoord());
+    }
+
+    public void moveUp() {
+        gameScreenCurr.moveUp();
+        setPlayerY(gameScreenCurr.getyCoord());
     }
 
 }
