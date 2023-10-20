@@ -28,6 +28,9 @@ public class GameScreenViewModel extends ViewModel {
     private MutableLiveData<ConfigViewModel.Difficulty> playerDifficulty = new MutableLiveData<>();
     private MutableLiveData<Integer> playerHealth = new MutableLiveData<>();
     private MutableLiveData<Integer> playerScore = new MutableLiveData<>();
+    private MutableLiveData<Integer> playerX = new MutableLiveData<>();
+    private MutableLiveData<Integer> playerY = new MutableLiveData<>();
+
 
     // constructor initializes model object
     public GameScreenViewModel() {
@@ -162,5 +165,19 @@ public class GameScreenViewModel extends ViewModel {
         gameScreenCurr.setPlayerScore(score);
         playerScore.setValue(gameScreenCurr.getPlayerScore());
     }
+
+    public MutableLiveData<Integer> getPlayerY() { return playerY; }
+
+    public void setPlayerY(int y) {
+        gameScreenCurr.setPlayerY(y);
+        playerY.setValue(gameScreenCurr.getPlayerY());
+    }
+
+    public void setPlayerX(int x) {
+        gameScreenCurr.setPlayerX(x);
+        playerX.setValue(gameScreenCurr.getPlayerX());
+    }
+    
+    public MutableLiveData<Integer> getPlayerX() { return playerX; }
 
 }

@@ -12,6 +12,8 @@ public class PlayerModel {
     private int playerHealth;
     private Sprite playerSprite;
     private int playerScore;
+    private int playerX;
+    private int playerY;
 
     private static PlayerModel playerInstance;
 
@@ -83,4 +85,15 @@ public class PlayerModel {
             playerScore = score;
         }
     }
+    public void setPlayerX(int x) {
+        playerX = x;
+    }
+
+    public int getPlayerX() { return playerX; }
+
+    public void setPlayerY(int y) {
+        playerY = y;
+    }
+    public int getPlayerY() { return playerY; }
+
 }
