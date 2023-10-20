@@ -44,6 +44,7 @@ public class GameScreenViewModel extends ViewModel {
         gameScreenCurr.setPlayerSprite(playerSpriteBitmap);
         gameScreenCurr.setPlayerHealth((int) (10 * difficulty.getValue()));
         gameScreenCurr.setPlayerScore(playerScore);
+        gameScreenCurr.setPlayerMovementStrategy(new KeyMovementStrategy(gameScreenCurr));
 
         this.playerName.setValue(gameScreenCurr.getPlayerName());
         this.playerDifficulty.setValue(gameScreenCurr.getPlayerDifficulty());
