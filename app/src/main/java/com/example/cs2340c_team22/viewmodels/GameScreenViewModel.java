@@ -28,8 +28,8 @@ public class GameScreenViewModel extends ViewModel {
     private MutableLiveData<ConfigViewModel.Difficulty> playerDifficulty = new MutableLiveData<>();
     private MutableLiveData<Integer> playerHealth = new MutableLiveData<>();
     private MutableLiveData<Integer> playerScore = new MutableLiveData<>();
-    private MutableLiveData<Integer> playerX = new MutableLiveData<>();
-    private MutableLiveData<Integer> playerY = new MutableLiveData<>();
+    private float playerX;
+    private float playerY;
 
 
     // constructor initializes model object
@@ -41,7 +41,7 @@ public class GameScreenViewModel extends ViewModel {
 
     // method to initialize data in model
     public void init(String playerName, ConfigViewModel.Difficulty difficulty,
-                     Bitmap playerSpriteBitmap, int playerScore, int x, int y) {
+                     Bitmap playerSpriteBitmap, int playerScore, float x, float y) {
         gameScreenCurr.setPlayerName(playerName);
         gameScreenCurr.setPlayerDifficulty(difficulty);
         gameScreenCurr.setPlayerSprite(playerSpriteBitmap);
@@ -56,8 +56,8 @@ public class GameScreenViewModel extends ViewModel {
         this.playerDifficulty.setValue(gameScreenCurr.getPlayerDifficulty());
         this.playerHealth.setValue(gameScreenCurr.getPlayerHealth());
         this.playerScore.setValue(gameScreenCurr.getPlayerScore());
-        this.playerX.setValue(gameScreenCurr.getPlayerX());
-        this.playerY.setValue(gameScreenCurr.getPlayerY());
+        this.playerX = gameScreenCurr.getPlayerX();
+        this.playerY = gameScreenCurr.getPlayerY();
     }
 
     public void initializeMap(Resources resources) {
@@ -172,19 +172,19 @@ public class GameScreenViewModel extends ViewModel {
         playerScore.setValue(gameScreenCurr.getPlayerScore());
     }
 
-    public MutableLiveData<Integer> getPlayerY() { return playerY; }
+    public float getPlayerY() { return playerY; }
 
-    public void setPlayerY(int y) {
+    public void setPlayerY(float y) {
         gameScreenCurr.setPlayerY(y);
-        playerY.setValue(gameScreenCurr.getPlayerY());
+        playerY = gameScreenCurr.getPlayerY();
     }
 
-    public void setPlayerX(int x) {
+    public void setPlayerX(float x) {
         gameScreenCurr.setPlayerX(x);
-        playerX.setValue(gameScreenCurr.getPlayerX());
+        playerX = gameScreenCurr.getPlayerX();
     }
 
-    public MutableLiveData<Integer> getPlayerX() { return playerX; }
+    public float getPlayerX() { return playerX; }
 
     public void moveDown() {
         gameScreenCurr.moveDown();
