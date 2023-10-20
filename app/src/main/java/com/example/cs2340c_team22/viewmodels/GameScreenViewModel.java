@@ -184,4 +184,20 @@ public class GameScreenViewModel extends ViewModel {
 
     public MutableLiveData<Integer> getPlayerX() { return playerX; }
 
+    public void moveDown() {
+        setPlayerY(getPlayerY().getValue() + 20);
+    }
+
+    public void moveUp() {
+        setPlayerY(getPlayerY().getValue() - 20);
+    }
+
+    public void moveLeft() {
+        setPlayerX(getPlayerX().getValue() - 20);
+    }
+
+    public void moveRight() {
+        setPlayerX(getPlayerX().getValue() + 20);
+    }
+
 }

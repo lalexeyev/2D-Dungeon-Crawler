@@ -90,6 +90,29 @@ public class GameScreenActivity extends AppCompatActivity {
         TilemapGameView tilemapGameView = new TilemapGameView(this, updateGameViewModel);
         gameMap.addView(tilemapGameView);
 
+        // Move down button
+        Button moveDownButton = findViewById(R.id.downMovementButton);
+        moveDownButton.setOnClickListener(v -> {
+            updateGameViewModel.moveDown();
+        });
+
+        // Move up button
+        Button moveUpButton = findViewById(R.id.upMovementButton);
+        moveUpButton.setOnClickListener(v -> {
+            updateGameViewModel.moveUp();
+        });
+        // Move left button
+        Button moveLeftButton = findViewById(R.id.leftMovementButton);
+        moveLeftButton.setOnClickListener(v -> {
+            updateGameViewModel.moveLeft();
+        });
+        // Move right button
+        Button moveRightButton = findViewById(R.id.rightMovementButton);
+        moveRightButton.setOnClickListener(v -> {
+            updateGameViewModel.moveRight();
+        });
+
+
         // create button to switch to end screen
         Button endScreenButton = findViewById(R.id.endGameButton);
         // switch view to end screen when pressed
