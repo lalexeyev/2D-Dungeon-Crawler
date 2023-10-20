@@ -41,17 +41,21 @@ public class GameScreenViewModel extends ViewModel {
 
     // method to initialize data in model
     public void init(String playerName, ConfigViewModel.Difficulty difficulty,
-                     Bitmap playerSpriteBitmap, int playerScore) {
+                     Bitmap playerSpriteBitmap, int playerScore, int x, int y) {
         gameScreenCurr.setPlayerName(playerName);
         gameScreenCurr.setPlayerDifficulty(difficulty);
         gameScreenCurr.setPlayerSprite(playerSpriteBitmap);
         gameScreenCurr.setPlayerHealth((int) (10 * difficulty.getValue()));
         gameScreenCurr.setPlayerScore(playerScore);
+        gameScreenCurr.setPlayerX(x);
+        gameScreenCurr.setPlayerY(y);
 
         this.playerName.setValue(gameScreenCurr.getPlayerName());
         this.playerDifficulty.setValue(gameScreenCurr.getPlayerDifficulty());
         this.playerHealth.setValue(gameScreenCurr.getPlayerHealth());
         this.playerScore.setValue(gameScreenCurr.getPlayerScore());
+        this.playerX.setValue(gameScreenCurr.getPlayerX());
+        this.playerY.setValue(gameScreenCurr.getPlayerY());
     }
 
     public void initializeMap(Resources resources) {
@@ -177,7 +181,7 @@ public class GameScreenViewModel extends ViewModel {
         gameScreenCurr.setPlayerX(x);
         playerX.setValue(gameScreenCurr.getPlayerX());
     }
-    
+
     public MutableLiveData<Integer> getPlayerX() { return playerX; }
 
 }
