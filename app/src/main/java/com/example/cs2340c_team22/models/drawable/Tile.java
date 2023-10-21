@@ -8,14 +8,16 @@ public class Tile {
 
     private final Sprite sprite;
 
-    private final boolean isCollideable;
+    private boolean isCollideable;
 
-    public Tile(Bitmap spriteBitmap) {
+    public Tile(Bitmap spriteBitmap, boolean isCollideable) {
         this.sprite = new Sprite(spriteBitmap);
-        this.isCollideable = false;
+        this.isCollideable = isCollideable;
     }
 
     public boolean getCollideable() { return isCollideable; }
+
+    public void setCollideable(boolean isCollideable) { this.isCollideable = isCollideable; }
 
     public Sprite getSprite() {
         return this.sprite;

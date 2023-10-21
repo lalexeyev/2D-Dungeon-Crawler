@@ -86,15 +86,17 @@ public class GameScreenViewModel extends ViewModel {
                         resources,
                         tileId
                     );
-                    parsedRoomLayout[iRow][iCol] = new Tile(bitmap);
+                    parsedRoomLayout[iRow][iCol] = new Tile(bitmap, false);
+                    if ((iRow == 0) || (iRow == 11) ||
+                            (iCol == 0) || (iCol == 11)) {
+                        parsedRoomLayout[iRow][iCol].setCollideable(true);
+                    }
                 }
             }
 
             this.rooms[roomNum] = new Room(parsedRoomLayout);
             roomNum++;
         }
-        gameScreenCurr.setPlayerRoom(rooms[0]);
-
     }
 
     public Room getCurrentRoom() {
@@ -107,6 +109,10 @@ public class GameScreenViewModel extends ViewModel {
         } else {
             currentRoomNum++;
         }
+    }
+
+    public void setPlayerLayout(Tile[][] layout) {
+        gameScreenCurr.setPlayerLayout(layout);
     }
 
     // Decrement score by 1 every second
@@ -186,10 +192,6 @@ public class GameScreenViewModel extends ViewModel {
     }
 
     public float getPlayerX() { return playerX; }
-
-    public void setPlayerRoom(Room room) {
-        gameScreenCurr.setPlayerRoom(room);
-    }
 
     public void moveDown() {
         gameScreenCurr.moveDown();

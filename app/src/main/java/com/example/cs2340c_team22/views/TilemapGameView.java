@@ -44,6 +44,7 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
         super.draw(canvas);
 
         Tile[][] room = this.gameScreenViewModel.getCurrentRoom().getLayout();
+        gameScreenViewModel.setPlayerLayout(room);
         for (int iRow = 0; iRow < ROOM_ROW_TILES; iRow++) {
             for (int iCol = 0; iCol < ROOM_COL_TILES; iCol++) {
                 Matrix transform = new Matrix();
