@@ -14,21 +14,21 @@ public class KeyMovementStrategy implements MovementStrategy {
 
     @Override
     public void moveDown() {
-        player.setPlayerY(player.getPlayerY() + 1);
+        player.setPlayerY(player.getPlayerY() + (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE));
     }
 
     @Override
     public void moveLeft() {
-        player.setPlayerX(player.getPlayerX() - 1);
+        player.setPlayerX(player.getPlayerX() - (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE));
     }
 
     @Override
     public void moveRight() {
-        player.setPlayerX(player.getPlayerX() + 1);
+        player.setPlayerX(player.getPlayerX() + (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE));
     }
 
     @Override
     public void moveUp() {
-        player.setPlayerY(player.getPlayerY() - 1);
+        player.setPlayerY(player.getPlayerY() - (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE));
     }
 }

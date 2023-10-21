@@ -28,8 +28,8 @@ public class GameScreenViewModel extends ViewModel {
     private MutableLiveData<ConfigViewModel.Difficulty> playerDifficulty = new MutableLiveData<>();
     private MutableLiveData<Integer> playerHealth = new MutableLiveData<>();
     private MutableLiveData<Integer> playerScore = new MutableLiveData<>();
-    private int playerX;
-    private int playerY;
+    private float playerX;
+    private float playerY;
 
 
     // constructor initializes model object
@@ -41,7 +41,7 @@ public class GameScreenViewModel extends ViewModel {
 
     // method to initialize data in model
     public void init(String playerName, ConfigViewModel.Difficulty difficulty,
-                     Bitmap playerSpriteBitmap, int playerScore, int x, int y) {
+                     Bitmap playerSpriteBitmap, int playerScore, float x, float y) {
         gameScreenCurr.setPlayerName(playerName);
         gameScreenCurr.setPlayerDifficulty(difficulty);
         gameScreenCurr.setPlayerSprite(playerSpriteBitmap);
@@ -174,12 +174,12 @@ public class GameScreenViewModel extends ViewModel {
 
     public float getPlayerY() { return playerY; }
 
-    public void setPlayerY(int y) {
+    public void setPlayerY(float y) {
         gameScreenCurr.setPlayerY(y);
         playerY = gameScreenCurr.getPlayerY();
     }
 
-    public void setPlayerX(int x) {
+    public void setPlayerX(float x) {
         gameScreenCurr.setPlayerX(x);
         playerX = gameScreenCurr.getPlayerX();
     }
