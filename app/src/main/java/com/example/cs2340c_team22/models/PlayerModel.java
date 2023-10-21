@@ -18,9 +18,11 @@ public class PlayerModel {
     private int playerHealth;
     private Sprite playerSprite;
     private int playerScore;
-    private float playerX;
-    private float playerY;
+    private int playerX;
+    private int playerY;
     private MovementStrategy playerMoveStrategy;
+    private Room playerRoom;
+    private Tile[][] currLayout;
 
     private static PlayerModel playerInstance;
 
@@ -92,24 +94,24 @@ public class PlayerModel {
             playerScore = score;
         }
     }
-    public void setPlayerX(float x) {
-        playerX = x;
+    public void setPlayerX(int x) {
+        // temporarily uses tile layout size constant to dictate borders, will use collideable once
+        // implemented
+        if (x > -1 && x < 11) {
+            playerX = x;
+        }
     }
 
-    public float getPlayerX() { return playerX; }
+    public int getPlayerX() { return playerX; }
 
-    public void setPlayerY(float y) {
-        /*
-        newTile = room[y][x];
-        if newTile is collidable:
-            dont move
-        else:
-            move
-         */
-
-        playerY = y;
+    public void setPlayerY(int y) {
+        // temporarily uses tile layout size constant to dictate borders, will use collideable once
+        // implemented
+        if (y > -1 && y < 13) {
+            playerY = y;
+        }
     }
-    public float getPlayerY() { return playerY; }
+    public int getPlayerY() { return playerY; }
 
     public void setPlayerMoveStrategy(MovementStrategy strategy) {
         playerMoveStrategy = strategy;
@@ -117,6 +119,11 @@ public class PlayerModel {
 
     public void moveUp() {
         playerMoveStrategy.moveUp();
+    }
+
+    public void setPlayerRoom(Room room) {
+        playerRoom = room;
+        currLayout = room.getLayout();
     }
 
     public void moveDown() {

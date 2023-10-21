@@ -63,8 +63,8 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
 
         Matrix transform = new Matrix();
         transform.postScale(2.25f, 2.25f);
-        transform.postTranslate(gameScreenViewModel.getPlayerX(),
-                gameScreenViewModel.getPlayerY());
+        transform.postTranslate(gameScreenViewModel.getPlayerX() * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+                gameScreenViewModel.getPlayerY() * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE));
 
         canvas.drawBitmap(
             this.gameScreenViewModel.getPlayerSpriteBitmap(),
