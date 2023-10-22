@@ -20,7 +20,8 @@ public class MovementTests {
         for (int i = 0; i < 10; i++) {
             for (int j = 0; j < 10; j++) {
                 testLayout[i][j] = new Tile(null, false);
-                if ((i == 0) || (i == 9) ||
+                if ((i == 0) || (i == 9)
+                        ||
                         (j == 0) || (j == 9)) {
                     testLayout[i][j].setCollideable(true);
                 }
@@ -52,7 +53,8 @@ public class MovementTests {
         for (int i = 0; i < 10; i++) {
             for (int j = 0; j < 10; j++) {
                 testLayout[i][j] = new Tile(null, false);
-                if ((i == 0) || (i == 9) ||
+                if ((i == 0) || (i == 9)
+                        ||
                         (j == 0) || (j == 9)) {
                     testLayout[i][j].setCollideable(true);
                 }
