@@ -28,8 +28,8 @@ public class GameScreenViewModel extends ViewModel {
     private MutableLiveData<ConfigViewModel.Difficulty> playerDifficulty = new MutableLiveData<>();
     private MutableLiveData<Integer> playerHealth = new MutableLiveData<>();
     private MutableLiveData<Integer> playerScore = new MutableLiveData<>();
-    private float playerX;
-    private float playerY;
+    private int playerX;
+    private int playerY;
 
 
     // constructor initializes model object
@@ -41,7 +41,7 @@ public class GameScreenViewModel extends ViewModel {
 
     // method to initialize data in model
     public void init(String playerName, ConfigViewModel.Difficulty difficulty,
-                     Bitmap playerSpriteBitmap, int playerScore, float x, float y) {
+                     Bitmap playerSpriteBitmap, int playerScore, int x, int y) {
         gameScreenCurr.setPlayerName(playerName);
         gameScreenCurr.setPlayerDifficulty(difficulty);
         gameScreenCurr.setPlayerSprite(playerSpriteBitmap);
@@ -86,14 +86,17 @@ public class GameScreenViewModel extends ViewModel {
                         resources,
                         tileId
                     );
-                    parsedRoomLayout[iRow][iCol] = new Tile(bitmap);
+                    parsedRoomLayout[iRow][iCol] = new Tile(bitmap, false);
+                    if ((iRow == 0) || (iRow == 11) ||
+                            (iCol == 0) || (iCol == 11)) {
+                        parsedRoomLayout[iRow][iCol].setCollideable(true);
+                    }
                 }
             }
 
             this.rooms[roomNum] = new Room(parsedRoomLayout);
             roomNum++;
         }
-
     }
 
     public Room getCurrentRoom() {
@@ -106,6 +109,10 @@ public class GameScreenViewModel extends ViewModel {
         } else {
             currentRoomNum++;
         }
+    }
+
+    public void setPlayerLayout(Tile[][] layout) {
+        gameScreenCurr.setPlayerLayout(layout);
     }
 
     // Decrement score by 1 every second
@@ -174,12 +181,12 @@ public class GameScreenViewModel extends ViewModel {
 
     public float getPlayerY() { return playerY; }
 
-    public void setPlayerY(float y) {
+    public void setPlayerY(int y) {
         gameScreenCurr.setPlayerY(y);
         playerY = gameScreenCurr.getPlayerY();
     }
 
-    public void setPlayerX(float x) {
+    public void setPlayerX(int x) {
         gameScreenCurr.setPlayerX(x);
         playerX = gameScreenCurr.getPlayerX();
     }
