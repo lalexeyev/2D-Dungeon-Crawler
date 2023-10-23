@@ -89,6 +89,10 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
         this.gameLoop.stopLoop();
     }
 
+    public void stop() {
+        this.gameLoop.stopLoop();
+    }
+
     // This has to be in a thread so that the loop
     // runs separately and doesn't
     private static class GameLoop extends Thread {

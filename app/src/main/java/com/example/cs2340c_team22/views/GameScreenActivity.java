@@ -18,6 +18,7 @@ import com.example.cs2340c_team22.viewmodels.GameScreenViewModel;
 public class GameScreenActivity extends AppCompatActivity {
 
     private GameScreenViewModel updateGameViewModel;
+    private TilemapGameView tilemapGameView;
     private TextView playerDifficultyTextView;
     private TextView playerHealthTextView;
 
@@ -90,7 +91,7 @@ public class GameScreenActivity extends AppCompatActivity {
         });
 
         FrameLayout gameMap = findViewById(R.id.mapDisplay);
-        TilemapGameView tilemapGameView = new TilemapGameView(this, updateGameViewModel);
+        tilemapGameView = new TilemapGameView(this, updateGameViewModel);
         gameMap.addView(tilemapGameView);
 
         // Move down button
@@ -132,7 +133,7 @@ public class GameScreenActivity extends AppCompatActivity {
         });
     }
     private void transition() {
-        /*tilemapGameView.stop();*/
+        tilemapGameView.stop();
         Intent switchScreenToEnd = new Intent(GameScreenActivity.this, EndScreenActivity.class);
         switchScreenToEnd.putExtra(
                 "finalScore",
