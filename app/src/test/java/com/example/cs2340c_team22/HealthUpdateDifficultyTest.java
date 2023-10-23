@@ -6,8 +6,6 @@ import org.junit.rules.TestRule;
 
 import static org.junit.Assert.*;
 
-import android.graphics.Bitmap;
-
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 
 import com.example.cs2340c_team22.viewmodels.ConfigViewModel;
@@ -21,8 +19,22 @@ public class HealthUpdateDifficultyTest {
         // initialize view-model test objects
         GameScreenViewModel testModel1 = new GameScreenViewModel();
         GameScreenViewModel testModel2 = new GameScreenViewModel();
-        testModel1.init("test-bot", ConfigViewModel.Difficulty.EASY, 1, 0);
-        testModel2.init("test-bot", ConfigViewModel.Difficulty.HARD, 1, 0);
+        testModel1.init(
+            "test-bot",
+            ConfigViewModel.Difficulty.EASY,
+            null,
+            0,
+            1,
+            1
+        );
+        testModel2.init(
+            "test-bot",
+            ConfigViewModel.Difficulty.HARD,
+            null,
+            0,
+            1,
+            1
+        );
 
         // update difficulty of test object 1
         testModel1.setPlayerDifficulty(ConfigViewModel.Difficulty.HARD);
