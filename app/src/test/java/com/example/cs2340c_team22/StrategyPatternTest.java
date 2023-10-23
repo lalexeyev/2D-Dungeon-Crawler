@@ -26,7 +26,7 @@ public class StrategyPatternTest {
     public void testStrategyPatternContainsMoveRight() {
         Class<?> strategyClass = KeyMovementStrategy.class;
         try {
-            // Get the moveLeft method
+            // Get the moveRight method
             Method moveRightMethod = strategyClass.getDeclaredMethod("moveRight");
             // Check if the return type of the method is void
             assertEquals(void.class, moveRightMethod.getReturnType());
