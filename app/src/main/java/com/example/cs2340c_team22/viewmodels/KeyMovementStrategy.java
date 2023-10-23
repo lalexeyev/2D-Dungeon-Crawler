@@ -1,12 +1,10 @@
 package com.example.cs2340c_team22.viewmodels;
 
 import com.example.cs2340c_team22.models.PlayerModel;
-import com.example.cs2340c_team22.models.drawable.Tile;
-
 
 public class KeyMovementStrategy implements MovementStrategy {
 
-    private PlayerModel player;
+    private final PlayerModel player;
 
     public KeyMovementStrategy(PlayerModel player) {
         this.player = player;

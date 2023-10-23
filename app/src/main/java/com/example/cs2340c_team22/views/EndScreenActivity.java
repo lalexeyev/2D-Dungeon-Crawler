@@ -8,13 +8,11 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ListView;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.TextView;
 
 import com.example.cs2340c_team22.R;
 import com.example.cs2340c_team22.viewmodels.EndScreenViewModel;
-import com.example.cs2340c_team22.viewmodels.GameScreenViewModel;
 
 
 public class EndScreenActivity extends AppCompatActivity {
@@ -24,7 +22,8 @@ public class EndScreenActivity extends AppCompatActivity {
     private TextView finalScoreView;
 
     private EndScreenViewModel updateEndScreenViewModel;
-    private String leaderboardArr[];
+    private String[] leaderboardArr;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

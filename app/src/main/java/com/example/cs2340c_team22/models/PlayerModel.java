@@ -5,11 +5,7 @@ import android.graphics.Bitmap;
 import com.example.cs2340c_team22.models.drawable.Sprite;
 import com.example.cs2340c_team22.viewmodels.ConfigViewModel;
 import com.example.cs2340c_team22.viewmodels.MovementStrategy;
-import com.example.cs2340c_team22.models.drawable.Room;
-import com.example.cs2340c_team22.models.drawable.RoomLayouts;
 import com.example.cs2340c_team22.models.drawable.Tile;
-import com.example.cs2340c_team22.models.drawable.TileType;
-
 
 public class PlayerModel implements Subscriber {
 
@@ -106,13 +102,15 @@ public class PlayerModel implements Subscriber {
                 playerX = 1;
                 playerRoomChanged = true;
             }
-            if (currTile.getFinal_Exit()) {
+            if (currTile.getFinalExit()) {
                 finished = true;
             }
         }
     }
 
-    public int getPlayerX() { return playerX; }
+    public int getPlayerX() {
+        return playerX;
+    }
 
     public void setPlayerY(int y) {
         if (currLayout != null) {
@@ -125,19 +123,25 @@ public class PlayerModel implements Subscriber {
                 playerX = 1;
                 playerRoomChanged = true;
             }
-            if (currTile.getFinal_Exit()) {
+            if (currTile.getFinalExit()) {
                 finished = true;
             }
         }
     }
-    public int getPlayerY() { return playerY; }
+    public int getPlayerY() {
+        return playerY;
+    }
 
     public void setPlayerMoveStrategy(MovementStrategy strategy) {
         playerMoveStrategy = strategy;
     }
 
-    public boolean getRoomChanged() { return playerRoomChanged; }
-    public boolean getFinished() { return finished; }
+    public boolean getRoomChanged() {
+        return playerRoomChanged;
+    }
+    public boolean getFinished() {
+        return finished;
+    }
 
     public void moveUp() {
         playerMoveStrategy.moveUp();
@@ -160,9 +164,13 @@ public class PlayerModel implements Subscriber {
     public void moveRight() {
         playerMoveStrategy.moveRight();
     }
-    public void setRoomChanged(boolean bool) { playerRoomChanged = bool; }
+    public void setRoomChanged(boolean bool) {
+        playerRoomChanged = bool;
+    }
   
-    public void setFinished(boolean bool) { finished = bool; }
+    public void setFinished(boolean bool) {
+        finished = bool;
+    }
 
     @Override
     public void update(TileLayoutPublisher subject) {
