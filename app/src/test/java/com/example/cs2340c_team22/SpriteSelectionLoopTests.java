@@ -9,7 +9,7 @@ import com.example.cs2340c_team22.models.ConfigModel;
 /**
  * Loops through Sprite carousel in ConfigModel
  */
-public class SpriteSelectionLoopTests{
+public class SpriteSelectionLoopTests {
     @Test
     public void spriteLoopForwardTest() {
         ConfigModel testModel = ConfigModel.getInstance();
