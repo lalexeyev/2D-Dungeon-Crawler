@@ -13,7 +13,7 @@ import com.example.cs2340c_team22.models.drawable.Tile;
 import com.example.cs2340c_team22.models.drawable.TileType;
 
 
-public class PlayerModel {
+public class PlayerModel implements Subscriber {
 
     private String playerName;
     private ConfigViewModel.Difficulty playerDifficulty;
@@ -154,4 +154,9 @@ public class PlayerModel {
         playerMoveStrategy.moveRight();
     }
     public void setRoomChanged(boolean bool) { playerRoomChanged = bool; }
+    @Override
+    public void update(TileLayoutPublisher subject) {
+        this.currLayout = subject.getCurrLayout();
+    }
+
 }
