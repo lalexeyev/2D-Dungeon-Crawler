@@ -13,12 +13,12 @@ import org.junit.Test;
 
 
 public class FinishUpdateTest {
-    private PlayerModel gameScreenCurr = PlayerModel.getPlayer();
+    private final PlayerModel gameScreenCurr = PlayerModel.getPlayer();
     private int playerY = 1;
     private int playerX = 1;
     private boolean finshed = false;
-    private TileLayoutPublisher publisher = new TileLayoutPublisher();
-    private TileType[][] roomDesign = new TileType[5][5];
+    private final TileLayoutPublisher publisher = new TileLayoutPublisher();
+    private final TileType[][] roomDesign = new TileType[5][5];
 
     @Test
     public void roomUpdate() {
@@ -39,13 +39,14 @@ public class FinishUpdateTest {
         Tile[][] parsedRoomLayout = new Tile[5][5];
         for (int i = 0; i < 5; i++) {
             for (int j = 0; j < 5; j++) {
-/*                Bitmap bitmap = BitmapFactory.decodeResource(
-                        resources,
-                        R.drawable.floor_1
+                /*
+                    Bitmap bitmap = BitmapFactory.decodeResource(
+                    resources,
+                    R.drawable.floor_1
                 );*/
                 parsedRoomLayout[i][j] = new Tile(null, false);
                 if (roomDesign[i][j] == TileType.FINAL_EXIT_TILE) {
-                    parsedRoomLayout[i][j].setFinal_Exit(true);
+                    parsedRoomLayout[i][j].setFinalExit(true);
                 }
                 if (roomDesign[i][j] == TileType.EXIT_TILE) {
                     parsedRoomLayout[i][j].setExit(true);
