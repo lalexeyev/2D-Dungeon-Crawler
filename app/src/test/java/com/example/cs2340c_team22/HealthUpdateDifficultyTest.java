@@ -6,6 +6,8 @@ import org.junit.rules.TestRule;
 
 import static org.junit.Assert.*;
 
+import android.graphics.Bitmap;
+
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 
 import com.example.cs2340c_team22.viewmodels.ConfigViewModel;
