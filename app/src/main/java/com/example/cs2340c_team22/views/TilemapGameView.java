@@ -35,10 +35,6 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
         this.gameScreenViewModel.update();
     }
 
-    public void stop() {
-        this.gameLoop.stopLoop();
-    }
-
     @Override
     public void draw(Canvas canvas) {
         super.draw(canvas);
@@ -64,8 +60,10 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
 
         Matrix transform = new Matrix();
         transform.postScale(2.25f, 2.25f);
-        transform.postTranslate(gameScreenViewModel.getPlayerX() * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
-                gameScreenViewModel.getPlayerY() * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE));
+        transform.postTranslate(
+            gameScreenViewModel.getPlayerX() * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+            gameScreenViewModel.getPlayerY() * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
+        );
 
         canvas.drawBitmap(
             this.gameScreenViewModel.getPlayerSpriteBitmap(),

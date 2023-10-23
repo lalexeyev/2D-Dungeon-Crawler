@@ -21,8 +21,7 @@ public class PlayerCollisionTest {
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
                 testLayout[i][j] = new Tile(null, false);
-                if ((i == 0) || (i == 6) ||
-                        (j == 0) || (j == 6)) {
+                if ((i == 0) || (i == 6) || (j == 0) || (j == 6)) {
                     testLayout[i][j].setCollideable(true);
                 }
             }
@@ -55,8 +54,7 @@ public class PlayerCollisionTest {
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
                 testLayout[i][j] = new Tile(null, false);
-                if ((i == 0) || (i == 6) ||
-                        (j == 0) || (j == 6)) {
+                if ((i == 0) || (i == 6) || (j == 0) || (j == 6)) {
                     testLayout[i][j].setCollideable(true);
                 }
             }
@@ -74,7 +72,7 @@ public class PlayerCollisionTest {
         testModel.moveRight();
         testModel.moveDown();
         assertEquals(2, testModel.getPlayerX());
-        assertEquals(1,testModel.getPlayerY());
+        assertEquals(1, testModel.getPlayerY());
 
         testModel.moveRight();
         testModel.moveDown();

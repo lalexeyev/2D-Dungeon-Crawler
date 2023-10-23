@@ -5,11 +5,11 @@ import java.util.*;
 public class LeaderboardModel {
 
 
-    private int[] finalScore;
-    private String[] playerName;
-    private Date[] date;
+    private final int[] finalScore;
+    private final String[] playerName;
+    private final Date[] date;
     private int size;
-    private final int INITIAL_CAPACITY = 11;
+    private static final int INITIAL_CAPACITY = 11;
     private static LeaderboardModel leaderboardInstance;
 
     // default constructor
@@ -59,11 +59,7 @@ public class LeaderboardModel {
         if (idx >= 10) {
             idx = 10;
         }
-        if (score < 0) {
-            finalScore[idx] = 0;
-        } else {
-            finalScore[idx] = score;
-        }
+        finalScore[idx] = Math.max(score, 0);
     }
 
     // getter for date
@@ -83,7 +79,9 @@ public class LeaderboardModel {
     }
 
     // getter for size
-    public int getSize() {return size;}
+    public int getSize() {
+        return size;
+    }
 
     // setter for size
     public void setSize(int siz) {
