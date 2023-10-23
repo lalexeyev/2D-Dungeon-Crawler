@@ -64,7 +64,10 @@ public class GameScreenActivity extends AppCompatActivity {
         playerScoreView.setText(scoreConcat);
 
         Bitmap playerSpriteBitmap =
-            BitmapFactory.decodeResource(this.getResources(), R.drawable.dwarf_m_idle_anim_f0);
+            BitmapFactory.decodeResource(
+                this.getResources(),
+                pullFromConfig.getIntExtra("playerSprite", R.drawable.dwarf_m_idle_anim_f0)
+            );
 
         // initialize viewModel
         updateGameViewModel.init(playerNameInput, playerDifficulty,

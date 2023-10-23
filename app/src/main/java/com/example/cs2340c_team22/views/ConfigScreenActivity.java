@@ -4,7 +4,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import android.content.Intent;
-import android.graphics.drawable.AnimationDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -48,12 +47,8 @@ public class ConfigScreenActivity extends AppCompatActivity {
         selectPrevSpriteButton.setOnClickListener(onNewSpriteSelected(true));
 
         configViewModel.getPlayerSprite().observe(this, newSprite -> {
-            int sprite = newSprite != null ? newSprite : R.drawable.dwarf_m_idle_anim;
-
+            int sprite = newSprite != null ? newSprite : R.drawable.dwarf_m_idle_anim_f0;
             chosenSpriteDisplay.setImageResource(sprite);
-            AnimationDrawable spriteAnimation =
-                (AnimationDrawable) chosenSpriteDisplay.getDrawable();
-            spriteAnimation.start();
         });
     }
 
