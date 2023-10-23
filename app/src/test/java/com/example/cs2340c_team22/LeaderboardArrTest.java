@@ -7,7 +7,7 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class LeaderboardArrTest {
-    LeaderboardModel leaderboardModel = LeaderboardModel.createLeaderboard();
+    private LeaderboardModel leaderboardModel = LeaderboardModel.createLeaderboard();
     @Test
     public void arrOnlyKeepsHighest() {
 
