@@ -7,9 +7,9 @@ public class ConfigModel {
     private static ConfigModel instance;
 
     private static final int[] SPRITE_LIST = new int[] {
-        R.drawable.dwarf_m_idle_anim,
-        R.drawable.knight_f_idle_anim,
-        R.drawable.wizzard_f_idle_anim
+        R.drawable.dwarf_m_idle_anim_f0,
+        R.drawable.knight_f_idle_anim_f0,
+        R.drawable.wizzard_f_idle_anim_f0
     };
     private int currentSpriteIndex;
     private ConfigViewModel.Difficulty difficulty;

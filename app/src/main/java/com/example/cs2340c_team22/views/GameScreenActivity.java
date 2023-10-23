@@ -18,6 +18,7 @@ import com.example.cs2340c_team22.viewmodels.GameScreenViewModel;
 public class GameScreenActivity extends AppCompatActivity {
 
     private GameScreenViewModel updateGameViewModel;
+    private TilemapGameView tilemapGameView;
     private TextView playerDifficultyTextView;
     private TextView playerHealthTextView;
 
@@ -64,7 +65,10 @@ public class GameScreenActivity extends AppCompatActivity {
         playerScoreView.setText(scoreConcat);
 
         Bitmap playerSpriteBitmap =
-            BitmapFactory.decodeResource(this.getResources(), R.drawable.dwarf_m_idle_anim_f0);
+            BitmapFactory.decodeResource(
+                this.getResources(),
+                pullFromConfig.getIntExtra("playerSprite", R.drawable.dwarf_m_idle_anim_f0)
+            );
 
         // initialize viewModel
         updateGameViewModel.init(playerNameInput, playerDifficulty,
@@ -86,8 +90,14 @@ public class GameScreenActivity extends AppCompatActivity {
             playerScoreView.setText(userScoreConcat);
         });
 
+        TextView playerNameDisplay = findViewById(R.id.playerNameDisplay);
+        updateGameViewModel.getPlayerName().observe(this, name -> {
+            String nameConcat = "Player name: " + name;
+            playerNameDisplay.setText(nameConcat);
+        });
+
         FrameLayout gameMap = findViewById(R.id.mapDisplay);
-        TilemapGameView tilemapGameView = new TilemapGameView(this, updateGameViewModel);
+        tilemapGameView = new TilemapGameView(this, updateGameViewModel);
         gameMap.addView(tilemapGameView);
 
         // Move down button
@@ -129,7 +139,7 @@ public class GameScreenActivity extends AppCompatActivity {
         });
     }
     private void transition() {
-        /*tilemapGameView.stop();*/
+        tilemapGameView.stop();
         Intent switchScreenToEnd = new Intent(GameScreenActivity.this, EndScreenActivity.class);
         switchScreenToEnd.putExtra(
                 "finalScore",
