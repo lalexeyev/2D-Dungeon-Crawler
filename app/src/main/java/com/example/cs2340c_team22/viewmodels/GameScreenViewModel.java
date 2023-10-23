@@ -24,6 +24,7 @@ public class GameScreenViewModel extends ViewModel {
     private PlayerModel gameScreenCurr;
     private final Room[] rooms;
     private int currentRoomNum;
+    private boolean finished = false;
 
     private MutableLiveData<String> playerName = new MutableLiveData<>();
     private MutableLiveData<ConfigViewModel.Difficulty> playerDifficulty = new MutableLiveData<>();
@@ -63,6 +64,7 @@ public class GameScreenViewModel extends ViewModel {
         this.playerScore.setValue(gameScreenCurr.getPlayerScore());
         this.playerX = gameScreenCurr.getPlayerX();
         this.playerY = gameScreenCurr.getPlayerY();
+        this.finished = gameScreenCurr.getFinished();
     }
 
     public void initializeMap(Resources resources) {
@@ -83,10 +85,10 @@ public class GameScreenViewModel extends ViewModel {
                         tileId = R.drawable.floor_3;
                         break;
                     case EXIT_TILE:
-                        tileId = R.drawable.floor_1;
+                        tileId = R.drawable.floor_2;
                         break;
                     case FINAL_EXIT_TILE:
-                        tileId = R.drawable.floor_1;
+                        tileId = R.drawable.floor_3;
                         break;
                     default:
                         tileId = R.drawable.floor_1;
@@ -209,6 +211,7 @@ public class GameScreenViewModel extends ViewModel {
         }
         playerY = gameScreenCurr.getPlayerY();
         playerX = gameScreenCurr.getPlayerX();
+        finished = gameScreenCurr.getFinished();
     }
 
     public void setPlayerX(int x) {
@@ -219,9 +222,16 @@ public class GameScreenViewModel extends ViewModel {
         }
         playerX = gameScreenCurr.getPlayerX();
         playerY = gameScreenCurr.getPlayerY();
+        finished = gameScreenCurr.getFinished();
     }
 
     public float getPlayerX() { return playerX; }
+    public boolean getFinished() { return finished; }
+
+    public void setFinished(boolean bool) {
+        finished = bool;
+        gameScreenCurr.setFinished(bool);
+    }
 
     public void moveDown() {
         gameScreenCurr.moveDown();
