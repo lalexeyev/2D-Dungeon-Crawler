@@ -1,16 +1,11 @@
 package com.example.cs2340c_team22.viewmodels;
 
-import android.os.Handler;
-import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
-import java.util.*;
 
 import com.example.cs2340c_team22.models.LeaderboardModel;
-import com.example.cs2340c_team22.viewmodels.GameScreenViewModel;
 public class EndScreenViewModel extends ViewModel {
 
-    private LeaderboardModel leaderboardModel;
-
+    private final LeaderboardModel leaderboardModel;
 
     public EndScreenViewModel() {
         leaderboardModel = LeaderboardModel.createLeaderboard();

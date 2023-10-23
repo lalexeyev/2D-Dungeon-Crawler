@@ -21,19 +21,20 @@ import com.example.cs2340c_team22.models.drawable.TileType;
 
 public class GameScreenViewModel extends ViewModel {
 
-    private PlayerModel gameScreenCurr;
+    private final PlayerModel gameScreenCurr;
     private final Room[] rooms;
     private int currentRoomNum;
     private boolean finished = false;
 
-    private MutableLiveData<String> playerName = new MutableLiveData<>();
-    private MutableLiveData<ConfigViewModel.Difficulty> playerDifficulty = new MutableLiveData<>();
-    private MutableLiveData<Integer> playerHealth = new MutableLiveData<>();
-    private MutableLiveData<Integer> playerScore = new MutableLiveData<>();
+    private final MutableLiveData<String> playerName = new MutableLiveData<>();
+    private final MutableLiveData<ConfigViewModel.Difficulty> playerDifficulty =
+        new MutableLiveData<>();
+    private final MutableLiveData<Integer> playerHealth = new MutableLiveData<>();
+    private final MutableLiveData<Integer> playerScore = new MutableLiveData<>();
     private int playerX;
     private int playerY;
 
-    private TileLayoutPublisher publisher;
+    private final TileLayoutPublisher publisher;
 
 
     // constructor initializes model object
@@ -100,8 +101,7 @@ public class GameScreenViewModel extends ViewModel {
                         tileId
                     );
                     parsedRoomLayout[iRow][iCol] = new Tile(bitmap, false);
-                    if ((iRow == 0) || (iRow == 11) ||
-                            (iCol == 0) || (iCol == 11)) {
+                    if ((iRow == 0) || (iRow == 11) || (iCol == 0) || (iCol == 11)) {
                         parsedRoomLayout[iRow][iCol].setCollideable(true);
                     }
                     if (roomLayout[iRow][iCol] == TileType.EXIT_TILE) {
@@ -109,7 +109,7 @@ public class GameScreenViewModel extends ViewModel {
                         parsedRoomLayout[iRow][iCol].setCollideable(false);
                     }
                     if (roomLayout[iRow][iCol] == TileType.FINAL_EXIT_TILE) {
-                        parsedRoomLayout[iRow][iCol].setFinal_Exit(true);
+                        parsedRoomLayout[iRow][iCol].setFinalExit(true);
                         parsedRoomLayout[iRow][iCol].setCollideable(false);
                     }
                 }
@@ -201,7 +201,9 @@ public class GameScreenViewModel extends ViewModel {
         playerScore.setValue(gameScreenCurr.getPlayerScore());
     }
 
-    public float getPlayerY() { return playerY; }
+    public float getPlayerY() {
+        return playerY;
+    }
 
     public void setPlayerY(int y) {
         gameScreenCurr.setPlayerY(y);
@@ -225,8 +227,12 @@ public class GameScreenViewModel extends ViewModel {
         finished = gameScreenCurr.getFinished();
     }
 
-    public float getPlayerX() { return playerX; }
-    public boolean getFinished() { return finished; }
+    public float getPlayerX() {
+        return playerX;
+    }
+    public boolean getFinished() {
+        return finished;
+    }
 
     public void setFinished(boolean bool) {
         finished = bool;

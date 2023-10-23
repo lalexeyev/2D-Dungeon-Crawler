@@ -127,30 +127,6 @@ public class GameScreenActivity extends AppCompatActivity {
                 transition();
             }
         });
-
-
-
-//  No longer using button for transition to end screen
-//        // create button to switch to end screen
-//        Button endScreenButton = findViewById(R.id.endGameButton);
-//        // switch view to end screen when pressed
-//        endScreenButton.setOnClickListener(v -> {
-//            tilemapGameView.stop();
-//            Intent switchScreenToEnd = new Intent(GameScreenActivity.this, EndScreenActivity.class);
-//            switchScreenToEnd.putExtra(
-//                "finalScore",
-//                updateGameViewModel.getPlayerScore().getValue()
-//            );
-//            switchScreenToEnd.putExtra(
-//                "playerName",
-//                updateGameViewModel.getPlayerName().getValue()
-//            );
-//            startActivity(switchScreenToEnd);
-//        });
-
-        // Next Map Button no longer needed
-        //Button nextMapButton = findViewById(R.id.nextRoomButton);
-        //nextMapButton.setOnClickListener(v -> this.updateGameViewModel.advanceRoom());
     }
     private void transition() {
         /*tilemapGameView.stop();*/
