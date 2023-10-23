@@ -21,4 +21,17 @@ public class StrategyPatternTest {
             fail("moveLeft method does not exist in KeyMovementStrategy");
         }
     }
+
+    @Test
+    public void testStrategyPatternContainsMoveRight() {
+        Class<?> strategyClass = KeyMovementStrategy.class;
+        try {
+            // Get the moveLeft method
+            Method moveRightMethod = strategyClass.getDeclaredMethod("moveRight");
+            // Check if the return type of the method is void
+            assertEquals(void.class, moveRightMethod.getReturnType());
+        } catch (NoSuchMethodException e) {
+            fail("moveRight method does not exist in KeyMovementStrategy");
+        }
+    }
 }
