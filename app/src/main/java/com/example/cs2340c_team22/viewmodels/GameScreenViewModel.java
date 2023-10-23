@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModel;
 
 import com.example.cs2340c_team22.R;
 import com.example.cs2340c_team22.models.PlayerModel;
+import com.example.cs2340c_team22.models.TileLayoutPublisher;
 import com.example.cs2340c_team22.models.drawable.Room;
 import com.example.cs2340c_team22.models.drawable.RoomLayouts;
 import com.example.cs2340c_team22.models.drawable.Tile;
@@ -31,12 +32,16 @@ public class GameScreenViewModel extends ViewModel {
     private int playerX;
     private int playerY;
 
+    private TileLayoutPublisher publisher;
+
 
     // constructor initializes model object
     public GameScreenViewModel() {
         gameScreenCurr = PlayerModel.getPlayer();
         this.currentRoomNum = 0;
         this.rooms = new Room[NUM_ROOMS];
+        publisher = new TileLayoutPublisher();
+        publisher.subscribe(gameScreenCurr);
     }
 
     // method to initialize data in model
@@ -126,7 +131,8 @@ public class GameScreenViewModel extends ViewModel {
     }
 
     public void setPlayerLayout(Tile[][] layout) {
-        gameScreenCurr.setPlayerLayout(layout);
+        publisher.setCurrLayout(layout);
+        publisher.notifySubscribers();
     }
 
     // Decrement score by 1 every second
