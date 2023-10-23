@@ -130,9 +130,8 @@ public class GameScreenActivity extends AppCompatActivity {
             startActivity(switchScreenToEnd);
         });
 
-        // create button to go to next map
-        Button nextMapButton = findViewById(R.id.nextRoomButton);
-
-        nextMapButton.setOnClickListener(v -> this.updateGameViewModel.advanceRoom());
+        // Next Map Button no longer needed
+        //Button nextMapButton = findViewById(R.id.nextRoomButton);
+        //nextMapButton.setOnClickListener(v -> this.updateGameViewModel.advanceRoom());
     }
 }

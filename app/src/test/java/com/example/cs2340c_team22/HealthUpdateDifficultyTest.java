@@ -21,10 +21,8 @@ public class HealthUpdateDifficultyTest {
         // initialize view-model test objects
         GameScreenViewModel testModel1 = new GameScreenViewModel();
         GameScreenViewModel testModel2 = new GameScreenViewModel();
-
-        Bitmap blankBitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
-        testModel1.init("test-bot", ConfigViewModel.Difficulty.EASY, blankBitmap, 0, 0, 0);
-        testModel2.init("test-bot", ConfigViewModel.Difficulty.HARD, blankBitmap, 0, 0, 0);
+        testModel1.init("test-bot", ConfigViewModel.Difficulty.EASY, 1, 0);
+        testModel2.init("test-bot", ConfigViewModel.Difficulty.HARD, 1, 0);
 
         // update difficulty of test object 1
         testModel1.setPlayerDifficulty(ConfigViewModel.Difficulty.HARD);
