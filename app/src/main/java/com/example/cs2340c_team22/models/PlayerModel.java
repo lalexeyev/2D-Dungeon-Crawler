@@ -139,6 +139,9 @@ public class PlayerModel implements Subscriber {
         playerMoveStrategy.moveUp();
     }
 
+    public Tile[][] getPlayerLayout() {
+        return this.currLayout;
+    }
     public void setPlayerLayout(Tile[][] layout) {
         currLayout = layout;
     }
