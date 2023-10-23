@@ -90,6 +90,12 @@ public class GameScreenActivity extends AppCompatActivity {
             playerScoreView.setText(userScoreConcat);
         });
 
+        TextView playerNameDisplay = findViewById(R.id.playerNameDisplay);
+        updateGameViewModel.getPlayerName().observe(this, name -> {
+            String nameConcat = "Player name: " + name;
+            playerNameDisplay.setText(nameConcat);
+        });
+
         FrameLayout gameMap = findViewById(R.id.mapDisplay);
         tilemapGameView = new TilemapGameView(this, updateGameViewModel);
         gameMap.addView(tilemapGameView);
