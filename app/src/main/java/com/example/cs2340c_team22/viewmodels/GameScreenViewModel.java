@@ -77,6 +77,12 @@ public class GameScreenViewModel extends ViewModel {
                     case FLOOR_TILE_3:
                         tileId = R.drawable.floor_3;
                         break;
+                    case EXIT_TILE:
+                        tileId = R.drawable.floor_1;
+                        break;
+                    case FINAL_EXIT_TILE:
+                        tileId = R.drawable.floor_1;
+                        break;
                     default:
                         tileId = R.drawable.floor_1;
                         break;
@@ -90,6 +96,14 @@ public class GameScreenViewModel extends ViewModel {
                     if ((iRow == 0) || (iRow == 11) ||
                             (iCol == 0) || (iCol == 11)) {
                         parsedRoomLayout[iRow][iCol].setCollideable(true);
+                    }
+                    if (roomLayout[iRow][iCol] == TileType.EXIT_TILE) {
+                        parsedRoomLayout[iRow][iCol].setExit(true);
+                        parsedRoomLayout[iRow][iCol].setCollideable(false);
+                    }
+                    if (roomLayout[iRow][iCol] == TileType.FINAL_EXIT_TILE) {
+                        parsedRoomLayout[iRow][iCol].setFinal_Exit(true);
+                        parsedRoomLayout[iRow][iCol].setCollideable(false);
                     }
                 }
             }
@@ -183,12 +197,22 @@ public class GameScreenViewModel extends ViewModel {
 
     public void setPlayerY(int y) {
         gameScreenCurr.setPlayerY(y);
+        if (gameScreenCurr.getRoomChanged()) {
+            advanceRoom();
+            gameScreenCurr.setRoomChanged(false);
+        }
         playerY = gameScreenCurr.getPlayerY();
+        playerX = gameScreenCurr.getPlayerX();
     }
 
     public void setPlayerX(int x) {
         gameScreenCurr.setPlayerX(x);
+        if (gameScreenCurr.getRoomChanged()) {
+            advanceRoom();
+            gameScreenCurr.setRoomChanged(false);
+        }
         playerX = gameScreenCurr.getPlayerX();
+        playerY = gameScreenCurr.getPlayerY();
     }
 
     public float getPlayerX() { return playerX; }
