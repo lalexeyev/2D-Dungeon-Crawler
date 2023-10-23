@@ -2,6 +2,8 @@ package com.example.cs2340c_team22.models;
 
 import android.graphics.Bitmap;
 
+import java.util.*;
+
 import com.example.cs2340c_team22.models.drawable.Sprite;
 import com.example.cs2340c_team22.viewmodels.ConfigViewModel;
 import com.example.cs2340c_team22.viewmodels.MovementStrategy;
@@ -20,6 +22,7 @@ public class PlayerModel {
     private int playerScore;
     private int playerX = 1;
     private int playerY = 1;
+    private boolean playerRoomChanged = false;
     private MovementStrategy playerMoveStrategy;
     private Tile[][] currLayout;
 
@@ -96,8 +99,15 @@ public class PlayerModel {
     public void setPlayerX(int x) {
         if (currLayout != null) {
             Tile currTile = currLayout[x][playerY];
+            System.out.println(currTile.getExit());
             if (!currTile.getCollideable()) {
                 playerX = x;
+            }
+            if (currTile.getExit()) {
+                playerY = 1;
+                playerX = 1;
+                playerRoomChanged = true;
+                // how to update room #?
             }
         }
     }
@@ -110,6 +120,11 @@ public class PlayerModel {
             if (!currTile.getCollideable()) {
                 playerY = y;
             }
+            if (currTile.getExit()) {
+                playerY = 1;
+                playerX = 1;
+                playerRoomChanged = true;
+            }
         }
     }
     public int getPlayerY() { return playerY; }
@@ -117,6 +132,8 @@ public class PlayerModel {
     public void setPlayerMoveStrategy(MovementStrategy strategy) {
         playerMoveStrategy = strategy;
     }
+
+    public boolean getRoomChanged() { return playerRoomChanged; }
 
     public void moveUp() {
         playerMoveStrategy.moveUp();
@@ -136,6 +153,5 @@ public class PlayerModel {
     public void moveRight() {
         playerMoveStrategy.moveRight();
     }
-
-
+    public void setRoomChanged(boolean bool) { playerRoomChanged = bool; }
 }
