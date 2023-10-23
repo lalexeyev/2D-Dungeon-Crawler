@@ -94,44 +94,74 @@ public class GameScreenActivity extends AppCompatActivity {
         Button moveDownButton = findViewById(R.id.downMovementButton);
         moveDownButton.setOnClickListener(v -> {
             updateGameViewModel.moveDown();
+            if (updateGameViewModel.getFinished()) {
+                updateGameViewModel.setFinished(false);
+                transition();
+            }
         });
 
         // Move up button
         Button moveUpButton = findViewById(R.id.upMovementButton);
         moveUpButton.setOnClickListener(v -> {
             updateGameViewModel.moveUp();
+            if (updateGameViewModel.getFinished()) {
+                updateGameViewModel.setFinished(false);
+                transition();
+            }
         });
         // Move left button
         Button moveLeftButton = findViewById(R.id.leftMovementButton);
         moveLeftButton.setOnClickListener(v -> {
             updateGameViewModel.moveLeft();
+            if (updateGameViewModel.getFinished()) {
+                updateGameViewModel.setFinished(false);
+                transition();
+            }
         });
         // Move right button
         Button moveRightButton = findViewById(R.id.rightMovementButton);
         moveRightButton.setOnClickListener(v -> {
             updateGameViewModel.moveRight();
+            if (updateGameViewModel.getFinished()) {
+                updateGameViewModel.setFinished(false);
+                transition();
+            }
         });
 
 
-        // create button to switch to end screen
-        Button endScreenButton = findViewById(R.id.endGameButton);
-        // switch view to end screen when pressed
-        endScreenButton.setOnClickListener(v -> {
-            tilemapGameView.stop();
-            Intent switchScreenToEnd = new Intent(GameScreenActivity.this, EndScreenActivity.class);
-            switchScreenToEnd.putExtra(
-                "finalScore",
-                updateGameViewModel.getPlayerScore().getValue()
-            );
-            switchScreenToEnd.putExtra(
-                "playerName",
-                updateGameViewModel.getPlayerName().getValue()
-            );
-            startActivity(switchScreenToEnd);
-        });
+
+//  No longer using button for transition to end screen
+//        // create button to switch to end screen
+//        Button endScreenButton = findViewById(R.id.endGameButton);
+//        // switch view to end screen when pressed
+//        endScreenButton.setOnClickListener(v -> {
+//            tilemapGameView.stop();
+//            Intent switchScreenToEnd = new Intent(GameScreenActivity.this, EndScreenActivity.class);
+//            switchScreenToEnd.putExtra(
+//                "finalScore",
+//                updateGameViewModel.getPlayerScore().getValue()
+//            );
+//            switchScreenToEnd.putExtra(
+//                "playerName",
+//                updateGameViewModel.getPlayerName().getValue()
+//            );
+//            startActivity(switchScreenToEnd);
+//        });
 
         // Next Map Button no longer needed
         //Button nextMapButton = findViewById(R.id.nextRoomButton);
         //nextMapButton.setOnClickListener(v -> this.updateGameViewModel.advanceRoom());
+    }
+    private void transition() {
+        /*tilemapGameView.stop();*/
+        Intent switchScreenToEnd = new Intent(GameScreenActivity.this, EndScreenActivity.class);
+        switchScreenToEnd.putExtra(
+                "finalScore",
+                updateGameViewModel.getPlayerScore().getValue());
+        switchScreenToEnd.putExtra(
+                "playerName",
+                updateGameViewModel.getPlayerName().getValue()
+        );
+        startActivity(switchScreenToEnd);
     }
 }

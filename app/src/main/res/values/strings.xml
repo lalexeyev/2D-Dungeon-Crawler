@@ -15,7 +15,7 @@
     <string name="sprite_select_prev_description">Go to previous sprite</string>
     <string name="sprite_select_display_description">Chosen player sprite</string>
     <string name="restart_game_button">Try Again?</string>
-    <string name="end_screen_header">GAME OVER</string>
+    <string name="end_screen_header">Congratulations, You Win!</string>
     <string name="leaderboard_placeholder">Leaderboard:</string>
     <string name="leaderboard"> </string>
     <string name="finalScore">Final Score:</string>
