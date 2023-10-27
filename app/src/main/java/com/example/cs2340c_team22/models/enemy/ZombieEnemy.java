@@ -1,0 +1,31 @@
+package com.example.cs2340c_team22.models.enemy;
+
+import com.example.cs2340c_team22.R;
+
+public class ZombieEnemy implements Enemy{
+    // enemy attributes
+    private final int enemySprite = R.drawable.big_zombie_idle_anim_f0;
+    // can edit these to match
+    private int enemyHealth = 4;
+    private final int enemySpeed = 4;
+
+    @Override
+    public void attack() {
+
+    }
+
+    @Override
+    public void move() {
+
+    }
+
+    // getter method for health
+    public int getEnemyHealth() {
+        return enemyHealth;
+    }
+
+    // setter method for health
+    public void setEnemyHealth(int newHealth) {
+        enemyHealth = newHealth;
+    }
+}

@@ -44,7 +44,6 @@ public class GameScreenActivity extends AppCompatActivity {
         // pull data from ConfigScreen
         String playerNameInput = pullFromConfig.getStringExtra("playerName");
         double difficultyValInput = pullFromConfig.getDoubleExtra("difficulty", 1.0);
-        //int spriteID = pullFromConfig.getIntExtra("playerSprite", 0);
 
         // calculate difficulty enum
         ConfigViewModel.Difficulty playerDifficulty;
