@@ -8,7 +8,7 @@ public class PlayerCollisionPublisher {
     private int playerY;
     private final List<PlayerCollisionSubscriber> subscribers = new ArrayList<>();
 
-    private PlayerCollisionPublisher() {
+    public PlayerCollisionPublisher() {
 
     }
 
