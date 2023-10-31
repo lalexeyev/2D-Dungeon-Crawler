@@ -18,6 +18,10 @@ import com.example.cs2340c_team22.models.drawable.Room;
 import com.example.cs2340c_team22.models.drawable.RoomLayouts;
 import com.example.cs2340c_team22.models.drawable.Tile;
 import com.example.cs2340c_team22.models.drawable.TileType;
+import com.example.cs2340c_team22.models.enemy.Enemy;
+import com.example.cs2340c_team22.models.enemy.OrcEnemy;
+import com.example.cs2340c_team22.models.enemy.OrcEnemyCreator;
+import com.example.cs2340c_team22.models.enemy.ZombieEnemy;
 
 public class GameScreenViewModel extends ViewModel {
 
@@ -36,6 +40,8 @@ public class GameScreenViewModel extends ViewModel {
 
     private final TileLayoutPublisher publisher;
 
+    private Enemy[] enemies;
+
 
     // constructor initializes model object
     public GameScreenViewModel() {
@@ -44,6 +50,7 @@ public class GameScreenViewModel extends ViewModel {
         this.rooms = new Room[NUM_ROOMS];
         publisher = new TileLayoutPublisher();
         publisher.subscribe(gameScreenCurr);
+        this.enemies = new Enemy[2];
     }
 
     // method to initialize data in model
@@ -66,6 +73,10 @@ public class GameScreenViewModel extends ViewModel {
         this.playerX = gameScreenCurr.getPlayerX();
         this.playerY = gameScreenCurr.getPlayerY();
         this.finished = gameScreenCurr.getFinished();
+
+        // initialize enemies for enemy list
+        enemies[0] = new OrcEnemy();
+        enemies[1] = new ZombieEnemy();
     }
 
     public void initializeMap(Resources resources) {
@@ -151,6 +162,14 @@ public class GameScreenViewModel extends ViewModel {
                 }
             }
         }, 1000);
+    }
+
+    // set starting x and y for enemies
+    private void initEnemies() {
+        enemies[0].setCurrX(1);
+        enemies[0].setCurrY(7);
+        enemies[1].setCurrX(7);
+        enemies[1].setCurrY(1);
     }
 
     public void update() {
@@ -257,6 +276,13 @@ public class GameScreenViewModel extends ViewModel {
     public void moveRight() {
         gameScreenCurr.moveRight();
         setPlayerX(gameScreenCurr.getPlayerX());
+    }
+
+    public Enemy[] getEnemies() {
+        return enemies;
+    }
+    public void setEnemies(Enemy[] enemies) {
+        this.enemies = enemies;
     }
 
 }

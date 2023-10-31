@@ -30,4 +30,20 @@ public class DemonEnemy implements Enemy{
     public void setEnemyHealth(int newHealth) {
         enemyHealth = newHealth;
     }
+
+    public int getCurrX() {
+        return currX;
+    }
+
+    public void setCurrX(int x) {
+        currX = x;
+    }
+
+    public int getCurrY() {
+        return currY;
+    }
+
+    public void setCurrY(int y) {
+        currY = y;
+    }
 }
