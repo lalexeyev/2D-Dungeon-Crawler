@@ -8,6 +8,8 @@ public class PumpkinEnemy implements Enemy{
     // can edit these to match
     private int enemyHealth = 3;
     private final int enemySpeed = 5;
+    private int currX;
+    private int currY;
 
     @Override
     public void attack() {

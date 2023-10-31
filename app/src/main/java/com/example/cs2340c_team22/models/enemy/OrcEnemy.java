@@ -8,6 +8,8 @@ public class OrcEnemy implements Enemy{
     // can edit these to match
     private int enemyHealth = 6;
     private final int enemySpeed = 1;
+    private int currX;
+    private int currY;
 
     @Override
     public void attack() {

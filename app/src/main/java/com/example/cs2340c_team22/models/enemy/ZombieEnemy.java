@@ -8,6 +8,8 @@ public class ZombieEnemy implements Enemy{
     // can edit these to match
     private int enemyHealth = 4;
     private final int enemySpeed = 4;
+    private int currX;
+    private int currY;
 
     @Override
     public void attack() {
