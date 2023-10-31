@@ -1,5 +1,8 @@
 package com.example.cs2340c_team22.models.enemy;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+
 import com.example.cs2340c_team22.R;
 
 public class OrcEnemy implements Enemy{
@@ -44,5 +47,12 @@ public class OrcEnemy implements Enemy{
 
     public void setCurrY(int y) {
         currY = y;
+    }
+    public int getEnemySprite() {
+        return enemySprite;
+    }
+    public Bitmap getBitmap() {
+        Bitmap enemy = BitmapFactory.decodeResource(null,enemySprite);
+        return enemy;
     }
 }

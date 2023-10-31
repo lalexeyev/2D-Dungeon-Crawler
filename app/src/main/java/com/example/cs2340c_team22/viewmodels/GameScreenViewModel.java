@@ -77,6 +77,7 @@ public class GameScreenViewModel extends ViewModel {
         // initialize enemies for enemy list
         enemies[0] = new OrcEnemy();
         enemies[1] = new ZombieEnemy();
+        initEnemies();
     }
 
     public void initializeMap(Resources resources) {
