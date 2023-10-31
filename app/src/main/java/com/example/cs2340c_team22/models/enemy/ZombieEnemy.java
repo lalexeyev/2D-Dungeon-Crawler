@@ -52,8 +52,4 @@ public class ZombieEnemy implements Enemy{
         return enemySprite;
     }
 
-    public Bitmap getBitmap() {
-        Bitmap enemy = BitmapFactory.decodeResource(null,enemySprite);
-        return enemy;
-    }
 }

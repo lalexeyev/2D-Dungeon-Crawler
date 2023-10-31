@@ -51,8 +51,4 @@ public class OrcEnemy implements Enemy{
     public int getEnemySprite() {
         return enemySprite;
     }
-    public Bitmap getBitmap() {
-        Bitmap enemy = BitmapFactory.decodeResource(null,enemySprite);
-        return enemy;
-    }
 }

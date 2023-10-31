@@ -18,9 +18,11 @@ import com.example.cs2340c_team22.models.drawable.Room;
 import com.example.cs2340c_team22.models.drawable.RoomLayouts;
 import com.example.cs2340c_team22.models.drawable.Tile;
 import com.example.cs2340c_team22.models.drawable.TileType;
+import com.example.cs2340c_team22.models.enemy.DemonEnemy;
 import com.example.cs2340c_team22.models.enemy.Enemy;
 import com.example.cs2340c_team22.models.enemy.OrcEnemy;
 import com.example.cs2340c_team22.models.enemy.OrcEnemyCreator;
+import com.example.cs2340c_team22.models.enemy.PumpkinEnemy;
 import com.example.cs2340c_team22.models.enemy.ZombieEnemy;
 
 public class GameScreenViewModel extends ViewModel {
@@ -142,6 +144,18 @@ public class GameScreenViewModel extends ViewModel {
         } else {
             currentRoomNum++;
         }
+        // update list of enemies
+        if (currentRoomNum == 1) {
+            enemies[0] = new DemonEnemy();
+            enemies[1] = new PumpkinEnemy();
+            initEnemies();
+        }
+        if (currentRoomNum == 2) {
+            enemies[0] = new OrcEnemy();
+            enemies[1] = new DemonEnemy();
+            initEnemies();
+        }
+
     }
 
     public void setPlayerLayout(Tile[][] layout) {
