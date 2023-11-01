@@ -12,6 +12,8 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.cs2340c_team22.R;
+import com.example.cs2340c_team22.models.PlayerCollisionPublisher;
+import com.example.cs2340c_team22.models.PlayerCollisionSubscriber;
 import com.example.cs2340c_team22.models.PlayerModel;
 import com.example.cs2340c_team22.models.TileLayoutPublisher;
 import com.example.cs2340c_team22.models.drawable.Room;
@@ -41,6 +43,7 @@ public class GameScreenViewModel extends ViewModel {
     private int playerY;
 
     private final TileLayoutPublisher publisher;
+    private final PlayerCollisionPublisher collisionPublisher;
 
     private Enemy[] enemies;
 
@@ -53,6 +56,7 @@ public class GameScreenViewModel extends ViewModel {
         publisher = new TileLayoutPublisher();
         publisher.subscribe(gameScreenCurr);
         this.enemies = new Enemy[2];
+        collisionPublisher = new PlayerCollisionPublisher();
     }
 
     // method to initialize data in model
@@ -67,6 +71,9 @@ public class GameScreenViewModel extends ViewModel {
         gameScreenCurr.setPlayerY(y);
         MovementStrategy keyMovement = new KeyMovementStrategy(gameScreenCurr);
         gameScreenCurr.setPlayerMoveStrategy(keyMovement);
+        collisionPublisher.setPlayerX(x);
+        collisionPublisher.setPlayerY(y);
+        gameScreenCurr.setCollisionPublisher(collisionPublisher);
 
         this.playerName.setValue(gameScreenCurr.getPlayerName());
         this.playerDifficulty.setValue(gameScreenCurr.getPlayerDifficulty());

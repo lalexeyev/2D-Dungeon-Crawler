@@ -23,6 +23,8 @@ public class PlayerModel implements Subscriber {
 
     private static PlayerModel playerInstance;
 
+    private PlayerCollisionPublisher collisionPublisher;
+
     // default constructor
     private PlayerModel() {
     }
@@ -96,16 +98,31 @@ public class PlayerModel implements Subscriber {
             Tile currTile = currLayout[x][playerY];
             if (!currTile.getCollideable()) {
                 playerX = x;
+                collisionPublisher.setPlayerX(x);
+                collisionPublisher.notifySubscribers();
             }
             if (currTile.getExit()) {
                 playerY = 1;
                 playerX = 1;
                 playerRoomChanged = true;
+                collisionPublisher.setPlayerX(1);
+                collisionPublisher.notifySubscribers();
             }
             if (currTile.getFinalExit()) {
                 finished = true;
             }
         }
+    }
+
+    // player collides with enemy method
+    public void collision() {
+        // 1. Reduce health
+        double currHealth = getPlayerDifficulty().getValue();
+        int healthReduction = (int) (2 / currHealth);
+        setPlayerHealth(getPlayerHealth() - healthReduction);
+        // 2. Move to start
+        setPlayerX(1);
+        setPlayerY(1);
     }
 
     public int getPlayerX() {
@@ -117,11 +134,15 @@ public class PlayerModel implements Subscriber {
             Tile currTile = currLayout[playerX][y];
             if (!currTile.getCollideable()) {
                 playerY = y;
+                collisionPublisher.setPlayerY(y);
+                collisionPublisher.notifySubscribers();
             }
             if (currTile.getExit()) {
                 playerY = 1;
                 playerX = 1;
                 playerRoomChanged = true;
+                collisionPublisher.setPlayerY(1);
+                collisionPublisher.notifySubscribers();
             }
             if (currTile.getFinalExit()) {
                 finished = true;
@@ -171,6 +192,11 @@ public class PlayerModel implements Subscriber {
     public void setFinished(boolean bool) {
         finished = bool;
     }
+
+    public void setCollisionPublisher(PlayerCollisionPublisher publisher) {
+        collisionPublisher = publisher;
+    }
+
 
     @Override
     public void update(TileLayoutPublisher subject) {
