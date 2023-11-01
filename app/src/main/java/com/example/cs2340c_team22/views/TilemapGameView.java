@@ -5,6 +5,8 @@ import static com.example.cs2340c_team22.models.drawable.RoomLayouts.ROOM_ROW_TI
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Matrix;
 import android.util.Log;
@@ -69,6 +71,39 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
             this.gameScreenViewModel.getPlayerSpriteBitmap(),
             transform,
             null
+        );
+
+        // Draw enemy1
+        Matrix transformEnemy1 = new Matrix();
+        transformEnemy1.postScale(2.25f, 2.25f);
+        transformEnemy1.postTranslate(
+                gameScreenViewModel.getEnemies()[0].getCurrX() * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+                gameScreenViewModel.getEnemies()[0].getCurrY() * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
+        );
+
+        // Get enemy1 bitmap
+        Bitmap b1 = BitmapFactory.decodeResource(this.getResources(),
+                this.gameScreenViewModel.getEnemies()[0].getEnemySprite());
+        canvas.drawBitmap(
+                b1,
+                transformEnemy1,
+                null
+        );
+
+        // Draw enemy2
+        Matrix transformEnemy2 = new Matrix();
+        transformEnemy2.postScale(2.0f, 2.0f);
+        transformEnemy2.postTranslate(
+                gameScreenViewModel.getEnemies()[1].getCurrX() * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+                gameScreenViewModel.getEnemies()[1].getCurrY() * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
+        );
+        // Get enemy2 bitmap
+        Bitmap b2 = BitmapFactory.decodeResource(this.getResources(),
+                this.gameScreenViewModel.getEnemies()[1].getEnemySprite());
+        canvas.drawBitmap(
+                b2,
+                transformEnemy2,
+                null
         );
     }
 

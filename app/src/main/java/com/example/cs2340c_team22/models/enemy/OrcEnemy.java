@@ -1,5 +1,8 @@
 package com.example.cs2340c_team22.models.enemy;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+
 import com.example.cs2340c_team22.R;
 
 public class OrcEnemy implements Enemy{
@@ -8,6 +11,8 @@ public class OrcEnemy implements Enemy{
     // can edit these to match
     private int enemyHealth = 6;
     private final int enemySpeed = 1;
+    private int currX;
+    private int currY;
 
     @Override
     public void attack() {
@@ -27,5 +32,23 @@ public class OrcEnemy implements Enemy{
     // setter method for health
     public void setEnemyHealth(int newHealth) {
         enemyHealth = newHealth;
+    }
+    public int getCurrX() {
+        return currX;
+    }
+
+    public void setCurrX(int x) {
+        currX = x;
+    }
+
+    public int getCurrY() {
+        return currY;
+    }
+
+    public void setCurrY(int y) {
+        currY = y;
+    }
+    public int getEnemySprite() {
+        return enemySprite;
     }
 }
