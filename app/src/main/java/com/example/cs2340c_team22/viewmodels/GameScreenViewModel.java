@@ -86,6 +86,8 @@ public class GameScreenViewModel extends ViewModel {
         // initialize enemies for enemy list
         enemies[0] = new OrcEnemy();
         enemies[1] = new ZombieEnemy();
+        collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[0]);
+        collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[1]);
         initEnemies();
     }
 
@@ -152,6 +154,9 @@ public class GameScreenViewModel extends ViewModel {
             currentRoomNum++;
         }
         // update list of enemies
+        // unsubscribe old enemies
+        collisionPublisher.unsubscribe((PlayerCollisionSubscriber) enemies[0]);
+        collisionPublisher.unsubscribe((PlayerCollisionSubscriber) enemies[1]);
         if (currentRoomNum == 1) {
             enemies[0] = new DemonEnemy();
             enemies[1] = new PumpkinEnemy();
@@ -162,6 +167,8 @@ public class GameScreenViewModel extends ViewModel {
             enemies[1] = new DemonEnemy();
             initEnemies();
         }
+        collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[0]);
+        collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[1]);
 
     }
 
@@ -257,6 +264,7 @@ public class GameScreenViewModel extends ViewModel {
     public void setPlayerY(int y) {
         gameScreenCurr.setPlayerY(y);
         // check enemy collisions
+        checkEnemyCollisions();
         if (gameScreenCurr.getRoomChanged()) {
             advanceRoom();
             gameScreenCurr.setRoomChanged(false);
@@ -268,6 +276,7 @@ public class GameScreenViewModel extends ViewModel {
 
     public void setPlayerX(int x) {
         gameScreenCurr.setPlayerX(x);
+        checkEnemyCollisions();
         if (gameScreenCurr.getRoomChanged()) {
             advanceRoom();
             gameScreenCurr.setRoomChanged(false);
