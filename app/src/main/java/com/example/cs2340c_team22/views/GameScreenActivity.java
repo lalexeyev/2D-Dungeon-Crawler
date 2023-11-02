@@ -58,7 +58,6 @@ public class GameScreenActivity extends AppCompatActivity {
         // pre set data based on config screen data
         String difficultyConcat = "Difficulty: " + playerDifficulty.name();
         playerDifficultyTextView.setText(difficultyConcat);
-        playerHealthTextView.setText(String.valueOf(((int) (10 * playerDifficulty.getValue()))));
         int initialScore = 100;
         String scoreConcat = "Score: " + initialScore;
         playerScoreView.setText(scoreConcat);
@@ -78,9 +77,12 @@ public class GameScreenActivity extends AppCompatActivity {
                 difficulty -> {
                     String difficultyInput = "Difficulty: " + difficulty.name();
                     playerDifficultyTextView.setText(difficultyInput);
-                    playerHealthTextView.setText(String.valueOf(((int)
-                                                            (10 * difficulty.getValue()))));
                 });
+
+        updateGameViewModel.getPlayerHealth().observe(this, playerHealth -> {
+            String healthConcat = "Health: " + playerHealth;
+            playerHealthTextView.setText(healthConcat);
+        });
 
         // observe score changes
         updateGameViewModel.startScoreDecrement();

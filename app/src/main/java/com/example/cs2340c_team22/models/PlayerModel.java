@@ -116,10 +116,7 @@ public class PlayerModel implements Subscriber {
 
     // player collides with enemy method
     public void collision() {
-        // 1. Reduce health
-        double diff = getPlayerDifficulty().getValue();
-        int healthReduction = (int) (2 / diff);
-        setPlayerHealth(getPlayerHealth() - healthReduction);
+
         // 2. Move to start
         setPlayerX(1);
         setPlayerY(1);

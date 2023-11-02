@@ -66,6 +66,7 @@ public class GameScreenViewModel extends ViewModel {
         gameScreenCurr.setPlayerDifficulty(difficulty);
         gameScreenCurr.setPlayerSprite(playerSpriteBitmap);
         gameScreenCurr.setPlayerHealth((int) (10 * difficulty.getValue()));
+        setPlayerHealth((int) (10 * difficulty.getValue()));
         gameScreenCurr.setPlayerScore(playerScore);
         gameScreenCurr.setPlayerX(x);
         gameScreenCurr.setPlayerY(y);
@@ -205,6 +206,13 @@ public class GameScreenViewModel extends ViewModel {
         for (Enemy e: enemies) {
             if (e.checkCollision()) {
                 gameScreenCurr.collision();
+                // reduce health
+                double diff = gameScreenCurr.getPlayerDifficulty().getValue();
+                int healthReduction = (int) (1/diff);
+                if (diff != 1) {
+                    healthReduction += 1;
+                }
+                setPlayerHealth(gameScreenCurr.getPlayerHealth() - healthReduction);
             }
         }
     }
@@ -234,12 +242,18 @@ public class GameScreenViewModel extends ViewModel {
         playerDifficulty.setValue(gameScreenCurr.getPlayerDifficulty());
         int newHealth = (int) (10 * playerDifficulty.getValue().getValue());
         gameScreenCurr.setPlayerHealth(newHealth);
+        setPlayerHealth(newHealth);
         playerHealth.setValue(gameScreenCurr.getPlayerHealth());
     }
 
     // return player health
     public MutableLiveData<Integer> getPlayerHealth() {
         return playerHealth;
+    }
+
+    public void setPlayerHealth(int health) {
+        gameScreenCurr.setPlayerHealth(health);
+        playerHealth.setValue(health);
     }
 
     // return player sprite ID selection
