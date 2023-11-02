@@ -194,6 +194,14 @@ public class GameScreenViewModel extends ViewModel {
         enemies[1].setCurrY(1);
     }
 
+    private void checkEnemyCollisions() {
+        for (Enemy e: enemies) {
+            if (e.checkCollision()) {
+                gameScreenCurr.collision();
+            }
+        }
+    }
+
     public void update() {
     }
 
@@ -248,6 +256,7 @@ public class GameScreenViewModel extends ViewModel {
 
     public void setPlayerY(int y) {
         gameScreenCurr.setPlayerY(y);
+        // check enemy collisions
         if (gameScreenCurr.getRoomChanged()) {
             advanceRoom();
             gameScreenCurr.setRoomChanged(false);

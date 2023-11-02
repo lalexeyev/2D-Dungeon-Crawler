@@ -4,8 +4,10 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 
 import com.example.cs2340c_team22.R;
+import com.example.cs2340c_team22.models.PlayerCollisionPublisher;
+import com.example.cs2340c_team22.models.PlayerCollisionSubscriber;
 
-public class PumpkinEnemy implements Enemy{
+public class PumpkinEnemy implements Enemy, PlayerCollisionSubscriber {
     // enemy attributes
     private final int enemySprite = R.drawable.pumpkin_dude_idle_anim_f0;
     // can edit these to match
@@ -13,6 +15,8 @@ public class PumpkinEnemy implements Enemy{
     private final int enemySpeed = 5;
     private int currX;
     private int currY;
+    private int playerX;
+    private int playerY;
 
     @Override
     public void attack() {
@@ -50,6 +54,16 @@ public class PumpkinEnemy implements Enemy{
     }
     public int getEnemySprite() {
         return enemySprite;
+    }
+
+    public boolean checkCollision() {
+        return (playerX == currX) && (playerY == currY);
+    }
+
+    @Override
+    public void update(PlayerCollisionPublisher subject) {
+        playerX = subject.getPlayerX();
+        playerY = subject.getPlayerY();
     }
 
 }
