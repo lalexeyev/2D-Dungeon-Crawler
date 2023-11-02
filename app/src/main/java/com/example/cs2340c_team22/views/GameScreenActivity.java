@@ -70,7 +70,7 @@ public class GameScreenActivity extends AppCompatActivity {
 
         // initialize viewModel
         updateGameViewModel.init(playerNameInput, playerDifficulty,
-            playerSpriteBitmap, initialScore, 3, 3);
+            playerSpriteBitmap, initialScore, 1, 1);
         updateGameViewModel.initializeMap(this.getResources());
 
         updateGameViewModel.getPlayerDifficulty().observe(this,
