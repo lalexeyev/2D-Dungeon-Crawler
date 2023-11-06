@@ -6,6 +6,8 @@ import android.graphics.BitmapFactory;
 import com.example.cs2340c_team22.R;
 import com.example.cs2340c_team22.models.PlayerCollisionPublisher;
 import com.example.cs2340c_team22.models.PlayerCollisionSubscriber;
+import com.example.cs2340c_team22.models.drawable.Tile;
+import com.example.cs2340c_team22.viewmodels.MovementStrategy;
 
 public class PumpkinEnemy implements Enemy, PlayerCollisionSubscriber {
     // enemy attributes
@@ -18,6 +20,11 @@ public class PumpkinEnemy implements Enemy, PlayerCollisionSubscriber {
     private int playerX;
     private int playerY;
 
+    private MovementStrategy enemyMoveStrategy;
+    private static PumpkinEnemy pumpkinEnemyInstnace;
+    private Tile[][] currLayout;
+    private int direction = 1;
+
     @Override
     public void attack() {
 
@@ -25,7 +32,22 @@ public class PumpkinEnemy implements Enemy, PlayerCollisionSubscriber {
 
     @Override
     public void move() {
-
+        if (currLayout != null) {
+            Tile currTile = currLayout[currX][currY];
+            if (!currTile.getCollideable()) {
+                currY = currY + direction;
+            } else {
+                direction *= -1;
+            }
+        }
+    }
+    @Override
+    public Tile[][] getLayout() {
+        return this.currLayout;
+    }
+    @Override
+    public void setLayout(Tile[][] layout) {
+        currLayout = layout;
     }
 
     // getter method for health

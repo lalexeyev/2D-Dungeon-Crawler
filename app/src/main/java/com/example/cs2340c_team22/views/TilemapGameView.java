@@ -34,7 +34,9 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
     }
 
     protected void update() {
+        this.gameScreenViewModel.updateEnemyPositions();
         this.gameScreenViewModel.update();
+
     }
 
     @Override

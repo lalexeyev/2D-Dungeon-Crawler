@@ -198,9 +198,16 @@ public class GameScreenViewModel extends ViewModel {
     private void initEnemies() {
         enemies[0].setCurrX(1);
         enemies[0].setCurrY(7);
+
         enemies[1].setCurrX(7);
         enemies[1].setCurrY(1);
+        //setEnemyLayout(getCurrentRoom().getLayout());
     }
+//    public void setEnemyLayout(Tile[][] layout) {
+//        for (Enemy enemy : enemies) {
+//            enemy.setLayout(layout);
+//        }
+//    }
 
     private void checkEnemyCollisions() {
         for (Enemy e: enemies) {
@@ -339,4 +346,9 @@ public class GameScreenViewModel extends ViewModel {
         this.enemies = enemies;
     }
 
+    public void updateEnemyPositions() {
+        for (Enemy enemy: enemies) {
+            enemy.move();
+        }
+    }
 }
