@@ -27,6 +27,12 @@ public class ZombieEnemy implements Enemy, PlayerCollisionSubscriber {
 
     @Override
     public void move() {
+        currX += directionVector;
+        count++;
+        if (count == 5) {
+            directionVector *= -1;
+            count = 0;
+        }
 
 
     }
