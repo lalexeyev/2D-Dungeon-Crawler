@@ -20,6 +20,8 @@ public class EndScreenActivity extends AppCompatActivity {
 
     private ListView leaderboard;
     private TextView finalScoreView;
+    private TextView winOrLoseView;
+
 
     private EndScreenViewModel updateEndScreenViewModel;
     private String[] leaderboardArr;
@@ -31,15 +33,21 @@ public class EndScreenActivity extends AppCompatActivity {
         updateEndScreenViewModel =  new ViewModelProvider(this).get(EndScreenViewModel.class);
 
         finalScoreView = findViewById(R.id.finalScore);
+        winOrLoseView = findViewById(R.id.end_screen_header);
         leaderboard = findViewById(R.id.leaderboard);
 
         Intent intent = getIntent();
         int oldScore = intent.getIntExtra("finalScore", 0);
         String name = intent.getStringExtra("playerName");
+        Boolean winOrLose = intent.getBooleanExtra("winOrLose", true);
         Button restartButton = findViewById(R.id.restart_game_button);
         restartButton.setOnClickListener(onRestartButtonClicked());
-        //update leaderboard
-        updateEndScreenViewModel.updateLeaderboard(name, oldScore);
+        if (winOrLose) {
+            //update leaderboard
+            updateEndScreenViewModel.updateLeaderboard(name, oldScore);
+        } else {
+            winOrLoseView.setText("GAME OVER! You Lose!");
+        }
         //create array for leaderboard
         leaderboardArr = updateEndScreenViewModel.createLeaderboardArr();
         // create final score

@@ -149,6 +149,10 @@ public class GameScreenActivity extends AppCompatActivity {
                 "playerName",
                 updateGameViewModel.getPlayerName().getValue()
         );
+        switchScreenToEnd.putExtra(
+                "winOrLose",
+                !((int) playerHealthTextView.getText().charAt(0) == 0)
+        );
         startActivity(switchScreenToEnd);
     }
 }
