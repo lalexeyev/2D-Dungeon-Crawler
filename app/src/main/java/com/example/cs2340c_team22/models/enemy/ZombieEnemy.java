@@ -33,8 +33,6 @@ public class ZombieEnemy implements Enemy, PlayerCollisionSubscriber {
             directionVector *= -1;
             count = 0;
         }
-
-
     }
 
     // getter method for health

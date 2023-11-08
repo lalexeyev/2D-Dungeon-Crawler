@@ -198,7 +198,7 @@ public class GameScreenViewModel extends ViewModel {
     private void initEnemies() {
         enemies[0].setCurrX(1);
         enemies[0].setCurrY(7);
-        enemies[1].setCurrX(7);
+        enemies[1].setCurrX(4);
         enemies[1].setCurrY(1);
     }
 
