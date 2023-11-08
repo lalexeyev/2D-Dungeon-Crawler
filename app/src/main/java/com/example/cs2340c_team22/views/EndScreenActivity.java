@@ -39,14 +39,15 @@ public class EndScreenActivity extends AppCompatActivity {
         Intent intent = getIntent();
         int oldScore = intent.getIntExtra("finalScore", 0);
         String name = intent.getStringExtra("playerName");
-        Boolean winOrLose = intent.getBooleanExtra("winOrLose", true);
+        int endHealth = intent.getIntExtra("winOrLose", 0);
         Button restartButton = findViewById(R.id.restart_game_button);
         restartButton.setOnClickListener(onRestartButtonClicked());
-        if (winOrLose) {
+        if (endHealth > 0) {
             //update leaderboard
             updateEndScreenViewModel.updateLeaderboard(name, oldScore);
         } else {
             winOrLoseView.setText("GAME OVER! You Lose!");
+            oldScore = 0;
         }
         //create array for leaderboard
         leaderboardArr = updateEndScreenViewModel.createLeaderboardArr();
