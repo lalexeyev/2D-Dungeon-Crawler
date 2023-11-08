@@ -339,4 +339,9 @@ public class GameScreenViewModel extends ViewModel {
         this.enemies = enemies;
     }
 
+    public void updateEnemyPositions() {
+        for (Enemy enemy : enemies) {
+            enemy.move();
+        }
+    }
 }
