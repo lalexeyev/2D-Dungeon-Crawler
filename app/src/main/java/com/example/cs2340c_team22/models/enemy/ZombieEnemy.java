@@ -17,6 +17,8 @@ public class ZombieEnemy implements Enemy, PlayerCollisionSubscriber {
     private int currY;
     private int playerX;
     private int playerY;
+    private int count = 0;
+    private int directionVector = 1;
 
     @Override
     public void attack() {
@@ -25,7 +27,12 @@ public class ZombieEnemy implements Enemy, PlayerCollisionSubscriber {
 
     @Override
     public void move() {
-
+        currX += directionVector;
+        count++;
+        if (count == 5) {
+            directionVector *= -1;
+            count = 0;
+        }
     }
 
     // getter method for health
