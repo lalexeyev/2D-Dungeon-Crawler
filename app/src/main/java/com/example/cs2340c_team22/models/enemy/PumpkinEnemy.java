@@ -17,6 +17,11 @@ public class PumpkinEnemy implements Enemy, PlayerCollisionSubscriber {
     private int currY;
     private int playerX;
     private int playerY;
+    private int count = 0;
+    private int directionVectorX = 1;
+    private int directionMagnitudeX = 1;
+    private int directionVectorY = -1;
+    private int directionMagnitudeY = 0;
 
     @Override
     public void attack() {
@@ -25,7 +30,7 @@ public class PumpkinEnemy implements Enemy, PlayerCollisionSubscriber {
 
     @Override
     public void move() {
-
+        
     }
 
     // getter method for health
