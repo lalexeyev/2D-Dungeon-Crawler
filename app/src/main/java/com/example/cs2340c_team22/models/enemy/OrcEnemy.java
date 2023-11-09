@@ -18,6 +18,8 @@ public class OrcEnemy implements Enemy, PlayerCollisionSubscriber {
 
     private int playerX;
     private int playerY;
+    private int count = 0;
+    private int directionVector = 1;
 
     @Override
     public void attack() {
@@ -26,6 +28,12 @@ public class OrcEnemy implements Enemy, PlayerCollisionSubscriber {
 
     @Override
     public void move() {
+        currY += directionVector;
+        count++;
+        if (count == 8) {
+            directionVector *= -1;
+            count = 0;
+        }
 
     }
 
