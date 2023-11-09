@@ -30,7 +30,7 @@ public class OrcEnemy implements Enemy, PlayerCollisionSubscriber {
     public void move() {
         currY += directionVector;
         count++;
-        if (count == 8) {
+        if (count == 6) {
             directionVector *= -1;
             count = 0;
         }
