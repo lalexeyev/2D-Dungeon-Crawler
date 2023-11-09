@@ -28,7 +28,14 @@ public class DemonEnemy implements Enemy, PlayerCollisionSubscriber {
 
     @Override
     public void move() {
-
+        currX += directionVectorX;
+        currY += directionVectorY;
+        count++;
+        if (count == 5) {
+            directionVectorX *= -1;
+            directionVectorY *= -1;
+            count = 0;
+        }
     }
 
     // getter method for health
