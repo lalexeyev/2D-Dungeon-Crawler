@@ -30,7 +30,21 @@ public class PumpkinEnemy implements Enemy, PlayerCollisionSubscriber {
 
     @Override
     public void move() {
-        
+        currX += directionVectorX * directionMagnitudeX;
+        currY += directionVectorY * directionMagnitudeY;
+        count++;
+        if (count == 4) {
+            if (directionMagnitudeX == 0) {
+                directionMagnitudeX = 1;
+                directionMagnitudeY = 0;
+                directionVectorX *= -1;
+            } else if (directionMagnitudeY == 0) {
+                directionMagnitudeY = 1;
+                directionMagnitudeX = 0;
+                directionVectorY *= -1;
+            }
+            count = 0;
+        }
     }
 
     // getter method for health
