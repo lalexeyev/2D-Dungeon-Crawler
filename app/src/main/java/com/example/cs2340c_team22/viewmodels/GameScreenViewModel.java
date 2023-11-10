@@ -203,10 +203,12 @@ public class GameScreenViewModel extends ViewModel {
         enemies[1].setCurrY(1);
     }
 
-    private void checkEnemyCollisions() {
+    public void checkEnemyCollisions() {
         for (Enemy e: enemies) {
             if (e.checkCollision()) {
                 gameScreenCurr.collision();
+                setPlayerY(1);
+                setPlayerX(1);
                 // reduce health
                 double diff = gameScreenCurr.getPlayerDifficulty().getValue();
                 int healthReduction = (int) (1/diff);
@@ -219,6 +221,7 @@ public class GameScreenViewModel extends ViewModel {
     }
 
     public void update() {
+
     }
 
     // return player name
@@ -254,7 +257,7 @@ public class GameScreenViewModel extends ViewModel {
 
     public void setPlayerHealth(int health) {
         gameScreenCurr.setPlayerHealth(health);
-        playerHealth.setValue(health);
+        playerHealth.postValue(health);
     }
 
     // return player sprite ID selection
