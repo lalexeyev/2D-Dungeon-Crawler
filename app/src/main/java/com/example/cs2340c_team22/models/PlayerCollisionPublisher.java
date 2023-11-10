@@ -28,11 +28,11 @@ public class PlayerCollisionPublisher {
         return playerX;
     }
 
-    public void subscribe(PlayerCollisionSubscriber subscriber){
+    public void subscribe(PlayerCollisionSubscriber subscriber) {
         subscribers.add(subscriber);
     }
 
-    public void unsubscribe(PlayerCollisionSubscriber subscriber){
+    public void unsubscribe(PlayerCollisionSubscriber subscriber) {
         subscribers.remove(subscriber);
     }
 
