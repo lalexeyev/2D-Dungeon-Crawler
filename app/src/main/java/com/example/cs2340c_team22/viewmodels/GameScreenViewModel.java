@@ -211,7 +211,7 @@ public class GameScreenViewModel extends ViewModel {
                 setPlayerX(1);
                 // reduce health
                 double diff = gameScreenCurr.getPlayerDifficulty().getValue();
-                int healthReduction = (int) (1/diff);
+                int healthReduction = (int) (1 / diff);
                 if (diff != 1) {
                     healthReduction += 1;
                 }

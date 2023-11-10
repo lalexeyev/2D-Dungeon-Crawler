@@ -1,8 +1,5 @@
 package com.example.cs2340c_team22.models.enemy;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-
 import com.example.cs2340c_team22.R;
 import com.example.cs2340c_team22.models.PlayerCollisionPublisher;
 import com.example.cs2340c_team22.models.PlayerCollisionSubscriber;

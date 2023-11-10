@@ -105,7 +105,8 @@ public class GameScreenActivity extends AppCompatActivity {
         Button moveDownButton = findViewById(R.id.downMovementButton);
         moveDownButton.setOnClickListener(v -> {
             updateGameViewModel.moveDown();
-            if (updateGameViewModel.getFinished() || updateGameViewModel.getPlayerHealth().getValue() <= 0) {
+            if (updateGameViewModel.getFinished()
+                                        || updateGameViewModel.getPlayerHealth().getValue() <= 0) {
                 updateGameViewModel.setFinished(false);
                 transition();
             }
@@ -115,7 +116,8 @@ public class GameScreenActivity extends AppCompatActivity {
         Button moveUpButton = findViewById(R.id.upMovementButton);
         moveUpButton.setOnClickListener(v -> {
             updateGameViewModel.moveUp();
-            if (updateGameViewModel.getFinished() || updateGameViewModel.getPlayerHealth().getValue() <= 0) {
+            if (updateGameViewModel.getFinished()
+                                        || updateGameViewModel.getPlayerHealth().getValue() <= 0) {
                 updateGameViewModel.setFinished(false);
                 transition();
             }
@@ -124,7 +126,8 @@ public class GameScreenActivity extends AppCompatActivity {
         Button moveLeftButton = findViewById(R.id.leftMovementButton);
         moveLeftButton.setOnClickListener(v -> {
             updateGameViewModel.moveLeft();
-            if (updateGameViewModel.getFinished() || updateGameViewModel.getPlayerHealth().getValue() <= 0) {
+            if (updateGameViewModel.getFinished()
+                                        || updateGameViewModel.getPlayerHealth().getValue() <= 0) {
                 updateGameViewModel.setFinished(false);
                 transition();
             }
@@ -133,7 +136,8 @@ public class GameScreenActivity extends AppCompatActivity {
         Button moveRightButton = findViewById(R.id.rightMovementButton);
         moveRightButton.setOnClickListener(v -> {
             updateGameViewModel.moveRight();
-            if (updateGameViewModel.getFinished() || updateGameViewModel.getPlayerHealth().getValue() <= 0) {
+            if (updateGameViewModel.getFinished()
+                                        || updateGameViewModel.getPlayerHealth().getValue() <= 0) {
                 updateGameViewModel.setFinished(false);
                 transition();
             }
