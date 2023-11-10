@@ -67,6 +67,22 @@ public class ZombieEnemy implements Enemy, PlayerCollisionSubscriber {
         return (playerX == currX) && (playerY == currY);
     }
 
+    public int getPlayerX() {
+        return playerX;
+    }
+
+    public void setPlayerX(int x) {
+        playerX = x;
+    }
+
+    public int getPlayerY() {
+        return playerY;
+    }
+
+    public void setPlayerY(int y) {
+        playerY = y;
+    }
+
     @Override
     public void update(PlayerCollisionPublisher subject) {
         playerX = subject.getPlayerX();
