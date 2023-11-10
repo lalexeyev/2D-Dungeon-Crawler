@@ -20,12 +20,8 @@ import com.example.cs2340c_team22.models.drawable.Room;
 import com.example.cs2340c_team22.models.drawable.RoomLayouts;
 import com.example.cs2340c_team22.models.drawable.Tile;
 import com.example.cs2340c_team22.models.drawable.TileType;
-import com.example.cs2340c_team22.models.enemy.DemonEnemy;
 import com.example.cs2340c_team22.models.enemy.Enemy;
 import com.example.cs2340c_team22.models.enemy.EnemyCreator;
-import com.example.cs2340c_team22.models.enemy.OrcEnemy;
-import com.example.cs2340c_team22.models.enemy.PumpkinEnemy;
-import com.example.cs2340c_team22.models.enemy.ZombieEnemy;
 
 public class GameScreenViewModel extends ViewModel {
 
@@ -112,10 +108,13 @@ public class GameScreenViewModel extends ViewModel {
                         tileId = R.drawable.floor_3;
                         break;
                     case EXIT_TILE:
-                        tileId = R.drawable.floor_2;
+                        tileId = R.drawable.floor_ladder;
                         break;
                     case FINAL_EXIT_TILE:
-                        tileId = R.drawable.floor_3;
+                        tileId = R.drawable.floor_stairs;
+                        break;
+                    case WALL_TILE:
+                        tileId = R.drawable.wall_mid;
                         break;
                     default:
                         tileId = R.drawable.floor_1;
@@ -127,7 +126,7 @@ public class GameScreenViewModel extends ViewModel {
                         tileId
                     );
                     parsedRoomLayout[iRow][iCol] = new Tile(bitmap, false);
-                    if ((iRow == 0) || (iRow == 11) || (iCol == 0) || (iCol == 11)) {
+                    if (roomLayout[iRow][iCol] == TileType.WALL_TILE) {
                         parsedRoomLayout[iRow][iCol].setCollideable(true);
                     }
                     if (roomLayout[iRow][iCol] == TileType.EXIT_TILE) {
