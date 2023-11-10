@@ -6,4 +6,5 @@ public enum TileType {
     FLOOR_TILE_3,
     EXIT_TILE,
     FINAL_EXIT_TILE,
+    WALL_TILE,
 }

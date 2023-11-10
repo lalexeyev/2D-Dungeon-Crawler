@@ -95,7 +95,7 @@ public class PlayerModel implements Subscriber {
     }
     public void setPlayerX(int x) {
         if (currLayout != null) {
-            Tile currTile = currLayout[x][playerY];
+            Tile currTile = currLayout[playerY][x];
             if (!currTile.getCollideable()) {
                 playerX = x;
                 collisionPublisher.setPlayerX(x);
@@ -128,7 +128,7 @@ public class PlayerModel implements Subscriber {
 
     public void setPlayerY(int y) {
         if (currLayout != null) {
-            Tile currTile = currLayout[playerX][y];
+            Tile currTile = currLayout[y][playerX];
             if (!currTile.getCollideable()) {
                 playerY = y;
                 collisionPublisher.setPlayerY(y);

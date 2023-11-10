@@ -20,12 +20,8 @@ import com.example.cs2340c_team22.models.drawable.Room;
 import com.example.cs2340c_team22.models.drawable.RoomLayouts;
 import com.example.cs2340c_team22.models.drawable.Tile;
 import com.example.cs2340c_team22.models.drawable.TileType;
-import com.example.cs2340c_team22.models.enemy.DemonEnemy;
 import com.example.cs2340c_team22.models.enemy.Enemy;
-import com.example.cs2340c_team22.models.enemy.OrcEnemy;
-import com.example.cs2340c_team22.models.enemy.OrcEnemyCreator;
-import com.example.cs2340c_team22.models.enemy.PumpkinEnemy;
-import com.example.cs2340c_team22.models.enemy.ZombieEnemy;
+import com.example.cs2340c_team22.models.enemy.EnemyCreator;
 
 public class GameScreenViewModel extends ViewModel {
 
@@ -44,6 +40,8 @@ public class GameScreenViewModel extends ViewModel {
 
     private final TileLayoutPublisher publisher;
     private final PlayerCollisionPublisher collisionPublisher;
+
+    private EnemyCreator enemyCreator = new EnemyCreator();
 
     private Enemy[] enemies;
 
@@ -85,8 +83,8 @@ public class GameScreenViewModel extends ViewModel {
         this.finished = gameScreenCurr.getFinished();
 
         // initialize enemies for enemy list
-        enemies[0] = new OrcEnemy();
-        enemies[1] = new ZombieEnemy();
+        enemies[0] = enemyCreator.createEnemy("orc");
+        enemies[1] = enemyCreator.createEnemy("zombie");
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[0]);
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[1]);
         initEnemies();
@@ -110,10 +108,13 @@ public class GameScreenViewModel extends ViewModel {
                         tileId = R.drawable.floor_3;
                         break;
                     case EXIT_TILE:
-                        tileId = R.drawable.floor_2;
+                        tileId = R.drawable.floor_ladder;
                         break;
                     case FINAL_EXIT_TILE:
-                        tileId = R.drawable.floor_3;
+                        tileId = R.drawable.floor_stairs;
+                        break;
+                    case WALL_TILE:
+                        tileId = R.drawable.wall_mid;
                         break;
                     default:
                         tileId = R.drawable.floor_1;
@@ -125,7 +126,7 @@ public class GameScreenViewModel extends ViewModel {
                         tileId
                     );
                     parsedRoomLayout[iRow][iCol] = new Tile(bitmap, false);
-                    if ((iRow == 0) || (iRow == 11) || (iCol == 0) || (iCol == 11)) {
+                    if (roomLayout[iRow][iCol] == TileType.WALL_TILE) {
                         parsedRoomLayout[iRow][iCol].setCollideable(true);
                     }
                     if (roomLayout[iRow][iCol] == TileType.EXIT_TILE) {
@@ -159,13 +160,13 @@ public class GameScreenViewModel extends ViewModel {
         collisionPublisher.unsubscribe((PlayerCollisionSubscriber) enemies[0]);
         collisionPublisher.unsubscribe((PlayerCollisionSubscriber) enemies[1]);
         if (currentRoomNum == 1) {
-            enemies[0] = new DemonEnemy();
-            enemies[1] = new PumpkinEnemy();
+            enemies[0] = enemyCreator.createEnemy("demon");
+            enemies[1] = enemyCreator.createEnemy("pumpkin");
             initEnemies();
         }
         if (currentRoomNum == 2) {
-            enemies[0] = new OrcEnemy();
-            enemies[1] = new DemonEnemy();
+            enemies[0] = enemyCreator.createEnemy("orc");
+            enemies[1] = enemyCreator.createEnemy("demon");
             initEnemies();
         }
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[0]);
