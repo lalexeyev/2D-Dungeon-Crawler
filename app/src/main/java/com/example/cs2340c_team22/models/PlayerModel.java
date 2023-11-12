@@ -18,6 +18,7 @@ public class PlayerModel implements Subscriber {
     private int playerY = 1;
     private boolean playerRoomChanged = false;
     private boolean finished = false;
+    private boolean deathStatus = false;
     private MovementStrategy playerMoveStrategy;
     private Tile[][] currLayout;
 
@@ -67,6 +68,9 @@ public class PlayerModel implements Subscriber {
 
     // setter method for player health
     public void setPlayerHealth(int health) {
+        if (health <= 0) {
+            deathStatus = true;
+        }
         playerHealth = health;
     }
 
@@ -148,6 +152,14 @@ public class PlayerModel implements Subscriber {
     }
     public int getPlayerY() {
         return playerY;
+    }
+
+    public boolean getDeathStatus() {
+        return deathStatus;
+    }
+
+    public void setDeathStatus(boolean bool) {
+        deathStatus = bool;
     }
 
     public void setPlayerMoveStrategy(MovementStrategy strategy) {
