@@ -1,10 +1,6 @@
 package com.example.cs2340c_team22;
 
 import static org.junit.Assert.assertTrue;
-
-import com.example.cs2340c_team22.models.PlayerCollisionPublisher;
-import com.example.cs2340c_team22.models.PlayerModel;
-import com.example.cs2340c_team22.models.drawable.Tile;
 import com.example.cs2340c_team22.models.enemy.DemonEnemy;
 import com.example.cs2340c_team22.models.enemy.ZombieEnemy;
 
