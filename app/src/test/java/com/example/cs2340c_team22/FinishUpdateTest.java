@@ -2,6 +2,7 @@ package com.example.cs2340c_team22;
 
 import static org.junit.Assert.assertEquals;
 
+import com.example.cs2340c_team22.models.PlayerCollisionPublisher;
 import com.example.cs2340c_team22.models.PlayerModel;
 import com.example.cs2340c_team22.models.TileLayoutPublisher;
 import com.example.cs2340c_team22.models.drawable.Tile;
@@ -14,6 +15,8 @@ import org.junit.Test;
 
 public class FinishUpdateTest {
     private final PlayerModel gameScreenCurr = PlayerModel.getPlayer();
+
+    private PlayerCollisionPublisher collisionPublisher = new PlayerCollisionPublisher();
     private int playerY = 1;
     private int playerX = 1;
     private boolean finshed = false;
@@ -22,6 +25,7 @@ public class FinishUpdateTest {
 
     @Test
     public void roomUpdate() {
+        gameScreenCurr.setCollisionPublisher(collisionPublisher);
         publisher.subscribe(gameScreenCurr);
         MovementStrategy keyMovement = new KeyMovementStrategy(gameScreenCurr);
         gameScreenCurr.setPlayerMoveStrategy(keyMovement);
