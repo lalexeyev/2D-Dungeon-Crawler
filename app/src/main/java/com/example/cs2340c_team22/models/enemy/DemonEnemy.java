@@ -85,6 +85,14 @@ public class DemonEnemy implements Enemy, PlayerCollisionSubscriber {
         playerY = y;
     }
 
+    public int getDirectionVectorX() {
+        return this.directionVectorX;
+    }
+
+    public int getDirectionVectorY() {
+        return this.directionVectorY;
+    }
+
     @Override
     public void update(PlayerCollisionPublisher subject) {
         playerX = subject.getPlayerX();

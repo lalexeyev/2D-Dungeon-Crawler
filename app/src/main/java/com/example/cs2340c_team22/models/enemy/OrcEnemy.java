@@ -82,6 +82,10 @@ public class OrcEnemy implements Enemy, PlayerCollisionSubscriber {
         playerY = y;
     }
 
+    public int getDirectionVector() {
+        return this.directionVector;
+    }
+
     @Override
     public void update(PlayerCollisionPublisher subject) {
         playerX = subject.getPlayerX();

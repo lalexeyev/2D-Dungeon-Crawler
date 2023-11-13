@@ -92,6 +92,22 @@ public class PumpkinEnemy implements Enemy, PlayerCollisionSubscriber {
         playerY = y;
     }
 
+    public int getDirectionVectorX() {
+        return this.directionVectorX;
+    }
+
+    public int getDirectionVectorY() {
+        return this.directionVectorY;
+    }
+
+    public int getDirectionMagnitudeX() {
+        return this.directionMagnitudeX;
+    }
+
+    public int getDirectionMagnitudeY() {
+        return this.directionMagnitudeY;
+    }
+
     @Override
     public void update(PlayerCollisionPublisher subject) {
         playerX = subject.getPlayerX();
