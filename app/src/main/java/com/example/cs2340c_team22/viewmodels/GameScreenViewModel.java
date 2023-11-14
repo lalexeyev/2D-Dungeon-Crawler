@@ -12,6 +12,8 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.cs2340c_team22.R;
+import com.example.cs2340c_team22.models.PlayerAttackPublisher;
+import com.example.cs2340c_team22.models.PlayerAttackSubscriber;
 import com.example.cs2340c_team22.models.PlayerCollisionPublisher;
 import com.example.cs2340c_team22.models.PlayerCollisionSubscriber;
 import com.example.cs2340c_team22.models.PlayerModel;
@@ -40,6 +42,7 @@ public class GameScreenViewModel extends ViewModel {
 
     private final TileLayoutPublisher publisher;
     private final PlayerCollisionPublisher collisionPublisher;
+    private final PlayerAttackPublisher attackPublisher;
 
     private EnemyCreator enemyCreator = new EnemyCreator();
 
@@ -55,6 +58,7 @@ public class GameScreenViewModel extends ViewModel {
         publisher.subscribe(gameScreenCurr);
         this.enemies = new Enemy[2];
         collisionPublisher = new PlayerCollisionPublisher();
+        this.attackPublisher = new PlayerAttackPublisher();
     }
 
     // method to initialize data in model
@@ -73,6 +77,7 @@ public class GameScreenViewModel extends ViewModel {
         collisionPublisher.setPlayerX(x);
         collisionPublisher.setPlayerY(y);
         gameScreenCurr.setCollisionPublisher(collisionPublisher);
+        gameScreenCurr.setAttackPublisher(attackPublisher);
 
         this.playerName.setValue(gameScreenCurr.getPlayerName());
         this.playerDifficulty.setValue(gameScreenCurr.getPlayerDifficulty());
@@ -87,6 +92,8 @@ public class GameScreenViewModel extends ViewModel {
         enemies[1] = enemyCreator.createEnemy("zombie");
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[0]);
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[1]);
+        attackPublisher.subscribe((PlayerAttackSubscriber) enemies[0]);
+        attackPublisher.subscribe((PlayerAttackSubscriber) enemies[1]);
         initEnemies();
     }
 
@@ -159,6 +166,8 @@ public class GameScreenViewModel extends ViewModel {
         // unsubscribe old enemies
         collisionPublisher.unsubscribe((PlayerCollisionSubscriber) enemies[0]);
         collisionPublisher.unsubscribe((PlayerCollisionSubscriber) enemies[1]);
+        attackPublisher.unsubscribe((PlayerAttackSubscriber) enemies[0]);
+        attackPublisher.unsubscribe((PlayerAttackSubscriber) enemies[1]);
         if (currentRoomNum == 1) {
             enemies[0] = enemyCreator.createEnemy("demon");
             enemies[1] = enemyCreator.createEnemy("pumpkin");
@@ -171,6 +180,8 @@ public class GameScreenViewModel extends ViewModel {
         }
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[0]);
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[1]);
+        attackPublisher.subscribe((PlayerAttackSubscriber) enemies[0]);
+        attackPublisher.subscribe((PlayerAttackSubscriber) enemies[1]);
 
     }
 
