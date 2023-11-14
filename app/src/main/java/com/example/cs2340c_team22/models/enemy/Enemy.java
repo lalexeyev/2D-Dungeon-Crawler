@@ -11,4 +11,5 @@ public interface Enemy {
     int getCurrY();
     int getEnemySprite();
     boolean checkCollision();
+    boolean checkAttacked();
 }
