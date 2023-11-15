@@ -356,6 +356,10 @@ public class GameScreenViewModel extends ViewModel {
         setPlayerX(gameScreenCurr.getPlayerX());
     }
 
+    public void toggleAttacking() {
+        gameScreenCurr.setAttacking(!gameScreenCurr.isAttacking());
+    }
+
     public Enemy[] getEnemies() {
         return enemies;
     }
