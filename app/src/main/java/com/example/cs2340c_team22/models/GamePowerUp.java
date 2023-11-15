@@ -1,0 +1,20 @@
+package com.example.cs2340c_team22.models;
+
+public class GamePowerUp implements PowerUp {
+
+    private int X;
+    private int Y;
+    private int powerUpSprite;
+    private boolean hasBeenUsed;
+
+    private GamePowerUp() {
+        X = 0;
+        Y = 0;
+        powerUpSprite = 0;
+        hasBeenUsed = false;
+    }
+
+
+
+
+}
