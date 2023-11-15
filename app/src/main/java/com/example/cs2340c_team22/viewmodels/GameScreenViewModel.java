@@ -170,11 +170,13 @@ public class GameScreenViewModel extends ViewModel {
             enemies[0] = enemyCreator.createEnemy("demon");
             enemies[1] = enemyCreator.createEnemy("pumpkin");
             initEnemies();
+            initPowerUps();
         }
         if (currentRoomNum == 2) {
             enemies[0] = enemyCreator.createEnemy("orc");
             enemies[1] = enemyCreator.createEnemy("demon");
             initEnemies();
+            initPowerUps();
         }
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[0]);
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[1]);
