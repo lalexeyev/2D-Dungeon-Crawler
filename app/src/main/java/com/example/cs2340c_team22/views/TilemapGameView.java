@@ -111,6 +111,64 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
                 transformEnemy2,
                 null
         );
+
+        // Create matrix for power up 1
+        Matrix transformPowerUp1 = new Matrix();
+        transformPowerUp1.postScale(2.0f, 2.0f);
+        transformPowerUp1.postTranslate(
+                this.gameScreenViewModel.getPowerUps()[0].getX()
+                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+                this.gameScreenViewModel.getPowerUps()[0].getY()
+                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
+        );
+
+        // Draw power up 1 onto game
+        Bitmap pu1 = BitmapFactory.decodeResource(this.getResources(),
+                this.gameScreenViewModel.getPowerUps()[0].getPowerUpSprite());
+        canvas.drawBitmap(
+                pu1,
+                transformPowerUp1,
+                null
+        );
+
+        // Create matrix for power up 2
+        Matrix transformPowerUp2 = new Matrix();
+        transformPowerUp2.postScale(2.0f, 2.0f);
+        transformPowerUp2.postTranslate(
+                this.gameScreenViewModel.getPowerUps()[1].getX()
+                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+                this.gameScreenViewModel.getPowerUps()[1].getY()
+                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
+        );
+
+        // Draw power up 2 onto game
+        Bitmap pu2 = BitmapFactory.decodeResource(this.getResources(),
+                this.gameScreenViewModel.getPowerUps()[1].getPowerUpSprite());
+        canvas.drawBitmap(
+                pu2,
+                transformPowerUp2,
+                null
+        );
+
+        // Create matrix for power up 3
+        Matrix transformPowerUp3 = new Matrix();
+        transformPowerUp3.postScale(2.0f, 2.0f);
+        transformPowerUp3.postTranslate(
+                this.gameScreenViewModel.getPowerUps()[2].getX()
+                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+                this.gameScreenViewModel.getPowerUps()[2].getY()
+                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
+        );
+
+        // Draw power up 3 onto game
+        Bitmap pu3 = BitmapFactory.decodeResource(this.getResources(),
+                this.gameScreenViewModel.getPowerUps()[2].getPowerUpSprite());
+        canvas.drawBitmap(
+                pu3,
+                transformPowerUp3,
+                null
+        );
+
     }
 
     @Override

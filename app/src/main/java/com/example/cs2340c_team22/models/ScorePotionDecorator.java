@@ -11,8 +11,8 @@ public class ScorePotionDecorator extends PowerUpDecorator{
     }
 
     public void setUp() {
-        wrappee.setX(5);
-        wrappee.setY(7);
+        wrappee.setX(1);
+        wrappee.setY(12);
         wrappee.setPowerUpSprite(potionSpriteId);
     }
 }

@@ -60,6 +60,7 @@ public class GameScreenViewModel extends ViewModel {
         publisher.subscribe(gameScreenCurr);
         this.enemies = new Enemy[2];
         collisionPublisher = new PlayerCollisionPublisher();
+        this.powerUps = new GamePowerUp[3];
     }
 
     // method to initialize data in model
