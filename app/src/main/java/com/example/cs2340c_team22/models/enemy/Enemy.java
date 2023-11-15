@@ -12,4 +12,5 @@ public interface Enemy {
     int getEnemySprite();
     boolean checkCollision();
     boolean checkAttacked();
+    void setIsFrozen(boolean frozen);
 }

@@ -21,6 +21,8 @@ public class OrcEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAttackS
     private int count = 0;
     private int directionVector = 1;
 
+    private boolean isFrozen = false;
+
     @Override
     public void attack() {
 
@@ -28,11 +30,13 @@ public class OrcEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAttackS
 
     @Override
     public void move() {
-        currY += directionVector;
-        count++;
-        if (count == 6) {
-            directionVector *= -1;
-            count = 0;
+        if (!isFrozen) {
+            currY += directionVector;
+            count++;
+            if (count == 6) {
+                directionVector *= -1;
+                count = 0;
+            }
         }
 
     }
@@ -103,6 +107,10 @@ public class OrcEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAttackS
     public int getDirectionVector() {
         return this.directionVector;
     }
+
+    public boolean getIsFrozen() { return isFrozen;}
+
+    public void setIsFrozen(boolean frozen) { isFrozen = frozen;}
 
     @Override
     public void update(PlayerCollisionPublisher subject) {

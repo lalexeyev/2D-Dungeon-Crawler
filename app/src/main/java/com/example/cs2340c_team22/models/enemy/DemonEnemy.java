@@ -21,6 +21,8 @@ public class DemonEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAttac
     private int directionVectorY = 1;
     private int count = 0;
 
+    private boolean isFrozen = false;
+
     @Override
     public void attack() {
 
@@ -28,13 +30,15 @@ public class DemonEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAttac
 
     @Override
     public void move() {
-        currX += directionVectorX;
-        currY += directionVectorY;
-        count++;
-        if (count == 5) {
-            directionVectorX *= -1;
-            directionVectorY *= -1;
-            count = 0;
+        if (!isFrozen) {
+            currX += directionVectorX;
+            currY += directionVectorY;
+            count++;
+            if (count == 5) {
+                directionVectorX *= -1;
+                directionVectorY *= -1;
+                count = 0;
+            }
         }
     }
 
@@ -86,6 +90,9 @@ public class DemonEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAttac
                 )
             );
     }
+    public boolean getIsFrozen() { return isFrozen;}
+
+    public void setIsFrozen(boolean frozen) { isFrozen = frozen;}
 
     public int getPlayerX() {
         return playerX;

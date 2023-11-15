@@ -19,6 +19,7 @@ public class ZombieEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAtta
     private boolean playerAttacking;
     private int count = 0;
     private int directionVector = 1;
+    private boolean isFrozen = false;
 
     @Override
     public void attack() {
@@ -27,11 +28,13 @@ public class ZombieEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAtta
 
     @Override
     public void move() {
-        currX += directionVector;
-        count++;
-        if (count == 5) {
-            directionVector *= -1;
-            count = 0;
+        if (!isFrozen) {
+            currX += directionVector;
+            count++;
+            if (count == 5) {
+                directionVector *= -1;
+                count = 0;
+            }
         }
     }
 
@@ -81,6 +84,9 @@ public class ZombieEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAtta
                 )
             );
     }
+    public boolean getIsFrozen() { return isFrozen;}
+
+    public void setIsFrozen(boolean frozen) { isFrozen = frozen;}
 
     public int getPlayerX() {
         return playerX;

@@ -170,11 +170,13 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
         // Draw power up 3 onto game
         Bitmap pu3 = BitmapFactory.decodeResource(this.getResources(),
                 this.gameScreenViewModel.getPowerUps()[2].getPowerUpSprite());
-        canvas.drawBitmap(
-                pu3,
-                transformPowerUp3,
-                null
-        );
+        if (!this.gameScreenViewModel.getPowerUps()[2].getHasBeenUsed()) {
+            canvas.drawBitmap(
+                    pu3,
+                    transformPowerUp3,
+                    null
+            );
+        }
 
     }
 

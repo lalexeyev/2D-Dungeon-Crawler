@@ -263,6 +263,15 @@ public class GameScreenViewModel extends ViewModel {
             powerUps[1].setHasBeenUsed(true);
         }
 
+        if (!powerUps[2].getHasBeenUsed() && gameScreenCurr.getPlayerX() == 10
+                && gameScreenCurr.getPlayerY() == 1) {
+            // freeze enemies
+            for (Enemy e: enemies) {
+                e.setIsFrozen(true);
+                powerUps[2].setHasBeenUsed(true);
+            }
+        }
+
 
 
     }
