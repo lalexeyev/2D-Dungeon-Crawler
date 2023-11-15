@@ -16,6 +16,7 @@ public class PlayerModel implements Subscriber {
     private int playerScore;
     private int playerX = 1;
     private int playerY = 1;
+    private boolean attacking;
     private boolean playerRoomChanged = false;
     private boolean finished = false;
     private boolean deathStatus = false;
@@ -25,6 +26,7 @@ public class PlayerModel implements Subscriber {
     private static PlayerModel playerInstance;
 
     private PlayerCollisionPublisher collisionPublisher;
+    private PlayerAttackPublisher attackPublisher;
 
     // default constructor
     private PlayerModel() {
@@ -202,10 +204,23 @@ public class PlayerModel implements Subscriber {
         finished = bool;
     }
 
+    public boolean isAttacking() {
+        return this.attacking;
+    }
+
+    public void setAttacking(boolean attacking) {
+        this.attacking = attacking;
+        this.attackPublisher.setAttacking(attacking);
+        this.attackPublisher.notifySubscribers();
+    }
+
     public void setCollisionPublisher(PlayerCollisionPublisher publisher) {
         collisionPublisher = publisher;
     }
 
+    public void setAttackPublisher(PlayerAttackPublisher publisher) {
+        this.attackPublisher = publisher;
+    }
 
     @Override
     public void update(TileLayoutPublisher subject) {

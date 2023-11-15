@@ -1,10 +1,12 @@
 package com.example.cs2340c_team22.models.enemy;
 
 import com.example.cs2340c_team22.R;
+import com.example.cs2340c_team22.models.PlayerAttackPublisher;
+import com.example.cs2340c_team22.models.PlayerAttackSubscriber;
 import com.example.cs2340c_team22.models.PlayerCollisionPublisher;
 import com.example.cs2340c_team22.models.PlayerCollisionSubscriber;
 
-public class OrcEnemy implements Enemy, PlayerCollisionSubscriber {
+public class OrcEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAttackSubscriber {
     // enemy attributes
     private final int enemySprite = R.drawable.masked_orc_idle_anim_f0;
     // can edit these to match
@@ -15,6 +17,7 @@ public class OrcEnemy implements Enemy, PlayerCollisionSubscriber {
 
     private int playerX;
     private int playerY;
+    private boolean playerAttacking;
     private int count = 0;
     private int directionVector = 1;
 
@@ -66,6 +69,21 @@ public class OrcEnemy implements Enemy, PlayerCollisionSubscriber {
         return (playerX == currX) && (playerY == currY);
     }
 
+    @Override
+    public boolean checkAttacked() {
+        return
+            playerAttacking && (
+                (
+                    (playerX == currX)
+                        && ((currY == playerY + 1) || (currY == playerY) || (currY == playerY - 1))
+                )
+                    || (
+                    (playerY == currY)
+                        && ((currX == playerX + 1) || (currX == playerX - 1))
+                )
+            );
+    }
+
     public int getPlayerX() {
         return playerX;
     }
@@ -90,5 +108,10 @@ public class OrcEnemy implements Enemy, PlayerCollisionSubscriber {
     public void update(PlayerCollisionPublisher subject) {
         playerX = subject.getPlayerX();
         playerY = subject.getPlayerY();
+    }
+
+    @Override
+    public void update(PlayerAttackPublisher subject) {
+        this.playerAttacking = subject.isAttacking();
     }
 }
