@@ -2,7 +2,7 @@ package com.example.cs2340c_team22.models;
 
 import com.example.cs2340c_team22.R;
 
-public class ScorePotionDecorator {
+public class ScorePotionDecorator extends PowerUpDecorator{
 
     private final int potionSpriteId = R.drawable.flask_big_yellow;
     private GamePowerUp wrappee;

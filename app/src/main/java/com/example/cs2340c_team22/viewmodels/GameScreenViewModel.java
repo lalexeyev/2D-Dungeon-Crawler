@@ -12,9 +12,13 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.cs2340c_team22.R;
+import com.example.cs2340c_team22.models.FreezeEnemiesPotionDecorator;
+import com.example.cs2340c_team22.models.GamePowerUp;
+import com.example.cs2340c_team22.models.HealthPotionDecorator;
 import com.example.cs2340c_team22.models.PlayerCollisionPublisher;
 import com.example.cs2340c_team22.models.PlayerCollisionSubscriber;
 import com.example.cs2340c_team22.models.PlayerModel;
+import com.example.cs2340c_team22.models.ScorePotionDecorator;
 import com.example.cs2340c_team22.models.TileLayoutPublisher;
 import com.example.cs2340c_team22.models.drawable.Room;
 import com.example.cs2340c_team22.models.drawable.RoomLayouts;
@@ -44,6 +48,7 @@ public class GameScreenViewModel extends ViewModel {
     private EnemyCreator enemyCreator = new EnemyCreator();
 
     private Enemy[] enemies;
+    private GamePowerUp[] powerUps;
 
 
     // constructor initializes model object
@@ -88,6 +93,7 @@ public class GameScreenViewModel extends ViewModel {
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[0]);
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[1]);
         initEnemies();
+        initPowerUps();
     }
 
     public void initializeMap(Resources resources) {
@@ -201,6 +207,27 @@ public class GameScreenViewModel extends ViewModel {
         enemies[0].setCurrY(7);
         enemies[1].setCurrX(4);
         enemies[1].setCurrY(1);
+    }
+
+    // reset powerups for when rooms change
+    private void initPowerUps() {
+        // powerUp[0] will be health power up
+        GamePowerUp healthPowerUp = new GamePowerUp();
+        HealthPotionDecorator healthPotion = new HealthPotionDecorator(healthPowerUp);
+        healthPotion.setUp();
+        powerUps[0] = healthPowerUp;
+
+        // powerUp[1] will be score power up
+        GamePowerUp scorePowerUp = new GamePowerUp();
+        ScorePotionDecorator scoreDecorator = new ScorePotionDecorator(scorePowerUp);
+        scoreDecorator.setUp();
+        powerUps[1] = scorePowerUp;
+
+        // powerUp[2] will be freeze enemies
+        GamePowerUp freezePowerUp = new GamePowerUp();
+        FreezeEnemiesPotionDecorator freeze = new FreezeEnemiesPotionDecorator(freezePowerUp);
+        freeze.setUp();
+        powerUps[2] = freezePowerUp;
     }
 
     public void checkEnemyCollisions() {
@@ -348,4 +375,6 @@ public class GameScreenViewModel extends ViewModel {
             enemy.move();
         }
     }
+
+    public GamePowerUp[] getPowerUps() { return powerUps; }
 }
