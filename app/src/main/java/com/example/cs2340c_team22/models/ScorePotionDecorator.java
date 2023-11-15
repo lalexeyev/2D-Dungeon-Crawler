@@ -6,4 +6,11 @@ public class ScorePotionDecorator {
     public ScorePotionDecorator (GamePowerUp powerUp) {
         wrappee = powerUp;
     }
+
+    public void setUp() {
+        wrappee.setX(5);
+        wrappee.setY(7);
+        //wrappee.setPowerUpSprite(12);
+
+    }
 }

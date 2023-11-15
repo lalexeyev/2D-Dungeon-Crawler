@@ -6,7 +6,5 @@ public class PowerUpDecorator implements PowerUp {
     public PowerUpDecorator() {
     }
 
-    public void setUp() {
-    }
 
 }

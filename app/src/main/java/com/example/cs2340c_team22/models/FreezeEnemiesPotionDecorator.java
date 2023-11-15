@@ -6,4 +6,10 @@ public class FreezeEnemiesPotionDecorator {
     public FreezeEnemiesPotionDecorator (GamePowerUp powerUp) {
         wrappee = powerUp;
     }
+
+    public void setUp() {
+        wrappee.setX(6);
+        wrappee.setY(7);
+        //wrappee.setPowerUpSprite(12);
+    }
 }

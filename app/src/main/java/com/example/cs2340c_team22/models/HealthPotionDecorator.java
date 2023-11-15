@@ -6,6 +6,11 @@ public class HealthPotionDecorator extends PowerUpDecorator {
     public HealthPotionDecorator (GamePowerUp powerUp) {
         wrappee = powerUp;
     }
+    public void setUp() {
+        wrappee.setX(4);
+        wrappee.setY(7);
+        //wrappee.setPowerUpSprite(12);
+    }
 
 
 }

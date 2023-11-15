@@ -14,6 +14,18 @@ public class GamePowerUp implements PowerUp {
         hasBeenUsed = false;
     }
 
+    public void setX(int x) {
+        X = x;
+    }
+
+    public void setY(int y){
+        Y = y;
+    }
+
+    public void setPowerUpSprite(int sprite) {
+        powerUpSprite = sprite;
+    }
+
 
 
 
