@@ -37,6 +37,7 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
         this.gameScreenViewModel.updateEnemyPositions();
         this.gameScreenViewModel.update();
         this.gameScreenViewModel.checkEnemyCollisions();
+        this.gameScreenViewModel.checkPowerUps();
     }
 
     @Override
@@ -125,11 +126,14 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
         // Draw power up 1 onto game
         Bitmap pu1 = BitmapFactory.decodeResource(this.getResources(),
                 this.gameScreenViewModel.getPowerUps()[0].getPowerUpSprite());
-        canvas.drawBitmap(
-                pu1,
-                transformPowerUp1,
-                null
-        );
+        if (!this.gameScreenViewModel.getPowerUps()[0].getHasBeenUsed()) {
+            canvas.drawBitmap(
+                    pu1,
+                    transformPowerUp1,
+                    null
+            );
+        }
+
 
         // Create matrix for power up 2
         Matrix transformPowerUp2 = new Matrix();
@@ -144,11 +148,14 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
         // Draw power up 2 onto game
         Bitmap pu2 = BitmapFactory.decodeResource(this.getResources(),
                 this.gameScreenViewModel.getPowerUps()[1].getPowerUpSprite());
-        canvas.drawBitmap(
-                pu2,
-                transformPowerUp2,
-                null
-        );
+
+        if (!this.gameScreenViewModel.getPowerUps()[1].getHasBeenUsed()) {
+            canvas.drawBitmap(
+                    pu2,
+                    transformPowerUp2,
+                    null
+            );
+        }
 
         // Create matrix for power up 3
         Matrix transformPowerUp3 = new Matrix();

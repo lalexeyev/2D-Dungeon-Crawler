@@ -26,6 +26,8 @@ public class GamePowerUp implements PowerUp {
         powerUpSprite = sprite;
     }
 
+    public void setHasBeenUsed(boolean used) { hasBeenUsed = used; }
+
     public int getX() {
        return X;
     }

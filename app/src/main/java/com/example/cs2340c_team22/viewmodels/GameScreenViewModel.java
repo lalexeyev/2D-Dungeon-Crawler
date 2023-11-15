@@ -248,6 +248,25 @@ public class GameScreenViewModel extends ViewModel {
         }
     }
 
+    // check collisions for powerUps
+    public void checkPowerUps() {
+        // check for powerup 1 (health)
+        if (!powerUps[0].getHasBeenUsed() && gameScreenCurr.getPlayerX() == 5
+                && gameScreenCurr.getPlayerY() == 8) {
+            setPlayerHealth(gameScreenCurr.getPlayerHealth() + 5);
+            powerUps[0].setHasBeenUsed(true);
+        }
+        // check for power up 2 (score)
+        if (!powerUps[1].getHasBeenUsed() && gameScreenCurr.getPlayerX() == 1
+                && gameScreenCurr.getPlayerY() == 12) {
+            setPlayerScore(getPlayerScore().getValue() + 10);
+            powerUps[1].setHasBeenUsed(true);
+        }
+
+
+
+    }
+
     public void update() {
 
     }
@@ -311,6 +330,7 @@ public class GameScreenViewModel extends ViewModel {
         gameScreenCurr.setPlayerY(y);
         // check enemy collisions
         checkEnemyCollisions();
+        checkPowerUps();
         if (gameScreenCurr.getRoomChanged()) {
             advanceRoom();
             gameScreenCurr.setRoomChanged(false);
@@ -323,6 +343,7 @@ public class GameScreenViewModel extends ViewModel {
     public void setPlayerX(int x) {
         gameScreenCurr.setPlayerX(x);
         checkEnemyCollisions();
+        checkPowerUps();
         if (gameScreenCurr.getRoomChanged()) {
             advanceRoom();
             gameScreenCurr.setRoomChanged(false);
