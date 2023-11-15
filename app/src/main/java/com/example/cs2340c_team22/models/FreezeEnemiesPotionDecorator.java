@@ -1,7 +1,10 @@
 package com.example.cs2340c_team22.models;
 
+import com.example.cs2340c_team22.R;
+
 public class FreezeEnemiesPotionDecorator {
 
+    private final int potionSpriteId = R.drawable.flask_big_blue;
     private GamePowerUp wrappee;
     public FreezeEnemiesPotionDecorator (GamePowerUp powerUp) {
         wrappee = powerUp;
@@ -10,6 +13,6 @@ public class FreezeEnemiesPotionDecorator {
     public void setUp() {
         wrappee.setX(6);
         wrappee.setY(7);
-        //wrappee.setPowerUpSprite(12);
+        wrappee.setPowerUpSprite(potionSpriteId);
     }
 }
