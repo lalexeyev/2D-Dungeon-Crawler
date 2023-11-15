@@ -216,7 +216,7 @@ public class GameScreenViewModel extends ViewModel {
 
     public void checkEnemyCollisions() {
         for (Enemy e: enemies) {
-            if (e.checkCollision()) {
+            if (e.getEnemyHealth() > 0 && e.checkCollision()) {
                 gameScreenCurr.collision();
                 setPlayerY(1);
                 setPlayerX(1);
@@ -227,6 +227,15 @@ public class GameScreenViewModel extends ViewModel {
                     healthReduction += 1;
                 }
                 setPlayerHealth(gameScreenCurr.getPlayerHealth() - healthReduction);
+            }
+        }
+    }
+
+    public void checkEnemyAttacked() {
+        for (Enemy e : this.enemies) {
+            if (e.getEnemyHealth() > 0 && e.checkAttacked()) {
+                e.setEnemyHealth(0);
+                // Increase player points?
             }
         }
     }
@@ -356,6 +365,10 @@ public class GameScreenViewModel extends ViewModel {
 
     public void updateEnemyPositions() {
         for (Enemy enemy : enemies) {
+            if (enemy.getEnemyHealth() <= 0) {
+                continue;
+            }
+
             enemy.move();
         }
     }
