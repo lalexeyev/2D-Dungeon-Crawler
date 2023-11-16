@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Bundle;
+import android.view.KeyEvent;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.TextView;
@@ -101,6 +102,7 @@ public class GameScreenActivity extends AppCompatActivity {
         tilemapGameView = new TilemapGameView(this, updateGameViewModel);
         gameMap.addView(tilemapGameView);
 
+
         // Move down button
         Button moveDownButton = findViewById(R.id.downMovementButton);
         moveDownButton.setOnClickListener(v -> {
@@ -143,6 +145,48 @@ public class GameScreenActivity extends AppCompatActivity {
             }
         });
     }
+
+    // Movement keyboard input
+    @Override
+    public boolean onKeyUp(int keyCode, KeyEvent event) {
+        switch (keyCode) {
+        case KeyEvent.KEYCODE_W:
+            updateGameViewModel.moveUp();
+            if (updateGameViewModel.getFinished()
+                    || updateGameViewModel.getPlayerHealth().getValue() <= 0) {
+                updateGameViewModel.setFinished(false);
+                transition();
+            }
+            return true;
+        case KeyEvent.KEYCODE_A:
+            updateGameViewModel.moveLeft();
+            if (updateGameViewModel.getFinished()
+                    || updateGameViewModel.getPlayerHealth().getValue() <= 0) {
+                updateGameViewModel.setFinished(false);
+                transition();
+            }
+            return true;
+        case KeyEvent.KEYCODE_S:
+            updateGameViewModel.moveDown();
+            if (updateGameViewModel.getFinished()
+                    || updateGameViewModel.getPlayerHealth().getValue() <= 0) {
+                updateGameViewModel.setFinished(false);
+                transition();
+            }
+            return true;
+        case KeyEvent.KEYCODE_D:
+            updateGameViewModel.moveRight();
+            if (updateGameViewModel.getFinished()
+                    || updateGameViewModel.getPlayerHealth().getValue() <= 0) {
+                updateGameViewModel.setFinished(false);
+                transition();
+            }
+            return true;
+        default:
+            return super.onKeyUp(keyCode, event);
+        }
+    }
+
     private void transition() {
         tilemapGameView.stop();
         Intent switchScreenToEnd = new Intent(GameScreenActivity.this, EndScreenActivity.class);
