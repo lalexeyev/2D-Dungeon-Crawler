@@ -29,5 +29,5 @@
     <string name="leftButton">←</string>
     <string name="rightButton">→</string>
     <string name="downButton">↓</string>
-
+    <string name="attackButton">Attack!</string>
 </resources>

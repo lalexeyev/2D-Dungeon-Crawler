@@ -15,6 +15,8 @@ import com.example.cs2340c_team22.R;
 import com.example.cs2340c_team22.models.FreezeEnemiesPotionDecorator;
 import com.example.cs2340c_team22.models.GamePowerUp;
 import com.example.cs2340c_team22.models.HealthPotionDecorator;
+import com.example.cs2340c_team22.models.PlayerAttackPublisher;
+import com.example.cs2340c_team22.models.PlayerAttackSubscriber;
 import com.example.cs2340c_team22.models.PlayerCollisionPublisher;
 import com.example.cs2340c_team22.models.PlayerCollisionSubscriber;
 import com.example.cs2340c_team22.models.PlayerModel;
@@ -44,6 +46,7 @@ public class GameScreenViewModel extends ViewModel {
 
     private final TileLayoutPublisher publisher;
     private final PlayerCollisionPublisher collisionPublisher;
+    private final PlayerAttackPublisher attackPublisher;
 
     private EnemyCreator enemyCreator = new EnemyCreator();
 
@@ -60,6 +63,8 @@ public class GameScreenViewModel extends ViewModel {
         publisher.subscribe(gameScreenCurr);
         this.enemies = new Enemy[2];
         collisionPublisher = new PlayerCollisionPublisher();
+        this.attackPublisher = new PlayerAttackPublisher();
+      
         this.powerUps = new GamePowerUp[3];
     }
 
@@ -79,6 +84,7 @@ public class GameScreenViewModel extends ViewModel {
         collisionPublisher.setPlayerX(x);
         collisionPublisher.setPlayerY(y);
         gameScreenCurr.setCollisionPublisher(collisionPublisher);
+        gameScreenCurr.setAttackPublisher(attackPublisher);
 
         this.playerName.setValue(gameScreenCurr.getPlayerName());
         this.playerDifficulty.setValue(gameScreenCurr.getPlayerDifficulty());
@@ -93,6 +99,8 @@ public class GameScreenViewModel extends ViewModel {
         enemies[1] = enemyCreator.createEnemy("zombie");
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[0]);
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[1]);
+        attackPublisher.subscribe((PlayerAttackSubscriber) enemies[0]);
+        attackPublisher.subscribe((PlayerAttackSubscriber) enemies[1]);
         initEnemies();
         initPowerUps();
     }
@@ -166,6 +174,8 @@ public class GameScreenViewModel extends ViewModel {
         // unsubscribe old enemies
         collisionPublisher.unsubscribe((PlayerCollisionSubscriber) enemies[0]);
         collisionPublisher.unsubscribe((PlayerCollisionSubscriber) enemies[1]);
+        attackPublisher.unsubscribe((PlayerAttackSubscriber) enemies[0]);
+        attackPublisher.unsubscribe((PlayerAttackSubscriber) enemies[1]);
         if (currentRoomNum == 1) {
             enemies[0] = enemyCreator.createEnemy("demon");
             enemies[1] = enemyCreator.createEnemy("pumpkin");
@@ -180,6 +190,8 @@ public class GameScreenViewModel extends ViewModel {
         }
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[0]);
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[1]);
+        attackPublisher.subscribe((PlayerAttackSubscriber) enemies[0]);
+        attackPublisher.subscribe((PlayerAttackSubscriber) enemies[1]);
 
     }
 
@@ -235,7 +247,7 @@ public class GameScreenViewModel extends ViewModel {
 
     public void checkEnemyCollisions() {
         for (Enemy e: enemies) {
-            if (e.checkCollision()) {
+            if (e.getEnemyHealth() > 0 && e.checkCollision()) {
                 gameScreenCurr.collision();
                 setPlayerY(1);
                 setPlayerX(1);
@@ -273,9 +285,15 @@ public class GameScreenViewModel extends ViewModel {
                 powerUps[2].setHasBeenUsed(true);
             }
         }
+    }
 
-
-
+    public void checkEnemyAttacked() {
+        for (Enemy e : this.enemies) {
+            if (e.getEnemyHealth() > 0 && e.checkAttacked()) {
+                e.setEnemyHealth(0);
+                // Increase player points?
+            }
+        }
     }
 
     public void update() {
@@ -396,6 +414,14 @@ public class GameScreenViewModel extends ViewModel {
         setPlayerX(gameScreenCurr.getPlayerX());
     }
 
+    public boolean isPlayerAttacking() {
+        return this.gameScreenCurr.isAttacking();
+    }
+
+    public void toggleAttacking() {
+        this.gameScreenCurr.setAttacking(!this.gameScreenCurr.isAttacking());
+    }
+
     public Enemy[] getEnemies() {
         return enemies;
     }
@@ -405,6 +431,10 @@ public class GameScreenViewModel extends ViewModel {
 
     public void updateEnemyPositions() {
         for (Enemy enemy : enemies) {
+            if (enemy.getEnemyHealth() <= 0) {
+                continue;
+            }
+
             enemy.move();
         }
     }

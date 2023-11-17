@@ -10,6 +10,8 @@ public interface Enemy {
     void setCurrY(int y);
     int getCurrY();
     int getEnemySprite();
+    int getEnemyHealth();
+    void setEnemyHealth(int newHealth);
     boolean checkCollision();
     boolean checkAttacked();
     void setIsFrozen(boolean frozen);
