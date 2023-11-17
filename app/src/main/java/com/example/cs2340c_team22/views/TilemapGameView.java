@@ -15,7 +15,9 @@ import android.view.SurfaceView;
 
 import androidx.annotation.NonNull;
 
+import com.example.cs2340c_team22.R;
 import com.example.cs2340c_team22.models.drawable.Tile;
+import com.example.cs2340c_team22.models.enemy.Enemy;
 import com.example.cs2340c_team22.viewmodels.GameScreenViewModel;
 
 @SuppressLint("ViewConstructor")
@@ -37,6 +39,8 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
         this.gameScreenViewModel.updateEnemyPositions();
         this.gameScreenViewModel.update();
         this.gameScreenViewModel.checkEnemyCollisions();
+        this.gameScreenViewModel.checkPowerUps();
+        this.gameScreenViewModel.checkEnemyAttacked();
     }
 
     @Override
@@ -75,42 +79,162 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
             null
         );
 
-        // Draw enemy1
-        Matrix transformEnemy1 = new Matrix();
-        transformEnemy1.postScale(2.25f, 2.25f);
-        transformEnemy1.postTranslate(
-                gameScreenViewModel.getEnemies()[0].getCurrX()
-                                                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
-                gameScreenViewModel.getEnemies()[0].getCurrY()
-                                                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
-        );
+        if (this.gameScreenViewModel.isPlayerAttacking()) {
+            Bitmap weaponBitmap = BitmapFactory.decodeResource(
+                this.getResources(),
+                R.drawable.weapon_knight_sword
+            );
 
-        // Get enemy1 bitmap
-        Bitmap b1 = BitmapFactory.decodeResource(this.getResources(),
+            for (int i = 0; i < 4; i++) {
+                Matrix weaponTransform = new Matrix();
+                weaponTransform.postScale(2.25f, 2.25f);
+
+                if (i == 0) {
+                    weaponTransform.preRotate(90);
+                    weaponTransform.postTranslate(
+                        (gameScreenViewModel.getPlayerX() + 1.5f)
+                            * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+                        (gameScreenViewModel.getPlayerY() + 0.5f)
+                            * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
+                    );
+                } else if (i == 1) {
+                    weaponTransform.preRotate(270);
+                    weaponTransform.postTranslate(
+                        (gameScreenViewModel.getPlayerX() - 1)
+                            * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+                        (gameScreenViewModel.getPlayerY() + 0.75f)
+                            * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
+                    );
+                } else if (i == 2) {
+                    weaponTransform.preRotate(180);
+                    weaponTransform.postTranslate(
+                        (gameScreenViewModel.getPlayerX() + 0.5f)
+                            * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+                        (gameScreenViewModel.getPlayerY() + 2)
+                            * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
+                    );
+                } else {
+                    weaponTransform.postTranslate(
+                        (gameScreenViewModel.getPlayerX() + 0.25f)
+                            * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+                        (gameScreenViewModel.getPlayerY() - 0.75f)
+                            * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
+                    );
+                }
+
+                canvas.drawBitmap(weaponBitmap, weaponTransform, null);
+            }
+        }
+
+        Enemy enemy1 = gameScreenViewModel.getEnemies()[0];
+        Enemy enemy2 = gameScreenViewModel.getEnemies()[1];
+
+        if (enemy1.getEnemyHealth() > 0) {
+            // Draw enemy1
+            Matrix transformEnemy1 = new Matrix();
+            transformEnemy1.postScale(2.25f, 2.25f);
+            transformEnemy1.postTranslate(
+                gameScreenViewModel.getEnemies()[0].getCurrX()
+                    * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+                gameScreenViewModel.getEnemies()[0].getCurrY()
+                    * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
+            );
+
+            // Get enemy1 bitmap
+            Bitmap b1 = BitmapFactory.decodeResource(this.getResources(),
                 this.gameScreenViewModel.getEnemies()[0].getEnemySprite());
-        canvas.drawBitmap(
+            canvas.drawBitmap(
                 b1,
                 transformEnemy1,
                 null
-        );
+            );
 
-        // Draw enemy2
-        Matrix transformEnemy2 = new Matrix();
-        transformEnemy2.postScale(2.0f, 2.0f);
-        transformEnemy2.postTranslate(
+        }
+
+        if (enemy2.getEnemyHealth() > 0) {
+            // Draw enemy2
+            Matrix transformEnemy2 = new Matrix();
+            transformEnemy2.postScale(2.0f, 2.0f);
+            transformEnemy2.postTranslate(
                 gameScreenViewModel.getEnemies()[1].getCurrX()
-                                                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+                    * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
                 gameScreenViewModel.getEnemies()[1].getCurrY()
-                                                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
-        );
-        // Get enemy2 bitmap
-        Bitmap b2 = BitmapFactory.decodeResource(this.getResources(),
+                    * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
+            );
+            // Get enemy2 bitmap
+            Bitmap b2 = BitmapFactory.decodeResource(this.getResources(),
                 this.gameScreenViewModel.getEnemies()[1].getEnemySprite());
-        canvas.drawBitmap(
+            canvas.drawBitmap(
                 b2,
                 transformEnemy2,
                 null
+            );
+        }
+
+        // Create matrix for power up 1
+        Matrix transformPowerUp1 = new Matrix();
+        transformPowerUp1.postScale(2.0f, 2.0f);
+        transformPowerUp1.postTranslate(
+                this.gameScreenViewModel.getPowerUps()[0].getX()
+                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+                this.gameScreenViewModel.getPowerUps()[0].getY()
+                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
         );
+
+        // Draw power up 1 onto game
+        Bitmap pu1 = BitmapFactory.decodeResource(this.getResources(),
+                this.gameScreenViewModel.getPowerUps()[0].getPowerUpSprite());
+        if (!this.gameScreenViewModel.getPowerUps()[0].getHasBeenUsed()) {
+            canvas.drawBitmap(
+                    pu1,
+                    transformPowerUp1,
+                    null
+            );
+        }
+
+
+        // Create matrix for power up 2
+        Matrix transformPowerUp2 = new Matrix();
+        transformPowerUp2.postScale(2.0f, 2.0f);
+        transformPowerUp2.postTranslate(
+                this.gameScreenViewModel.getPowerUps()[1].getX()
+                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+                this.gameScreenViewModel.getPowerUps()[1].getY()
+                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
+        );
+
+        // Draw power up 2 onto game
+        Bitmap pu2 = BitmapFactory.decodeResource(this.getResources(),
+                this.gameScreenViewModel.getPowerUps()[1].getPowerUpSprite());
+
+        if (!this.gameScreenViewModel.getPowerUps()[1].getHasBeenUsed()) {
+            canvas.drawBitmap(
+                    pu2,
+                    transformPowerUp2,
+                    null
+            );
+        }
+
+        // Create matrix for power up 3
+        Matrix transformPowerUp3 = new Matrix();
+        transformPowerUp3.postScale(2.0f, 2.0f);
+        transformPowerUp3.postTranslate(
+                this.gameScreenViewModel.getPowerUps()[2].getX()
+                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE),
+                this.gameScreenViewModel.getPowerUps()[2].getY()
+                        * (Tile.TILE_WIDTH_PX * Tile.TILE_SCALE)
+        );
+
+        // Draw power up 3 onto game
+        Bitmap pu3 = BitmapFactory.decodeResource(this.getResources(),
+                this.gameScreenViewModel.getPowerUps()[2].getPowerUpSprite());
+        if (!this.gameScreenViewModel.getPowerUps()[2].getHasBeenUsed()) {
+            canvas.drawBitmap(
+                    pu3,
+                    transformPowerUp3,
+                    null
+            );
+        }
     }
 
     @Override

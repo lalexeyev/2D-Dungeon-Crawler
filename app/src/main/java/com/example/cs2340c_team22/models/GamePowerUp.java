@@ -7,7 +7,7 @@ public class GamePowerUp implements PowerUp {
     private int powerUpSprite;
     private boolean hasBeenUsed;
 
-    private GamePowerUp() {
+    public GamePowerUp() {
         X = 0;
         Y = 0;
         powerUpSprite = 0;
@@ -25,6 +25,25 @@ public class GamePowerUp implements PowerUp {
     public void setPowerUpSprite(int sprite) {
         powerUpSprite = sprite;
     }
+
+    public void setHasBeenUsed(boolean used) { hasBeenUsed = used; }
+
+    public int getX() {
+       return X;
+    }
+
+    public int getY() {
+        return Y;
+    }
+
+    public boolean getHasBeenUsed() {
+        return hasBeenUsed;
+    }
+
+    public int getPowerUpSprite() {
+        return powerUpSprite;
+    }
+
 
 
 
