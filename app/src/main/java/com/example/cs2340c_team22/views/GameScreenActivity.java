@@ -3,10 +3,12 @@ package com.example.cs2340c_team22.views;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Bundle;
+import android.view.MotionEvent;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.TextView;
@@ -24,6 +26,7 @@ public class GameScreenActivity extends AppCompatActivity {
 
     private TextView playerScoreView;
 
+    @SuppressLint("ClickableViewAccessibility")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -140,6 +143,18 @@ public class GameScreenActivity extends AppCompatActivity {
                                         || updateGameViewModel.getPlayerHealth().getValue() <= 0) {
                 updateGameViewModel.setFinished(false);
                 transition();
+            }
+        });
+
+        Button attackButton = findViewById(R.id.attackButton);
+        attackButton.setOnTouchListener((view, motionEvent) -> {
+            switch (motionEvent.getAction()) {
+            case MotionEvent.ACTION_DOWN:
+            case MotionEvent.ACTION_UP:
+                updateGameViewModel.toggleAttacking();
+                return true;
+            default:
+                return false;
             }
         });
     }
