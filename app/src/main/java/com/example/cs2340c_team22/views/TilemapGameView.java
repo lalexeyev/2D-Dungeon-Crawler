@@ -264,6 +264,7 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
         private boolean isRunning;
         private final SurfaceHolder holder;
         private final TilemapGameView tilemapGameView;
+        private int enemyMoveCounter = 0;
 
         public GameLoop(SurfaceHolder holder, TilemapGameView tilemapGameView) {
             this.holder = holder;
@@ -294,8 +295,14 @@ public class TilemapGameView extends SurfaceView implements SurfaceHolder.Callba
                 try {
                     canvas = this.holder.lockCanvas();
 
-                    // Call ViewModel for updates
-                    this.tilemapGameView.update();
+                    // Check counter variable
+                    if (enemyMoveCounter >= 10) {
+                        this.tilemapGameView.update();
+                        enemyMoveCounter = 0;
+                    }
+
+                    // Increment counter variable
+                    enemyMoveCounter++;
 
                     // Get updated values
 
