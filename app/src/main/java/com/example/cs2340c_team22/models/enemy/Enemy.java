@@ -14,4 +14,5 @@ public interface Enemy {
     void setEnemyHealth(int newHealth);
     boolean checkCollision();
     boolean checkAttacked();
+    void setIsFrozen(boolean frozen);
 }

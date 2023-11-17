@@ -11,8 +11,8 @@ public class FreezeEnemiesPotionDecorator extends PowerUpDecorator {
     }
 
     public void setUp() {
-        wrappee.setX(6);
-        wrappee.setY(7);
+        wrappee.setX(10);
+        wrappee.setY(1);
         wrappee.setPowerUpSprite(potionSpriteId);
     }
 }

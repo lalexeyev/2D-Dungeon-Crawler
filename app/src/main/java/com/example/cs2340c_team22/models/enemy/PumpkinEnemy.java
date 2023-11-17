@@ -22,6 +22,7 @@ public class PumpkinEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAtt
     private int directionMagnitudeX = 1;
     private int directionVectorY = -1;
     private int directionMagnitudeY = 0;
+    private boolean isFrozen = false;
 
     @Override
     public void attack() {
@@ -30,20 +31,22 @@ public class PumpkinEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAtt
 
     @Override
     public void move() {
-        currX += directionVectorX * directionMagnitudeX;
-        currY += directionVectorY * directionMagnitudeY;
-        count++;
-        if (count == 4) {
-            if (directionMagnitudeX == 0) {
-                directionMagnitudeX = 1;
-                directionMagnitudeY = 0;
-                directionVectorX *= -1;
-            } else if (directionMagnitudeY == 0) {
-                directionMagnitudeY = 1;
-                directionMagnitudeX = 0;
-                directionVectorY *= -1;
+        if (!isFrozen) {
+            currX += directionVectorX * directionMagnitudeX;
+            currY += directionVectorY * directionMagnitudeY;
+            count++;
+            if (count == 4) {
+                if (directionMagnitudeX == 0) {
+                    directionMagnitudeX = 1;
+                    directionMagnitudeY = 0;
+                    directionVectorX *= -1;
+                } else if (directionMagnitudeY == 0) {
+                    directionMagnitudeY = 1;
+                    directionMagnitudeX = 0;
+                    directionVectorY *= -1;
+                }
+                count = 0;
             }
-            count = 0;
         }
     }
 
@@ -93,6 +96,10 @@ public class PumpkinEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAtt
                 )
             );
     }
+
+    public boolean getIsFrozen() { return isFrozen;}
+
+    public void setIsFrozen(boolean frozen) { isFrozen = frozen;}
 
     public int getPlayerX() {
         return playerX;

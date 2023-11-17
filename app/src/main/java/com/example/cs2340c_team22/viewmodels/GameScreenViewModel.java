@@ -12,11 +12,15 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.cs2340c_team22.R;
+import com.example.cs2340c_team22.models.FreezeEnemiesPotionDecorator;
+import com.example.cs2340c_team22.models.GamePowerUp;
+import com.example.cs2340c_team22.models.HealthPotionDecorator;
 import com.example.cs2340c_team22.models.PlayerAttackPublisher;
 import com.example.cs2340c_team22.models.PlayerAttackSubscriber;
 import com.example.cs2340c_team22.models.PlayerCollisionPublisher;
 import com.example.cs2340c_team22.models.PlayerCollisionSubscriber;
 import com.example.cs2340c_team22.models.PlayerModel;
+import com.example.cs2340c_team22.models.ScorePotionDecorator;
 import com.example.cs2340c_team22.models.TileLayoutPublisher;
 import com.example.cs2340c_team22.models.drawable.Room;
 import com.example.cs2340c_team22.models.drawable.RoomLayouts;
@@ -47,6 +51,7 @@ public class GameScreenViewModel extends ViewModel {
     private EnemyCreator enemyCreator = new EnemyCreator();
 
     private Enemy[] enemies;
+    private GamePowerUp[] powerUps;
 
 
     // constructor initializes model object
@@ -59,6 +64,8 @@ public class GameScreenViewModel extends ViewModel {
         this.enemies = new Enemy[2];
         collisionPublisher = new PlayerCollisionPublisher();
         this.attackPublisher = new PlayerAttackPublisher();
+      
+        this.powerUps = new GamePowerUp[3];
     }
 
     // method to initialize data in model
@@ -95,6 +102,7 @@ public class GameScreenViewModel extends ViewModel {
         attackPublisher.subscribe((PlayerAttackSubscriber) enemies[0]);
         attackPublisher.subscribe((PlayerAttackSubscriber) enemies[1]);
         initEnemies();
+        initPowerUps();
     }
 
     public void initializeMap(Resources resources) {
@@ -172,11 +180,13 @@ public class GameScreenViewModel extends ViewModel {
             enemies[0] = enemyCreator.createEnemy("demon");
             enemies[1] = enemyCreator.createEnemy("pumpkin");
             initEnemies();
+            initPowerUps();
         }
         if (currentRoomNum == 2) {
             enemies[0] = enemyCreator.createEnemy("orc");
             enemies[1] = enemyCreator.createEnemy("demon");
             initEnemies();
+            initPowerUps();
         }
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[0]);
         collisionPublisher.subscribe((PlayerCollisionSubscriber) enemies[1]);
@@ -214,6 +224,27 @@ public class GameScreenViewModel extends ViewModel {
         enemies[1].setCurrY(1);
     }
 
+    // reset powerups for when rooms change
+    private void initPowerUps() {
+        // powerUp[0] will be health power up
+        GamePowerUp healthPowerUp = new GamePowerUp();
+        HealthPotionDecorator healthPotion = new HealthPotionDecorator(healthPowerUp);
+        healthPotion.setUp();
+        powerUps[0] = healthPowerUp;
+
+        // powerUp[1] will be score power up
+        GamePowerUp scorePowerUp = new GamePowerUp();
+        ScorePotionDecorator scoreDecorator = new ScorePotionDecorator(scorePowerUp);
+        scoreDecorator.setUp();
+        powerUps[1] = scorePowerUp;
+
+        // powerUp[2] will be freeze enemies
+        GamePowerUp freezePowerUp = new GamePowerUp();
+        FreezeEnemiesPotionDecorator freeze = new FreezeEnemiesPotionDecorator(freezePowerUp);
+        freeze.setUp();
+        powerUps[2] = freezePowerUp;
+    }
+
     public void checkEnemyCollisions() {
         for (Enemy e: enemies) {
             if (e.getEnemyHealth() > 0 && e.checkCollision()) {
@@ -227,6 +258,31 @@ public class GameScreenViewModel extends ViewModel {
                     healthReduction += 1;
                 }
                 setPlayerHealth(gameScreenCurr.getPlayerHealth() - healthReduction);
+            }
+        }
+    }
+
+    // check collisions for powerUps
+    public void checkPowerUps() {
+        // check for powerup 1 (health)
+        if (!powerUps[0].getHasBeenUsed() && gameScreenCurr.getPlayerX() == 5
+                && gameScreenCurr.getPlayerY() == 8) {
+            setPlayerHealth(gameScreenCurr.getPlayerHealth() + 5);
+            powerUps[0].setHasBeenUsed(true);
+        }
+        // check for power up 2 (score)
+        if (!powerUps[1].getHasBeenUsed() && gameScreenCurr.getPlayerX() == 1
+                && gameScreenCurr.getPlayerY() == 12) {
+            setPlayerScore(getPlayerScore().getValue() + 10);
+            powerUps[1].setHasBeenUsed(true);
+        }
+
+        if (!powerUps[2].getHasBeenUsed() && gameScreenCurr.getPlayerX() == 10
+                && gameScreenCurr.getPlayerY() == 1) {
+            // freeze enemies
+            for (Enemy e: enemies) {
+                e.setIsFrozen(true);
+                powerUps[2].setHasBeenUsed(true);
             }
         }
     }
@@ -303,6 +359,7 @@ public class GameScreenViewModel extends ViewModel {
         gameScreenCurr.setPlayerY(y);
         // check enemy collisions
         checkEnemyCollisions();
+        checkPowerUps();
         if (gameScreenCurr.getRoomChanged()) {
             advanceRoom();
             gameScreenCurr.setRoomChanged(false);
@@ -315,6 +372,7 @@ public class GameScreenViewModel extends ViewModel {
     public void setPlayerX(int x) {
         gameScreenCurr.setPlayerX(x);
         checkEnemyCollisions();
+        checkPowerUps();
         if (gameScreenCurr.getRoomChanged()) {
             advanceRoom();
             gameScreenCurr.setRoomChanged(false);
@@ -380,4 +438,6 @@ public class GameScreenViewModel extends ViewModel {
             enemy.move();
         }
     }
+
+    public GamePowerUp[] getPowerUps() { return powerUps; }
 }

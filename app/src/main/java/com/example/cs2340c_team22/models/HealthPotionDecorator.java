@@ -11,8 +11,8 @@ public class HealthPotionDecorator extends PowerUpDecorator {
         wrappee = powerUp;
     }
     public void setUp() {
-        wrappee.setX(4);
-        wrappee.setY(7);
+        wrappee.setX(5);
+        wrappee.setY(8);
         wrappee.setPowerUpSprite(potionSpriteId);
     }
 
