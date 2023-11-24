@@ -16,6 +16,9 @@
             android:name=".views.EndScreenActivity"
             android:exported="false" />
         <activity
+            android:name=".views.InstructionsActivity"
+            android:exported="false" />
+        <activity
             android:name=".views.StartScreenActivity"
             android:exported="true">
             <intent-filter>
