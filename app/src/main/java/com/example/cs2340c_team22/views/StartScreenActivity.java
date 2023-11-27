@@ -26,8 +26,8 @@ public class StartScreenActivity extends AppCompatActivity {
 
     private View.OnClickListener onStartButtonClicked() {
         return view -> {
-            Intent configScreenIntent = new Intent(this, ConfigScreenActivity.class);
-            startActivity(configScreenIntent);
+            Intent instructionScreenIntent = new Intent(this, InstructionsActivity.class);
+            startActivity(instructionScreenIntent);
         };
     }
 
