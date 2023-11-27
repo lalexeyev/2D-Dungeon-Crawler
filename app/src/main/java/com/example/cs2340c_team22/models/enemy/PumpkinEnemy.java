@@ -97,9 +97,13 @@ public class PumpkinEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAtt
             );
     }
 
-    public boolean getIsFrozen() { return isFrozen;}
+    public boolean getIsFrozen() {
+        return isFrozen;
+    }
 
-    public void setIsFrozen(boolean frozen) { isFrozen = frozen;}
+    public void setIsFrozen(boolean frozen) {
+        isFrozen = frozen;
+    }
 
     public int getPlayerX() {
         return playerX;
