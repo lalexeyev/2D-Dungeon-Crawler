@@ -108,9 +108,13 @@ public class OrcEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAttackS
         return this.directionVector;
     }
 
-    public boolean getIsFrozen() { return isFrozen;}
+    public boolean getIsFrozen() {
+        return isFrozen;
+    }
 
-    public void setIsFrozen(boolean frozen) { isFrozen = frozen;}
+    public void setIsFrozen(boolean frozen) {
+        isFrozen = frozen;
+    }
 
     @Override
     public void update(PlayerCollisionPublisher subject) {

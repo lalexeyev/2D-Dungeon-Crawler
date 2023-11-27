@@ -2,38 +2,39 @@ package com.example.cs2340c_team22.models;
 
 public class GamePowerUp implements PowerUp {
 
-    private int X;
-    private int Y;
+    private int x;
+    private int y;
     private int powerUpSprite;
     private boolean hasBeenUsed;
 
     public GamePowerUp() {
-        X = 0;
-        Y = 0;
+        x = 0;
+        y = 0;
         powerUpSprite = 0;
         hasBeenUsed = false;
     }
 
     public void setX(int x) {
-        X = x;
+        this.x = x;
     }
 
-    public void setY(int y){
-        Y = y;
+    public void setY(int y) {
+        this.y = y;
     }
 
     public void setPowerUpSprite(int sprite) {
         powerUpSprite = sprite;
     }
 
-    public void setHasBeenUsed(boolean used) { hasBeenUsed = used; }
-
+    public void setHasBeenUsed(boolean used) {
+        hasBeenUsed = used;
+    }
     public int getX() {
-       return X;
+        return x;
     }
 
     public int getY() {
-        return Y;
+        return y;
     }
 
     public boolean getHasBeenUsed() {

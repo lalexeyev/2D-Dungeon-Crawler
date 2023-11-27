@@ -439,5 +439,7 @@ public class GameScreenViewModel extends ViewModel {
         }
     }
 
-    public GamePowerUp[] getPowerUps() { return powerUps; }
+    public GamePowerUp[] getPowerUps() {
+        return powerUps;
+    }
 }

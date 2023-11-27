@@ -6,7 +6,7 @@ public class FreezeEnemiesPotionDecorator extends PowerUpDecorator {
 
     private final int potionSpriteId = R.drawable.flask_big_blue;
     private GamePowerUp wrappee;
-    public FreezeEnemiesPotionDecorator (GamePowerUp powerUp) {
+    public FreezeEnemiesPotionDecorator(GamePowerUp powerUp) {
         wrappee = powerUp;
     }
 

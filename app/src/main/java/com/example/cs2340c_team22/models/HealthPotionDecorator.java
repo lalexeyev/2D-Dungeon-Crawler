@@ -7,7 +7,7 @@ public class HealthPotionDecorator extends PowerUpDecorator {
     private final int potionSpriteId = R.drawable.flask_big_red;
 
     private GamePowerUp wrappee;
-    public HealthPotionDecorator (GamePowerUp powerUp) {
+    public HealthPotionDecorator(GamePowerUp powerUp) {
         wrappee = powerUp;
     }
     public void setUp() {
