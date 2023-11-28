@@ -22,11 +22,6 @@ public class ZombieEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAtta
     private boolean isFrozen = false;
 
     @Override
-    public void attack() {
-
-    }
-
-    @Override
     public void move() {
         if (!isFrozen) {
             currX += directionVector;

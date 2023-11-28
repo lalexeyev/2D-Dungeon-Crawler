@@ -24,11 +24,6 @@ public class OrcEnemy implements Enemy, PlayerCollisionSubscriber, PlayerAttackS
     private boolean isFrozen = false;
 
     @Override
-    public void attack() {
-
-    }
-
-    @Override
     public void move() {
         if (!isFrozen) {
             currY += directionVector;
