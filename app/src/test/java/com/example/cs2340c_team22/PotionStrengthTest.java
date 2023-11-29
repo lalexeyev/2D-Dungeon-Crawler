@@ -2,7 +2,6 @@ package com.example.cs2340c_team22;
 
 import static org.junit.Assert.assertEquals;
 
-import com.example.cs2340c_team22.models.FreezeEnemiesPotionDecorator;
 import com.example.cs2340c_team22.models.GamePowerUp;
 import com.example.cs2340c_team22.models.HealthPotionDecorator;
 import com.example.cs2340c_team22.models.ScorePotionDecorator;
