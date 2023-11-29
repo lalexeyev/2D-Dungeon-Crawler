@@ -268,6 +268,7 @@ public class GameScreenViewModel extends ViewModel {
         if (!powerUps[0].getHasBeenUsed() && gameScreenCurr.getPlayerX() == 5
                 && gameScreenCurr.getPlayerY() == 8) {
             setPlayerHealth(gameScreenCurr.getPlayerHealth() + 5);
+            setPlayerScore(getPlayerScore().getValue() - 5);
             powerUps[0].setHasBeenUsed(true);
         }
         // check for power up 2 (score)
